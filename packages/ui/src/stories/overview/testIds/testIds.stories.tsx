@@ -423,10 +423,19 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
   },
   {
     component: 'CubeCollapsiblePanelLayout',
-    target: 'the layout; LeftPanel and RightPanel take their own',
+    target:
+      'the layout; LeftPanel and RightPanel take their own, and each carries the CubeGeneralPanel parts (-title, -subtext, -body, -header)',
     parts: [
-      { suffix: 'toggle', element: "the left panel's show / hide button" },
-      { suffix: 'close', element: "the right panel's close button" },
+      {
+        suffix: 'toggle',
+        element:
+          "the left panel's default show / hide button (a customToggleButton carries its own test ID)",
+      },
+      {
+        suffix: 'close',
+        element:
+          "the right panel's close button. It stays in the page while the panel is closed, so read the open state from the toggle's aria-expanded",
+      },
     ],
   },
   {
