@@ -1,4 +1,4 @@
-import { createRef } from 'react'
+import { createRef, useState } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -272,17 +272,225 @@ describe('CubeModal accessibility semantics', () => {
     expect(dialog).toBe(getPanel())
   })
 
-  // aria-modal comes with focus management (cubecos#2457); declaring a modal
-  // while focus stays on the page behind it misleads screen readers.
-  it('does not declare itself modal yet', () => {
+  // aria-modal is declared together with the focus management below:
+  // declaring a modal while focus stays on the page behind it misleads
+  // screen readers.
+  it('declares itself modal', () => {
     renderModal()
 
-    expect(getPanel()).not.toHaveAttribute('aria-modal')
+    expect(getPanel()).toHaveAttribute('aria-modal', 'true')
   })
 
   it('points to no label when the title is empty', () => {
     renderModal({ title: '' })
 
     expect(getPanel()).not.toHaveAttribute('aria-labelledby')
+  })
+})
+
+describe('CubeModal focus management', () => {
+  const Harness = (props: Partial<Omit<CubeModalProps, 'children'>>) => {
+    const [isOpen, setIsOpen] = useState(false)
+    return (
+      <>
+        <button onClick={() => setIsOpen(true)}>Open</button>
+        <button>Behind the modal</button>
+        <CubeModal
+          title="Delete resource"
+          isOpen={isOpen}
+          onCloseClick={() => setIsOpen(false)}
+          onActionClick={() => setIsOpen(false)}
+          {...props}
+        >
+          Do you want to delete this resource?
+        </CubeModal>
+      </>
+    )
+  }
+
+  type UserEv = ReturnType<typeof userEvent.setup>
+
+  const openModal = async (user: UserEv) => {
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+  }
+
+  it('moves focus to the first control when it opens', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+
+    await openModal(user)
+
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  })
+
+  it('keeps focus on the dialog when nothing in it can take focus', () => {
+    const { rerender } = renderModal({ isOpen: false })
+    document.body
+      .querySelectorAll('[role="dialog"] button')
+      .forEach((button) => button.setAttribute('disabled', ''))
+
+    rerender(
+      <CubeModal isOpen title="Delete resource" onCloseClick={vi.fn()}>
+        Body
+      </CubeModal>,
+    )
+
+    expect(screen.getByRole('dialog')).toHaveFocus()
+  })
+
+  it('cycles Tab from the last control to the first', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await openModal(user)
+
+    await user.tab() // Cancel
+    await user.tab() // Action
+    expect(screen.getByRole('button', { name: 'Action' })).toHaveFocus()
+    await user.tab()
+
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  })
+
+  it('cycles Shift+Tab from the first control to the last', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await openModal(user)
+
+    await user.tab({ shift: true })
+
+    expect(screen.getByRole('button', { name: 'Action' })).toHaveFocus()
+  })
+
+  it('never lets Tab reach the page behind the modal', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await openModal(user)
+
+    const seen = new Set<string>()
+    for (let i = 0; i < 10; i++) {
+      await user.tab()
+      seen.add(document.activeElement?.textContent || 'close icon')
+    }
+    for (let i = 0; i < 10; i++) {
+      await user.tab({ shift: true })
+      seen.add(document.activeElement?.textContent || 'close icon')
+    }
+
+    expect(seen).not.toContain('Open')
+    expect(seen).not.toContain('Behind the modal')
+  })
+
+  it('brings focus back into the dialog when Esc blurred a field', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await openModal(user)
+    ;(document.activeElement as HTMLElement).blur()
+    expect(document.body).toHaveFocus()
+
+    await user.tab()
+
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  })
+
+  it.each([
+    ['Esc', async (user: UserEv) => user.keyboard('{Escape}')],
+    [
+      'the close button',
+      async (user: UserEv) =>
+        user.click(screen.getByRole('button', { name: 'Close' })),
+    ],
+    [
+      'Cancel',
+      async (user: UserEv) =>
+        user.click(screen.getByRole('button', { name: 'Cancel' })),
+    ],
+    [
+      'the action button',
+      async (user: UserEv) =>
+        user.click(screen.getByRole('button', { name: 'Action' })),
+    ],
+    [
+      'a backdrop click',
+      async (user: UserEv) => user.click(getBackdrop() as Element),
+    ],
+  ])('returns focus to the opener when closed by %s', async (_, close) => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    const opener = screen.getByRole('button', { name: 'Open' })
+    opener.focus()
+    await user.keyboard('{Enter}')
+    expect(opener).not.toHaveFocus()
+
+    await close(user)
+
+    expect(opener).toHaveFocus()
+  })
+
+  it('does not move focus when the opener left the page', async () => {
+    const user = userEvent.setup()
+    const Gone = () => {
+      const [isOpen, setIsOpen] = useState(false)
+      const [showOpener, setShowOpener] = useState(true)
+      return (
+        <>
+          {showOpener && (
+            <button
+              onClick={() => {
+                setIsOpen(true)
+                setShowOpener(false)
+              }}
+            >
+              Open
+            </button>
+          )}
+          <button>Elsewhere</button>
+          <CubeModal
+            title="Delete resource"
+            isOpen={isOpen}
+            onCloseClick={() => setIsOpen(false)}
+          >
+            Body
+          </CubeModal>
+        </>
+      )
+    }
+    render(<Gone />)
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+
+    await user.keyboard('{Escape}')
+
+    // Where focus lands is the browser's call once the dialog hides; the modal
+    // must not push it onto some other control on the page.
+    expect(screen.getByRole('button', { name: 'Elsewhere' })).not.toHaveFocus()
+  })
+
+  it('leaves focus and Tab alone while it stays closed', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    const behind = screen.getByRole('button', { name: 'Behind the modal' })
+
+    await user.click(behind)
+
+    expect(behind).toHaveFocus()
+    // fireEvent returns false when a listener called preventDefault.
+    expect(fireEvent.keyDown(document.body, { key: 'Tab' })).toBe(true)
+    expect(behind).toHaveFocus()
+  })
+
+  it('leaves focus that sits outside the dialog, such as in a portaled menu, alone', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+    await openModal(user)
+    const menu = document.createElement('button')
+    menu.textContent = 'Portaled menu item'
+    document.body.appendChild(menu)
+    menu.focus()
+
+    await user.tab()
+
+    expect(document.activeElement).not.toBe(
+      screen.getByRole('button', { name: 'Close' }),
+    )
+    menu.remove()
   })
 })

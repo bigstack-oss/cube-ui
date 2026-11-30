@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from 'react'
+import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeX } from '@icons'
@@ -9,6 +9,7 @@ import type { CubeModalProps } from './cubeModalTypes'
 import { backdrop, modal } from './cubeModalStyles'
 import MemoChildren from './MemoChildren'
 import { useCloseModalWithEsc } from './useCloseModalWithEsc'
+import { useModalFocus } from './useModalFocus'
 
 export const CubeModal = (props: CubeModalProps) => {
   const { t } = useCubeUiTranslation()
@@ -32,11 +33,14 @@ export const CubeModal = (props: CubeModalProps) => {
   } = props
 
   const titleId = useId()
+  const dialogRef = useRef<HTMLDivElement>(null)
 
   useCloseModalWithEsc({
     isOpen,
     onCloseClick,
   })
+
+  useModalFocus({ isOpen, dialogRef })
 
   const renderFooterMessage = (footerMessage: ReactNode) => {
     if (!footerMessage) {
@@ -58,7 +62,10 @@ export const CubeModal = (props: CubeModalProps) => {
     <>
       <div className={backdrop({ isOpen })} onClick={onCloseClick} />
       <div
+        ref={dialogRef}
         role="dialog"
+        aria-modal="true"
+        tabIndex={-1}
         aria-labelledby={title ? titleId : undefined}
         className={twMerge(modal({ size, isOpen }), classNameProp)}
         data-testid={testId || undefined}
