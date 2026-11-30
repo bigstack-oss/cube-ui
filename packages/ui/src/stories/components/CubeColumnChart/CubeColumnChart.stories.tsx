@@ -36,7 +36,7 @@ const meta: Meta<CubeColumnChartStoryArgs> = {
     docs: {
       description: {
         component:
-          'A bar chart (Chart.js) with the value above each bar. Hovering a bar dims the others; bars can be clicked. Its colors come from the active theme (`--cube-color-*`), so it follows `CubeThemeProvider` or any `data-cube-theme` ancestor.',
+          'A bar chart (Chart.js) with the value above each bar. Hovering a bar dims the others; bars can be clicked. Its colors come from the active theme (`--cube-color-*`), so it follows `CubeThemeProvider` or any `data-cube-theme` ancestor.\n\n**Test IDs:** `data-testid` goes on the chart. Its bars are drawn on a canvas, so a test cannot read them; the "No Data" state, which replaces the chart, gets `<test-id>-empty`. See Overview / Test IDs.',
       },
       page: CubeColumnChartDocs,
     },

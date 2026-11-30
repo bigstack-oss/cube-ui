@@ -37,7 +37,7 @@ const meta: Meta<CubeMessageProps> = {
     docs: {
       description: {
         component:
-          'A highlighted message line with a title and content, optionally with a tag and a header showing a label and a time.',
+          'A highlighted message line with a title and content, optionally with a tag and a header showing a label and a time.\n\n**Test IDs:** `data-testid` goes on the message; its parts get `<test-id>-label`, `-time`, `-tag`, `-title` and `-body`. See Overview / Test IDs.',
       },
       page: CubeMessageDocs,
     },

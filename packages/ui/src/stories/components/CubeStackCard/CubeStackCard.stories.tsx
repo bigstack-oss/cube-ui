@@ -37,7 +37,7 @@ const meta: Meta<CubeStackCardStoryArgs> = {
     docs: {
       description: {
         component:
-          'A card with a title, optional subtext and content, marked by a left border in the secondary brand color. Use it on a white background only, not on a grey one.',
+          'A card with a title, optional subtext and content, marked by a left border in the secondary brand color. Use it on a white background only, not on a grey one.\n\n**Test IDs:** `data-testid` goes on the card; its parts get `<test-id>-title`, `-subtext` and `-body`. See Overview / Test IDs.',
       },
       page: CubeStackCardDocs,
     },

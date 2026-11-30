@@ -67,7 +67,7 @@ const meta: Meta<CubeCollapsiblePanelLayoutStoryArgs> = {
     docs: {
       description: {
         component:
-          'A main panel with a side panel that opens and closes. The left panel has a toggle button (an info icon by default) and the right panel a close button. The open state can be uncontrolled (`defaultPanelOpen`) or controlled (`isControlledPanelOpen` with `onControlledPanelOpenChange`).',
+          'A main panel with a side panel that opens and closes. The left panel has a toggle button (an info icon by default) and the right panel a close button. The open state can be uncontrolled (`defaultPanelOpen`) or controlled (`isControlledPanelOpen` with `onControlledPanelOpenChange`).\n\n**Test IDs:** `data-testid` goes on the layout. `LeftPanel` and `RightPanel` take their own, as a CubeGeneralPanel does (`-title`, `-body` and so on). The left panel default toggle button gets `<test-id>-toggle`, and the right panel close button `<test-id>-close`. See Overview / Test IDs.',
       },
       page: CubeCollapsiblePanelLayoutDocs,
     },

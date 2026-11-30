@@ -38,7 +38,7 @@ const meta: Meta<CubeCountSegmentedChartProps> = {
     docs: {
       description: {
         component:
-          'A rounded segmented bar split by counts, with each count (and its color dot) listed below. An optional title, subtext and overview (a total shown first) sit around it.',
+          'A rounded segmented bar split by counts, with each count (and its color dot) listed below. An optional title, subtext and overview (a total shown first) sit around it.\n\n**Test IDs:** `data-testid` goes on the chart; its parts get `<test-id>-title`, `-subtext`, `-bar`, and, for each count, `-item` and `-value`, both with `data-key` set to its name. See Overview / Test IDs.',
       },
       page: CubeCountSegmentedChartDocs,
     },

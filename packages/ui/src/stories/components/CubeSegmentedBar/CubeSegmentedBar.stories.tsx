@@ -51,7 +51,7 @@ const meta: Meta<CubeSegmentedBarStoryArgs> = {
     docs: {
       description: {
         component:
-          "A horizontal bar split into colored segments, each as wide as its share of the total column count. It fills its parent's width unless `width` is set. Segments with no columns are skipped.",
+          "A horizontal bar split into colored segments, each as wide as its share of the total column count. It fills its parent's width unless `width` is set. Segments with no columns are skipped.\n\n**Test IDs:** `data-testid` goes on the `<svg>`. See Overview / Test IDs.",
       },
       page: CubeSegmentedBarDocs,
     },

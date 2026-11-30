@@ -41,7 +41,7 @@ const meta: Meta<CubeStatusReactionStoryArgs> = {
     docs: {
       description: {
         component:
-          'An icon-and-text reaction to the outcome of an action, such as a form submission or a task completion.',
+          'An icon-and-text reaction to the outcome of an action, such as a form submission or a task completion.\n\n**Test IDs:** `data-testid` goes on the reaction, which then also carries `data-status`, the untranslated value, so a test does not depend on the display language. See Overview / Test IDs.',
       },
       page: CubeStatusReactionDocs,
     },

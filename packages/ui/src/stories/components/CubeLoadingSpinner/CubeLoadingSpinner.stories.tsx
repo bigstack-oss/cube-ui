@@ -41,7 +41,7 @@ const meta: Meta<CubeLoadingSpinnerStoryArgs> = {
     docs: {
       description: {
         component:
-          'Loading spinners indicate that content or a process is in progress.',
+          'Loading spinners indicate that content or a process is in progress.\n\n**Test IDs:** `data-testid` goes on the spinner, so a test can wait for it to go away. See Overview / Test IDs.',
       },
       page: CubeLoadingSpinnerDocs,
     },

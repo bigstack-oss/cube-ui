@@ -46,7 +46,7 @@ const meta: Meta<CubeProgressBarProps> = {
     docs: {
       description: {
         component:
-          'A thin bar showing a percentage, with the rounded percentage next to it. It fills its container; very short fills (or very short gaps near 100%) are widened just enough to keep their rounded ends visible. For resource usage with automatic colors, use the resource usage bar.',
+          'A thin bar showing a percentage, with the rounded percentage next to it. It fills its container; very short fills (or very short gaps near 100%) are widened just enough to keep their rounded ends visible. For resource usage with automatic colors, use the resource usage bar.\n\n**Test IDs:** `data-testid` goes on the bar; its percentage text gets `<test-id>-value`. CubeResourceUsageBar takes it the same way. See Overview / Test IDs.',
       },
       page: CubeProgressBarDocs,
     },

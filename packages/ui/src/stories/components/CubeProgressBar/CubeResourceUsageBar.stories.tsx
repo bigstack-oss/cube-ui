@@ -31,7 +31,7 @@ const meta: Meta<CubeResourceUsageBarProps> = {
     docs: {
       description: {
         component:
-          'A progress bar for resource usage that picks its color from the value: chart blue up to 50%, warning up to 80%, negative above. Above 100% the bar stays full and an over-limit segment shows the part over 100% (it is full at 200%).',
+          'A progress bar for resource usage that picks its color from the value: chart blue up to 50%, warning up to 80%, negative above. Above 100% the bar stays full and an over-limit segment shows the part over 100% (it is full at 200%).\n\n**Test IDs:** `data-testid` goes on the bar; its percentage text gets `<test-id>-value`. See Overview / Test IDs.',
       },
       page: CubeResourceUsageBarDocs,
     },

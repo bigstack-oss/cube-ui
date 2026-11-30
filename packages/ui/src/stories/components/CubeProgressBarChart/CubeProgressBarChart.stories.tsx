@@ -33,7 +33,7 @@ const meta: Meta<CubeProgressBarChartProps> = {
     docs: {
       description: {
         component:
-          'A titled resource usage bar for dashboards. It grows to fill a flex row (`flex-1`); the bar takes its color from the usage like the resource usage bar.',
+          'A titled resource usage bar for dashboards. It grows to fill a flex row (`flex-1`); the bar takes its color from the usage like the resource usage bar.\n\n**Test IDs:** `data-testid` goes on the chart; its parts get `<test-id>-title`, `-subtext` and `-progress` (the bar, whose percentage is `-progress-value`). See Overview / Test IDs.',
       },
       page: CubeProgressBarChartDocs,
     },

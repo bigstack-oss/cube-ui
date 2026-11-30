@@ -41,7 +41,7 @@ const meta: Meta<CubeInformationStoryArgs> = {
     docs: {
       description: {
         component:
-          'A light blue note for information users should keep in mind. Unlike a notification, it is not temporary and stays on the page.',
+          'A light blue note for information users should keep in mind. Unlike a notification, it is not temporary and stays on the page.\n\n**Test IDs:** `data-testid` goes on the box. See Overview / Test IDs.',
       },
       page: CubeInformationDocs,
     },

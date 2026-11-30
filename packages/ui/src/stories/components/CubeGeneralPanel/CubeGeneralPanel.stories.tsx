@@ -38,7 +38,7 @@ const meta: Meta<CubeGeneralPanelStoryArgs> = {
     docs: {
       description: {
         component:
-          'A white panel with an optional topic, slots for actions, subtext and content, and an optional title bar above it (title, link, time, dropdown). To share one title bar across several panels, wrap them in `CubeGeneralPanel.Container` with a `CubeGeneralPanel.TitleBar`.',
+          'A white panel with an optional topic, slots for actions, subtext and content, and an optional title bar above it (title, link, time, dropdown). To share one title bar across several panels, wrap them in `CubeGeneralPanel.Container` with a `CubeGeneralPanel.TitleBar`.\n\n**Test IDs:** `data-testid` goes on the panel with its title bar; its parts get `<test-id>-title` (the topic), `-subtext`, `-body` and `-header` (the title bar, with `-header-title`, `-header-time` and `-header-link`). `CubeGeneralPanel.TitleBar` takes its own `data-testid` when used alone. See Overview / Test IDs.',
       },
       page: CubeGeneralPanelDocs,
     },

@@ -45,7 +45,7 @@ const meta: Meta<CubePercentagePieChartProps> = {
     docs: {
       description: {
         component:
-          'A ring showing a usage percentage, with the total, the used amount and the unit. The ring fills up to `thresholdPercentage` (100% by default); usage above it is drawn as a second, over-limit ring with "Over Limit". Without `color`, the ring turns from blue to amber (above 50%) to red (above 80%).',
+          'A ring showing a usage percentage, with the total, the used amount and the unit. The ring fills up to `thresholdPercentage` (100% by default); usage above it is drawn as a second, over-limit ring with "Over Limit". Without `color`, the ring turns from blue to amber (above 50%) to red (above 80%).\n\n**Test IDs:** `data-testid` goes on the chart; its parts get `<test-id>-title`, `-value` (the percentage), `-total`, `-used` and `-over-threshold`. See Overview / Test IDs.',
       },
       page: CubePercentagePieChartDocs,
     },

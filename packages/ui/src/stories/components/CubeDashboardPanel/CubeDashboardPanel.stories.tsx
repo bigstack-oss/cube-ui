@@ -70,7 +70,7 @@ const meta: Meta<CubeDashboardPanelStoryArgs> = {
     docs: {
       description: {
         component:
-          'A dashboard panel with a header (title, error count, time and a View All link) and content items in a bordered box. Arrange `CubeDashboardPanel.Item`s with `CubeDashboardPanel.Row` and `CubeDashboardPanel.Col`, or set `useContentWrapper={false}` for content such as a table.',
+          'A dashboard panel with a header (title, error count, time and a View All link) and content items in a bordered box. Arrange `CubeDashboardPanel.Item`s with `CubeDashboardPanel.Row` and `CubeDashboardPanel.Col`, or set `useContentWrapper={false}` for content such as a table.\n\n**Test IDs:** `data-testid` goes on the panel; its header parts get `<test-id>-title`, `-error`, `-time` and `-link`. Each `CubeDashboardPanel.Item` takes its own `data-testid`, with `-title` (its topic), `-subtext` and `-body`. See Overview / Test IDs.',
       },
       page: CubeDashboardPanelDocs,
     },

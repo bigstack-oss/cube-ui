@@ -42,7 +42,7 @@ const meta: Meta<CubeIconTextStoryArgs> = {
     docs: {
       description: {
         component:
-          'A small text badge with a colored background, used to label an item inline (for example, a tag in a message).',
+          'A small text badge with a colored background, used to label an item inline (for example, a tag in a message).\n\n**Test IDs:** `data-testid` goes on the text. See Overview / Test IDs.',
       },
       page: CubeIconTextDocs,
     },

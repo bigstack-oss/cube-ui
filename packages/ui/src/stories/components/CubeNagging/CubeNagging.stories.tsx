@@ -54,7 +54,7 @@ const meta: Meta<CubeNaggingStoryArgs> = {
     docs: {
       description: {
         component:
-          'A persistent reminder for critical issues, shown in the sidebar or at the top of the page. Nagging is intrusive, so use it only for critical reminders, and keep the title within 2 lines.',
+          'A persistent reminder for critical issues, shown in the sidebar or at the top of the page. Nagging is intrusive, so use it only for critical reminders, and keep the title within 2 lines.\n\n**Test IDs:** `data-testid` goes on the banner; its parts get `<test-id>-title`, `-body`, `-item` (each line of a list, with `data-key` set to its text), `-link` and `-close` (top variant). See Overview / Test IDs.',
       },
       page: CubeNaggingDocs,
     },

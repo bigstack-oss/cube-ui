@@ -333,6 +333,144 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     ],
   },
   {
+    component: 'CubeMessage',
+    target: 'the message',
+    parts: [
+      { suffix: 'label', element: 'the label' },
+      { suffix: 'time', element: 'the time' },
+      { suffix: 'tag', element: 'the tag' },
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'body', element: 'the text' },
+    ],
+  },
+  {
+    component: 'CubeNagging',
+    target: 'the banner',
+    parts: [
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'body', element: 'the description' },
+      {
+        suffix: 'item',
+        element: 'each line of a list, with data-key (its text)',
+      },
+      { suffix: 'link', element: 'the link' },
+      { suffix: 'close', element: 'the close icon (top variant)' },
+    ],
+  },
+  {
+    component: 'CubeStackCard',
+    target: 'the card',
+    parts: [
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'subtext', element: 'the subtext' },
+      { suffix: 'body', element: 'the content' },
+    ],
+  },
+  {
+    component: 'CubeInformation, CubeIconText',
+    target: 'the box or text itself',
+    parts: [],
+  },
+  {
+    component: 'CubeStatusReaction',
+    target: 'the reaction (it also takes data-status, the untranslated value)',
+    parts: [],
+  },
+  {
+    component: 'CubeLoadingSpinner',
+    target: 'the spinner, so a test can wait for it to go away',
+    parts: [],
+  },
+  {
+    component: 'CubeProgressBar, CubeResourceUsageBar',
+    target: 'the bar',
+    parts: [{ suffix: 'value', element: 'the percentage text' }],
+  },
+  {
+    component: 'CubeProgressBarChart',
+    target: 'the chart',
+    parts: [
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'subtext', element: 'the subtext' },
+      { suffix: 'progress', element: 'the bar (with -progress-value)' },
+    ],
+  },
+  {
+    component: 'CubeGeneralPanel',
+    target: 'the panel with its title bar',
+    parts: [
+      { suffix: 'title', element: 'the topic' },
+      { suffix: 'subtext', element: 'the subtext' },
+      { suffix: 'body', element: 'the content' },
+      {
+        suffix: 'header',
+        element:
+          'the title bar (with -header-title, -header-time, -header-link)',
+      },
+    ],
+  },
+  {
+    component: 'CubeDashboardPanel',
+    target: 'the panel; each CubeDashboardPanel.Item takes its own',
+    parts: [
+      { suffix: 'title', element: 'the title (item: its topic)' },
+      { suffix: 'error', element: 'the error count' },
+      { suffix: 'time', element: 'the time' },
+      { suffix: 'link', element: 'the View all link' },
+      { suffix: 'subtext', element: "an item's subtext" },
+      { suffix: 'body', element: "an item's content" },
+    ],
+  },
+  {
+    component: 'CubeCollapsiblePanelLayout',
+    target: 'the layout; LeftPanel and RightPanel take their own',
+    parts: [
+      { suffix: 'toggle', element: "the left panel's show / hide button" },
+      { suffix: 'close', element: "the right panel's close button" },
+    ],
+  },
+  {
+    component: 'CubePercentagePieChart',
+    target: 'the chart',
+    parts: [
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'value', element: 'the percentage' },
+      { suffix: 'total', element: 'the total with its unit' },
+      { suffix: 'used', element: 'the "used / total" line' },
+      { suffix: 'over-threshold', element: 'the over-threshold message' },
+    ],
+  },
+  {
+    component: 'CubeCountSegmentedChart',
+    target: 'the chart',
+    parts: [
+      { suffix: 'title', element: 'the title' },
+      { suffix: 'subtext', element: 'the subtext' },
+      { suffix: 'bar', element: 'the segmented bar' },
+      { suffix: 'item', element: 'each count, with data-key (its name)' },
+      {
+        suffix: 'value',
+        element: "each count's number, with data-key (its name)",
+      },
+    ],
+  },
+  {
+    component: 'CubeSegmentedBar',
+    target: 'the <svg>',
+    parts: [],
+  },
+  {
+    component: 'CubeColumnChart',
+    target:
+      'the chart (its bars are drawn on a canvas, so a test cannot read them)',
+    parts: [
+      {
+        suffix: 'empty',
+        element: 'the "No Data" state, which replaces the chart',
+      },
+    ],
+  },
+  {
     component: 'CubeHyperlink',
     target: 'the link itself (it also takes data-key)',
     parts: [],
@@ -607,6 +745,11 @@ export const Guide: Story = {
       <StoryLayout.Section title="Parts by component">
         <div className="flex flex-col gap-y-4">
           <PartsTable />
+          <CaptionText>
+            Not tagged, because no test acts on or reads them: CubeSkeleton,
+            CubeIcon, CubeStroke, the dividers and the colour dots. If a screen
+            needs one, tag it in the app, in a wrapper.
+          </CaptionText>
           <CaptionText>
             CubeCheckbox and CubeRadioButton hide their real{' '}
             <InlineCode>{'<input>'}</InlineCode>, so their test ID is on the
