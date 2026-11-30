@@ -63,6 +63,13 @@ export const cubeTestIdParts = [
   'detail',
   'log',
   'copy',
+  'label',
+  'time',
+  'tag',
+  'subtext',
+  'used',
+  'over-threshold',
+  'bar',
 ] as const
 
 export type CubeTestIdPart = (typeof cubeTestIdParts)[number]

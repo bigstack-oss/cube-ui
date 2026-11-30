@@ -53,3 +53,29 @@ describe('CubeIconText', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeIconText test IDs', () => {
+  it('tags the text', () => {
+    render(
+      <CubeIconText type="primary" data-testid="role">
+        Admin
+      </CubeIconText>,
+    )
+
+    expect(screen.getByTestId('role')).toHaveTextContent('Admin')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeIconText type="primary" data-testid={testId}>
+          Admin
+        </CubeIconText>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

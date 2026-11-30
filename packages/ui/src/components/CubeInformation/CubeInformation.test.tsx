@@ -53,3 +53,23 @@ describe('CubeInformation', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeInformation test IDs', () => {
+  it('tags the information box', () => {
+    render(<CubeInformation data-testid="hint">Read this</CubeInformation>)
+
+    expect(screen.getByTestId('hint')).toHaveTextContent('Read this')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeInformation data-testid={testId}>Read this</CubeInformation>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

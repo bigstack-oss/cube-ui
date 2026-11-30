@@ -63,3 +63,32 @@ describe('CubeStackCard', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeStackCard test IDs', () => {
+  it('tags the card and its parts', () => {
+    render(
+      <CubeStackCard data-testid="stack" title="Compute" subtext="3 nodes">
+        Healthy
+      </CubeStackCard>,
+    )
+
+    expect(screen.getByTestId('stack')).toBeInTheDocument()
+    expect(screen.getByTestId('stack-title')).toHaveTextContent('Compute')
+    expect(screen.getByTestId('stack-subtext')).toHaveTextContent('3 nodes')
+    expect(screen.getByTestId('stack-body')).toHaveTextContent('Healthy')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeStackCard data-testid={testId} title="Compute" subtext="3 nodes">
+          Healthy
+        </CubeStackCard>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

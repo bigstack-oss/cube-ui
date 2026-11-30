@@ -1,9 +1,12 @@
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import { Dot45 } from '../Svgs/Dot45'
 import { twMerge } from 'tailwind-merge'
 
-export const CubeDotSpinner45 = (props: PropsWithClassName) => {
-  const { className } = props
+export const CubeDotSpinner45 = (
+  props: PropsWithClassName & CubeTestIdProps,
+) => {
+  const { className, 'data-testid': testId } = props
 
   return (
     <div
@@ -12,6 +15,7 @@ export const CubeDotSpinner45 = (props: PropsWithClassName) => {
         'relative inline size-4 text-cosmos-primary',
         className,
       )}
+      data-testid={testId}
     >
       <Dot45 className="absolute rotate-0 animate-cube-dot-spinner-45-vector-0" />
       <Dot45 className="absolute rotate-45 animate-cube-dot-spinner-45-vector-1" />

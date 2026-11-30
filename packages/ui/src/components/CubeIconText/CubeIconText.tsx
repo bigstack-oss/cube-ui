@@ -3,9 +3,14 @@ import type { CubeIconTextProps } from './cubeIconTextTypes'
 import { iconText } from './cubeIconTextStyles'
 
 export const CubeIconText = (props: CubeIconTextProps) => {
-  const { className, type, children } = props
+  const { className, type, children, 'data-testid': testId } = props
 
   return (
-    <span className={twMerge(iconText({ type }), className)}>{children}</span>
+    <span
+      className={twMerge(iconText({ type }), className)}
+      data-testid={testId || undefined}
+    >
+      {children}
+    </span>
   )
 }

@@ -68,3 +68,24 @@ describe('CubeResourceUsageBar', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeResourceUsageBar test IDs', () => {
+  it('tags the bar and its percentage', () => {
+    render(<CubeResourceUsageBar progress={60} data-testid="disk" />)
+
+    expect(screen.getByTestId('disk')).toBeInTheDocument()
+    expect(screen.getByTestId('disk-value')).toHaveTextContent('60%')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeResourceUsageBar progress={60} data-testid={testId} />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

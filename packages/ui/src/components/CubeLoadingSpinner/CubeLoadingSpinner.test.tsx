@@ -25,3 +25,29 @@ describe('CubeLoadingSpinner', () => {
     expect(container.firstChild).toHaveClass('custom-class')
   })
 })
+
+describe('CubeLoadingSpinner test IDs', () => {
+  it.each(['dot45', 'dot120', 'cube'] as const)(
+    'tags the %s spinner, so a test can wait for it to go away',
+    (variant) => {
+      const { container } = render(
+        <CubeLoadingSpinner variant={variant} data-testid="loading" />,
+      )
+
+      expect(
+        container.querySelectorAll('[data-testid="loading"]'),
+      ).toHaveLength(1)
+    },
+  )
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeLoadingSpinner variant="dot45" data-testid={testId} />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

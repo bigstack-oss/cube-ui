@@ -72,3 +72,46 @@ describe('CubeMessage', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeMessage test IDs', () => {
+  it('tags the message and its parts', () => {
+    render(
+      <CubeMessage
+        data-testid="notice"
+        label="Deploy"
+        time="10:30"
+        tag="New"
+        title="Done"
+      >
+        All good
+      </CubeMessage>,
+    )
+
+    expect(screen.getByTestId('notice')).toBeInTheDocument()
+    expect(screen.getByTestId('notice-label')).toHaveTextContent('Deploy')
+    expect(screen.getByTestId('notice-time')).toHaveTextContent('10:30')
+    expect(screen.getByTestId('notice-tag')).toHaveTextContent('New')
+    expect(screen.getByTestId('notice-title')).toHaveTextContent('Done')
+    expect(screen.getByTestId('notice-body')).toHaveTextContent('All good')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeMessage
+          data-testid={testId}
+          label="Deploy"
+          time="10:30"
+          tag="New"
+          title="Done"
+        >
+          All good
+        </CubeMessage>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

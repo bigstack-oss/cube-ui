@@ -41,3 +41,25 @@ describe('CubeStatusReaction', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeStatusReaction test IDs', () => {
+  it('tags the reaction and exposes its untranslated status as data-status', () => {
+    render(<CubeStatusReaction status="failed" data-testid="step" />)
+
+    const reaction = screen.getByTestId('step')
+    expect(reaction).toHaveTextContent('Failed')
+    expect(reaction).toHaveAttribute('data-status', 'failed')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeStatusReaction status="failed" data-testid={testId} />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-status]')).toBeNull()
+    },
+  )
+})

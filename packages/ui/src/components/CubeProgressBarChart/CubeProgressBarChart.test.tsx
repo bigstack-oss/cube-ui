@@ -99,3 +99,55 @@ describe('CubeProgressBarChart', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeProgressBarChart test IDs', () => {
+  it('tags the chart, its texts and its bar', () => {
+    render(
+      <CubeProgressBarChart
+        data-testid="storage"
+        title="Storage"
+        subtext="6/10 TB"
+        progress={60}
+      />,
+    )
+
+    expect(screen.getByTestId('storage')).toBeInTheDocument()
+    expect(screen.getByTestId('storage-title')).toHaveTextContent('Storage')
+    expect(screen.getByTestId('storage-subtext')).toHaveTextContent('6/10 TB')
+    expect(screen.getByTestId('storage-progress')).toBeInTheDocument()
+    expect(screen.getByTestId('storage-progress-value')).toHaveTextContent(
+      '60%',
+    )
+  })
+
+  it('tags nothing in the bar while it loads', () => {
+    render(
+      <CubeProgressBarChart
+        data-testid="storage"
+        title="Storage"
+        progress={60}
+        isLoading
+      />,
+    )
+
+    expect(screen.getByTestId('storage-title')).toBeInTheDocument()
+    expect(screen.queryByTestId('storage-progress')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeProgressBarChart
+          data-testid={testId}
+          title="Storage"
+          subtext="6/10 TB"
+          progress={60}
+        />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

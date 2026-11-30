@@ -1,3 +1,5 @@
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
+
 export const cubeStatusReactionNeutralStatuses = ['neutral'] as const
 
 export const cubeStatusReactionSuccessStatuses = [
@@ -32,4 +34,4 @@ export type CubeStatusReactionType = (typeof cubeStatusReactionTypes)[number]
 export type CubeStatusReactionProps = {
   status: CubeStatusReactionStatus
   message?: string
-}
+} & CubeTestIdProps

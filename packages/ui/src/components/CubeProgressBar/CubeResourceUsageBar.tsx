@@ -20,7 +20,7 @@ const getProgressColor = (progress: number): BackgroundColorClass => {
 }
 
 export const CubeResourceUsageBar = (props: CubeResourceUsageBarProps) => {
-  const { className, progress } = props
+  const { className, progress, 'data-testid': testId } = props
 
   const cubeProgressBarRef = useRef<CubeProgressBarRef | null>(null)
 
@@ -39,6 +39,7 @@ export const CubeResourceUsageBar = (props: CubeResourceUsageBarProps) => {
       className={className}
       progress={progress}
       color={color}
+      data-testid={testId}
     >
       {overThresholdFillWidthPercentage > 0 && (
         <div

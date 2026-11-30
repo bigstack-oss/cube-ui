@@ -5,6 +5,7 @@ import {
   MonochromeWarningFilled,
   MonochromeXSmall,
 } from '@icons'
+import { testIdOf } from '@utils/testId'
 import { CubeHyperlink } from '../CubeHyperlink/CubeHyperlink'
 import type { SvgElement } from '../CubeIcon/cubeIconTypes'
 import type { CubeNaggingProps, CubeNaggingType } from './cubeNaggingTypes'
@@ -26,8 +27,16 @@ const typeIcons: Record<CubeNaggingType, SvgElement> = {
 }
 
 export const CubeNagging = (props: CubeNaggingProps) => {
-  const { className, type, variant, title, titleClassName, description, link } =
-    props
+  const {
+    className,
+    type,
+    variant,
+    title,
+    titleClassName,
+    description,
+    link,
+    'data-testid': testId,
+  } = props
 
   const isVariantSidebar = variant === 'sidebar'
 
@@ -40,6 +49,7 @@ export const CubeNagging = (props: CubeNaggingProps) => {
           'primary-body4 font-semibold text-functional-title',
           titleClassName,
         )}
+        data-testid={testIdOf(testId, 'title')}
       >
         {title}
       </div>
@@ -56,6 +66,7 @@ export const CubeNagging = (props: CubeNaggingProps) => {
               size="sm"
               href={link.href}
               onClick={link.onClick}
+              data-testid={testIdOf(testId, 'link')}
             >
               {link.text}
             </CubeHyperlink>
@@ -82,6 +93,7 @@ export const CubeNagging = (props: CubeNaggingProps) => {
       <MonochromeXSmall
         className="icon-md cursor-pointer text-functional-text"
         onClick={onClose}
+        data-testid={testIdOf(testId, 'close')}
       />
     )
   }
@@ -96,7 +108,14 @@ export const CubeNagging = (props: CubeNaggingProps) => {
         return null
       }
 
-      return <div className={descriptionContainerClass}>{description}</div>
+      return (
+        <div
+          className={descriptionContainerClass}
+          data-testid={testIdOf(testId, 'body')}
+        >
+          {description}
+        </div>
+      )
     }
 
     const renderDescriptionList = (description: string[]) => {
@@ -105,10 +124,19 @@ export const CubeNagging = (props: CubeNaggingProps) => {
       }
 
       return (
-        <div className={descriptionContainerClass}>
+        <div
+          className={descriptionContainerClass}
+          data-testid={testIdOf(testId, 'body')}
+        >
           <ul className="list-outside list-disc pl-4">
             {description.map((item) => (
-              <li key={item}>{item}</li>
+              <li
+                key={item}
+                data-testid={testIdOf(testId, 'item')}
+                data-key={testId ? item : undefined}
+              >
+                {item}
+              </li>
             ))}
           </ul>
         </div>
@@ -129,6 +157,7 @@ export const CubeNagging = (props: CubeNaggingProps) => {
             size="sm"
             href={link.href}
             onClick={link.onClick}
+            data-testid={testIdOf(testId, 'link')}
           >
             {link.text}
           </CubeHyperlink>
@@ -139,7 +168,10 @@ export const CubeNagging = (props: CubeNaggingProps) => {
   }
 
   return (
-    <div className={twMerge(nagging({ type }), className)}>
+    <div
+      className={twMerge(nagging({ type }), className)}
+      data-testid={testId || undefined}
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-start gap-2">
           {icon}

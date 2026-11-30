@@ -1,4 +1,5 @@
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 
 export const cubeIconTextTypes = [
   'primary',
@@ -15,4 +16,4 @@ export type CubeIconTextType = (typeof cubeIconTextTypes)[number]
 export type CubeIconTextProps = PropsWithClassName & {
   type: CubeIconTextType
   children: string
-}
+} & CubeTestIdProps

@@ -22,7 +22,9 @@ const iconMap: Record<CubeStatusReactionType, SvgComponent> = {
 }
 
 export const CubeStatusReaction = (props: CubeStatusReactionProps) => {
-  const { status, message } = props
+  const { status, message, 'data-testid': testIdProp } = props
+
+  const testId = testIdProp || undefined
 
   const type = computeStatusType(status)
   const Icon = iconMap[type]
@@ -42,7 +44,12 @@ export const CubeStatusReaction = (props: CubeStatusReactionProps) => {
   }
 
   return (
-    <div className={twMerge(statusReaction({ type }))}>
+    <div
+      className={twMerge(statusReaction({ type }))}
+      data-testid={testId}
+      // The untranslated value, so a test does not depend on the language.
+      data-status={testId ? status : undefined}
+    >
       <Icon className="icon-md-sm shrink-0" />
       <span>{getMessage()}</span>
     </div>

@@ -122,3 +122,30 @@ describe('CubeProgressBar', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeProgressBar test IDs', () => {
+  it('tags the bar and its percentage', () => {
+    render(
+      <CubeProgressBar progress={45} color="bg-chart-1" data-testid="cpu" />,
+    )
+
+    expect(screen.getByTestId('cpu')).toBeInTheDocument()
+    expect(screen.getByTestId('cpu-value')).toHaveTextContent('45%')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeProgressBar
+          progress={45}
+          color="bg-chart-1"
+          data-testid={testId}
+        />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

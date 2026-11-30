@@ -169,3 +169,72 @@ describe('CubeNagging', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeNagging test IDs', () => {
+  it('tags the banner and its parts, and the close icon works', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(
+      <CubeNagging
+        data-testid="quota"
+        type="warning"
+        variant="top"
+        title="Quota almost full"
+        description={['Disk at 90%', 'Memory at 85%']}
+        link={{ text: 'Details', href: '/quota' }}
+        onClose={onClose}
+      />,
+    )
+
+    expect(screen.getByTestId('quota')).toBeInTheDocument()
+    expect(screen.getByTestId('quota-title')).toHaveTextContent(
+      'Quota almost full',
+    )
+    expect(screen.getByTestId('quota-link')).toHaveTextContent('Details')
+    expect(screen.getByTestId('quota-body')).toBeInTheDocument()
+    const items = screen.getAllByTestId('quota-item')
+    expect(items.map((item) => item.getAttribute('data-key'))).toEqual([
+      'Disk at 90%',
+      'Memory at 85%',
+    ])
+
+    await user.click(screen.getByTestId('quota-close'))
+
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('tags the link of the sidebar variant', () => {
+    render(
+      <CubeNagging
+        data-testid="quota"
+        type="error"
+        variant="sidebar"
+        title="Quota full"
+        link={{ text: 'Details', href: '/quota' }}
+      />,
+    )
+
+    expect(screen.getByTestId('quota-link')).toHaveTextContent('Details')
+    expect(screen.queryByTestId('quota-close')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeNagging
+          data-testid={testId}
+          type="warning"
+          variant="top"
+          title="T"
+          description={['a', 'b']}
+          link={{ text: 'L', href: '/x' }}
+          onClose={() => {}}
+        />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})
