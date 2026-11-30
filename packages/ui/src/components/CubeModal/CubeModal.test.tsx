@@ -1,4 +1,4 @@
-import { createRef, useState } from 'react'
+import { createRef, useRef, useState, type ReactNode } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -426,41 +426,38 @@ describe('CubeModal focus management', () => {
     expect(opener).toHaveFocus()
   })
 
-  it('does not move focus when the opener left the page', async () => {
+  it('does not call focus on an opener that left the page', async () => {
     const user = userEvent.setup()
     const Gone = () => {
       const [isOpen, setIsOpen] = useState(false)
       const [showOpener, setShowOpener] = useState(true)
       return (
         <>
-          {showOpener && (
-            <button
-              onClick={() => {
-                setIsOpen(true)
-                setShowOpener(false)
-              }}
-            >
-              Open
-            </button>
-          )}
+          {showOpener && <button onClick={() => setIsOpen(true)}>Open</button>}
           <button>Elsewhere</button>
           <CubeModal
             title="Delete resource"
             isOpen={isOpen}
             onCloseClick={() => setIsOpen(false)}
           >
-            Body
+            <button onClick={() => setShowOpener(false)}>Remove opener</button>
           </CubeModal>
         </>
       )
     }
     render(<Gone />)
-    await user.click(screen.getByRole('button', { name: 'Open' }))
+    const opener = screen.getByRole('button', { name: 'Open' })
+    await user.click(opener)
+    // user-event focuses what it clicks, so count only what the modal does.
+    const focusSpy = vi.spyOn(opener, 'focus')
+    // The opener leaves while the modal is open, so the modal has to notice
+    // when it closes, not only when it opens.
+    await user.click(screen.getByRole('button', { name: 'Remove opener' }))
+    expect(opener).not.toBeInTheDocument()
 
     await user.keyboard('{Escape}')
 
-    // Where focus lands is the browser's call once the dialog hides; the modal
-    // must not push it onto some other control on the page.
+    expect(focusSpy).not.toHaveBeenCalled()
     expect(screen.getByRole('button', { name: 'Elsewhere' })).not.toHaveFocus()
   })
 
@@ -492,5 +489,87 @@ describe('CubeModal focus management', () => {
       screen.getByRole('button', { name: 'Close' }),
     )
     menu.remove()
+  })
+
+  it('leaves focus where the app moved it when the modal closes', async () => {
+    const user = userEvent.setup()
+    const Moves = () => {
+      const [isOpen, setIsOpen] = useState(false)
+      const nextRef = useRef<HTMLInputElement>(null)
+      return (
+        <>
+          <button onClick={() => setIsOpen(true)}>Open</button>
+          <input aria-label="New row" ref={nextRef} />
+          <CubeModal
+            title="Create item"
+            isOpen={isOpen}
+            onCloseClick={() => setIsOpen(false)}
+            onActionClick={() => {
+              setIsOpen(false)
+              nextRef.current?.focus()
+            }}
+          >
+            Body
+          </CubeModal>
+        </>
+      )
+    }
+    render(<Moves />)
+    await user.click(screen.getByRole('button', { name: 'Open' }))
+
+    await user.click(screen.getByRole('button', { name: 'Action' }))
+
+    expect(screen.getByRole('textbox', { name: 'New row' })).toHaveFocus()
+  })
+
+  describe('wrapping at the controls Tab really reaches', () => {
+    const renderWithBody = async (body: ReactNode) => {
+      const user = userEvent.setup()
+      render(
+        <>
+          <button>Behind the modal</button>
+          <CubeModal
+            isOpen
+            title="Delete resource"
+            isCancelButtonVisible={false}
+            isActionButtonVisible={false}
+            onCloseClick={vi.fn()}
+          >
+            {body}
+          </CubeModal>
+        </>,
+      )
+      return user
+    }
+
+    it('skips a control inside a disabled fieldset', async () => {
+      const user = await renderWithBody(
+        <>
+          <button>Last real</button>
+          <fieldset disabled>
+            <button>Dead</button>
+          </fieldset>
+        </>,
+      )
+      screen.getByRole('button', { name: 'Last real' }).focus()
+
+      await user.tab()
+
+      expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    })
+
+    it('counts only the checked radio of a group', async () => {
+      const user = await renderWithBody(
+        <>
+          <input type="radio" name="size" aria-label="Small" defaultChecked />
+          <input type="radio" name="size" aria-label="Large" />
+        </>,
+      )
+      screen.getByRole('radio', { name: 'Small' }).focus()
+
+      await user.tab()
+
+      expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    })
   })
 })

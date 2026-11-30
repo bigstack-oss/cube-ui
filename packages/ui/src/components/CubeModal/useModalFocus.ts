@@ -21,9 +21,33 @@ const isVisible = (element: HTMLElement): boolean =>
     ? element.checkVisibility({ visibilityProperty: true })
     : true
 
+// Tab visits only the checked radio of a group, or the first when none is checked.
+const isSkippedRadio = (element: HTMLElement): boolean => {
+  if (
+    !(element instanceof HTMLInputElement) ||
+    element.type !== 'radio' ||
+    !element.name ||
+    element.checked
+  ) {
+    return false
+  }
+  const scope = element.form ?? element.ownerDocument
+  return Boolean(
+    scope.querySelector(
+      `input[type="radio"][name="${CSS.escape(element.name)}"]:checked`,
+    ),
+  )
+}
+
+// What Tab really stops on, which the selector alone over-counts: a control inside a
+// disabled fieldset cannot take focus. (A fieldset's first legend is exempt in the
+// spec; no cube-ui modal uses one.)
 const getTabbables = (dialog: HTMLElement): HTMLElement[] =>
   Array.from(dialog.querySelectorAll<HTMLElement>(tabbableSelector)).filter(
-    isVisible,
+    (element) =>
+      isVisible(element) &&
+      !element.closest('fieldset:disabled') &&
+      !isSkippedRadio(element),
   )
 
 /**
@@ -87,7 +111,15 @@ export const useModalFocus = (options: UseModalFocusOptions): void => {
 
     return () => {
       window.removeEventListener('keydown', onKeyDown)
+
+      // Give focus back only when it is still in the dialog, or nowhere. If the app
+      // moved it on purpose (an action that focuses the new row) or the user clicked
+      // another field while the dialog fades out, that choice stands.
+      const active = document.activeElement
+      const focusIsFree =
+        !active || active === document.body || dialog.contains(active)
       if (
+        focusIsFree &&
         opener instanceof HTMLElement &&
         opener !== document.body &&
         opener.isConnected
