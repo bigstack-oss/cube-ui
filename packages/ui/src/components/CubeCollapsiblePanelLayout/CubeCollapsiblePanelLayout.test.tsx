@@ -195,3 +195,64 @@ describe('CubeCollapsiblePanelLayout', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeCollapsiblePanelLayout test IDs', () => {
+  it('tags the layout, both panels and the default buttons', async () => {
+    const user = userEvent.setup()
+    render(
+      <CubeCollapsiblePanelLayout data-testid="layout">
+        <CubeCollapsiblePanelLayout.LeftPanel data-testid="list" topic="List">
+          Left content
+        </CubeCollapsiblePanelLayout.LeftPanel>
+        <CubeCollapsiblePanelLayout.RightPanel
+          data-testid="detail"
+          topic="Detail"
+        >
+          Right content
+        </CubeCollapsiblePanelLayout.RightPanel>
+      </CubeCollapsiblePanelLayout>,
+    )
+
+    expect(screen.getByTestId('layout')).toContainElement(
+      screen.getByTestId('list'),
+    )
+    expect(screen.getByTestId('list-title')).toHaveTextContent('List')
+    expect(screen.getByTestId('detail-title')).toHaveTextContent('Detail')
+
+    await user.click(screen.getByTestId('detail-close'))
+    expect(screen.getByTestId('list-toggle')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
+
+    await user.click(screen.getByTestId('list-toggle'))
+    expect(screen.getByTestId('list-toggle')).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    )
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeCollapsiblePanelLayout data-testid={testId}>
+          <CubeCollapsiblePanelLayout.LeftPanel
+            data-testid={testId}
+            topic="List"
+          >
+            Left content
+          </CubeCollapsiblePanelLayout.LeftPanel>
+          <CubeCollapsiblePanelLayout.RightPanel
+            data-testid={testId}
+            topic="Detail"
+          >
+            Right content
+          </CubeCollapsiblePanelLayout.RightPanel>
+        </CubeCollapsiblePanelLayout>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

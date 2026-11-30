@@ -1,4 +1,5 @@
 import { twMerge } from 'tailwind-merge'
+import { testIdOf } from '@utils/testId'
 import { CubeGeneralPanelContainer } from './CubeGeneralPanelContainer'
 import { CubeGeneralPanelTitleBar } from './CubeGeneralPanelTitleBar'
 import { generalPanel } from './cubeGeneralPanelStyles'
@@ -14,6 +15,7 @@ export const CubeGeneralPanel = (props: CubeGeneralPanelProps) => {
     rightSlot,
     subtext,
     titleBarProps,
+    'data-testid': testId,
   } = props
 
   const renderHeader = () => {
@@ -23,7 +25,10 @@ export const CubeGeneralPanel = (props: CubeGeneralPanelProps) => {
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-x-3">
           {topic && (
-            <span className="secondary-h4 font-semibold text-functional-title">
+            <span
+              className="secondary-h4 font-semibold text-functional-title"
+              data-testid={testIdOf(testId, 'title')}
+            >
               {topic}
             </span>
           )}
@@ -35,17 +40,33 @@ export const CubeGeneralPanel = (props: CubeGeneralPanelProps) => {
   }
 
   return (
-    <CubeGeneralPanelContainer className={containerClassName}>
-      {titleBarProps && <CubeGeneralPanelTitleBar {...titleBarProps} />}
+    <CubeGeneralPanelContainer
+      className={containerClassName}
+      data-testid={testId}
+    >
+      {titleBarProps && (
+        <CubeGeneralPanelTitleBar
+          data-testid={testIdOf(testId, 'header')}
+          {...titleBarProps}
+        />
+      )}
       <div
         className={twMerge(generalPanel(), classNameProps)}
         style={{ boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)' }}
       >
         {renderHeader()}
         {subtext && (
-          <span className="primary-body3 text-functional-text">{subtext}</span>
+          <span
+            className="primary-body3 text-functional-text"
+            data-testid={testIdOf(testId, 'subtext')}
+          >
+            {subtext}
+          </span>
         )}
-        <div className="primary-body5 text-functional-text-light">
+        <div
+          className="primary-body5 text-functional-text-light"
+          data-testid={testIdOf(testId, 'body')}
+        >
           {children}
         </div>
       </div>

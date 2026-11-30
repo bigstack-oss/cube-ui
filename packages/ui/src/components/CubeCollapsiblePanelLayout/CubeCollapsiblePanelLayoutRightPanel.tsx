@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeX } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
+import { testIdOf } from '@utils/testId'
 import { CubeGeneralPanel } from '../CubeGeneralPanel/CubeGeneralPanel'
 import { CubeCollapsiblePanelLayoutContext } from './cubeCollapsiblePanelLayoutContext'
 import {
@@ -13,7 +14,13 @@ import type { CubeCollapsiblePanelLayoutRightPanelProps } from './cubeCollapsibl
 export const CubeCollapsiblePanelLayoutRightPanel = (
   props: CubeCollapsiblePanelLayoutRightPanelProps,
 ) => {
-  const { rightSlot, children, className, ...restProps } = props
+  const {
+    rightSlot,
+    children,
+    className,
+    'data-testid': testId,
+    ...restProps
+  } = props
 
   const { rightPanelWidth, isOpen, close } = useContext(
     CubeCollapsiblePanelLayoutContext,
@@ -26,6 +33,7 @@ export const CubeCollapsiblePanelLayoutRightPanel = (
       className={closeButtonStyle()}
       onClick={close}
       aria-label={t('component.collapsiblePanelLayout.closePanel')}
+      data-testid={testIdOf(testId, 'close')}
     >
       <MonochromeX className="icon-lg text-functional-text" />
     </button>
@@ -43,6 +51,7 @@ export const CubeCollapsiblePanelLayoutRightPanel = (
     >
       <CubeGeneralPanel
         {...restProps}
+        data-testid={testId}
         className="overflow-hidden"
         rightSlot={
           <>

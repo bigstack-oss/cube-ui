@@ -222,3 +222,75 @@ describe('CubeDashboardPanel', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeDashboardPanel test IDs', () => {
+  it('tags the panel, its header and each item', () => {
+    render(
+      <CubeDashboardPanel
+        data-testid="compute"
+        title="Compute"
+        errorCount={2}
+        time="10:30"
+        hyperLinkProps={{ href: '/compute' }}
+      >
+        <CubeDashboardPanel.Item
+          data-testid="cpu"
+          topic="CPU"
+          subtext="45%"
+          button={<CubeButton usage="text-only">Open</CubeButton>}
+        >
+          Details
+        </CubeDashboardPanel.Item>
+      </CubeDashboardPanel>,
+    )
+
+    expect(screen.getByTestId('compute')).toContainElement(
+      screen.getByTestId('cpu'),
+    )
+    expect(screen.getByTestId('compute-title')).toHaveTextContent('Compute')
+    expect(screen.getByTestId('compute-error')).toHaveTextContent('2')
+    expect(screen.getByTestId('compute-time')).toHaveTextContent('10:30')
+    expect(screen.getByTestId('compute-link')).toHaveAttribute(
+      'href',
+      '/compute',
+    )
+    expect(screen.getByTestId('cpu-title')).toHaveTextContent('CPU')
+    expect(screen.getByTestId('cpu-subtext')).toHaveTextContent('45%')
+    expect(screen.getByTestId('cpu-body')).toHaveTextContent('Details')
+  })
+
+  it('has no error part when there is no error', () => {
+    render(
+      <CubeDashboardPanel data-testid="compute" title="Compute">
+        Body
+      </CubeDashboardPanel>,
+    )
+
+    expect(screen.queryByTestId('compute-error')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeDashboardPanel
+          data-testid={testId}
+          title="Compute"
+          errorCount={2}
+          time="10:30"
+          hyperLinkProps={{ href: '/compute' }}
+        >
+          <CubeDashboardPanel.Item
+            data-testid={testId}
+            topic="CPU"
+            subtext="45%"
+          >
+            Details
+          </CubeDashboardPanel.Item>
+        </CubeDashboardPanel>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

@@ -1,5 +1,6 @@
 import { cloneElement } from 'react'
 import { twMerge } from 'tailwind-merge'
+import { testIdOf } from '@utils/testId'
 import { CubeSkeleton } from '../CubeSkeleton/CubeSkeleton'
 import { dashboardPanelItem } from './cubeDashboardPanelStyles'
 import type { CubeDashboardPanelItemProps } from './cubeDashboardPanelTypes'
@@ -12,6 +13,7 @@ export const CubeDashboardPanelItem = (props: CubeDashboardPanelItemProps) => {
     isSubtextLoading = false,
     button,
     children,
+    'data-testid': testId,
   } = props
 
   const className = twMerge(dashboardPanelItem(), classNameProp)
@@ -24,7 +26,14 @@ export const CubeDashboardPanelItem = (props: CubeDashboardPanelItemProps) => {
       return null
     }
 
-    return <span className="primary-body3 text-functional-text">{subtext}</span>
+    return (
+      <span
+        className="primary-body3 text-functional-text"
+        data-testid={testIdOf(testId, 'subtext')}
+      >
+        {subtext}
+      </span>
+    )
   }
 
   const renderHeader = () => {
@@ -33,7 +42,10 @@ export const CubeDashboardPanelItem = (props: CubeDashboardPanelItemProps) => {
     return (
       <div className="flex items-center gap-x-3">
         {topic && (
-          <span className="primary-body2 font-medium text-functional-title">
+          <span
+            className="primary-body2 font-medium text-functional-title"
+            data-testid={testIdOf(testId, 'title')}
+          >
             {topic}
           </span>
         )}
@@ -51,9 +63,14 @@ export const CubeDashboardPanelItem = (props: CubeDashboardPanelItemProps) => {
   }
 
   return (
-    <div className={className}>
+    <div className={className} data-testid={testId || undefined}>
       {renderHeader()}
-      <div className="primary-body5 text-functional-text-light">{children}</div>
+      <div
+        className="primary-body5 text-functional-text-light"
+        data-testid={testIdOf(testId, 'body')}
+      >
+        {children}
+      </div>
       {renderFooter()}
     </div>
   )

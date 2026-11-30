@@ -15,6 +15,7 @@ export const CubeCollapsiblePanelLayout = (
     onControlledPanelOpenChange,
     rightPanelWidthPercentage = 50,
     children,
+    'data-testid': testId,
   } = props
 
   const [leftPanel, rightPanel] = children
@@ -47,7 +48,9 @@ export const CubeCollapsiblePanelLayout = (
     <CubeCollapsiblePanelLayoutContext.Provider
       value={{ rightPanelWidth, isOpen, toggle, close }}
     >
-      <div className={layout({ isOpen })}>{children}</div>
+      <div className={layout({ isOpen })} data-testid={testId || undefined}>
+        {children}
+      </div>
     </CubeCollapsiblePanelLayoutContext.Provider>
   )
 }

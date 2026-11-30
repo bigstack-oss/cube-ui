@@ -1,18 +1,21 @@
 import type { MouseEventHandler, ReactElement } from 'react'
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { CubeGeneralPanelProps } from '../CubeGeneralPanel/cubeGeneralPanelTypes'
 
 export type CubeCollapsiblePanelLayoutLeftPanelProps = Pick<
   CubeGeneralPanelProps,
   'children' | 'topic' | 'leftSlot' | 'rightSlot'
-> & {
-  customToggleButton?: ReactElement<{ onClick?: MouseEventHandler }>
-}
+> &
+  CubeTestIdProps & {
+    customToggleButton?: ReactElement<{ onClick?: MouseEventHandler }>
+  }
 
 export type CubeCollapsiblePanelLayoutRightPanelProps = PropsWithClassName &
+  CubeTestIdProps &
   Pick<CubeGeneralPanelProps, 'children' | 'topic' | 'leftSlot' | 'rightSlot'>
 
-export type CubeCollapsiblePanelLayoutProps = {
+export type CubeCollapsiblePanelLayoutProps = CubeTestIdProps & {
   /**
    * Whether the right panel is open by default
    * @default true

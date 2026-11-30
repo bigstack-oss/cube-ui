@@ -1,11 +1,13 @@
 import type { PropsWithChildren, ReactNode } from 'react'
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { CubeHyperlinkProps } from '../CubeHyperlink/cubeHyperlinkTypes'
 
 export type CubeGeneralPanelContainerProps = PropsWithChildren &
-  PropsWithClassName
+  PropsWithClassName &
+  CubeTestIdProps
 
-export type CubeGeneralPanelTitleBarProps = {
+export type CubeGeneralPanelTitleBarProps = CubeTestIdProps & {
   title?: string
   hyperLinkProps?: Pick<
     CubeHyperlinkProps,
@@ -20,7 +22,8 @@ export type CubeGeneralPanelTitleBarProps = {
 }
 
 export type CubeGeneralPanelProps = PropsWithChildren &
-  PropsWithClassName & {
+  PropsWithClassName &
+  CubeTestIdProps & {
     containerClassName?: string
     topic?: string
     leftSlot?: ReactNode

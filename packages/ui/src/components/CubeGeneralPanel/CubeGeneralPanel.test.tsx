@@ -132,3 +132,73 @@ describe('CubeGeneralPanel', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeGeneralPanel test IDs', () => {
+  it('tags the panel, its texts and its title bar', () => {
+    render(
+      <CubeGeneralPanel
+        data-testid="usage"
+        topic="CPU usage"
+        subtext="Last hour"
+        titleBarProps={{
+          title: 'Overview',
+          time: '10:30',
+          hyperLinkProps: { href: '/usage', children: 'View all' },
+        }}
+      >
+        Content Text
+      </CubeGeneralPanel>,
+    )
+
+    expect(screen.getByTestId('usage')).toContainElement(
+      screen.getByTestId('usage-body'),
+    )
+    expect(screen.getByTestId('usage-title')).toHaveTextContent('CPU usage')
+    expect(screen.getByTestId('usage-subtext')).toHaveTextContent('Last hour')
+    expect(screen.getByTestId('usage-body')).toHaveTextContent('Content Text')
+    expect(screen.getByTestId('usage-header')).toBeInTheDocument()
+    expect(screen.getByTestId('usage-header-title')).toHaveTextContent(
+      'Overview',
+    )
+    expect(screen.getByTestId('usage-header-time')).toHaveTextContent('10:30')
+    expect(screen.getByTestId('usage-header-link')).toHaveTextContent(
+      'View all',
+    )
+  })
+
+  it('tags a title bar used on its own', () => {
+    render(
+      <CubeGeneralPanel.TitleBar
+        data-testid="bar"
+        title="Overview"
+        time="10:30"
+      />,
+    )
+
+    expect(screen.getByTestId('bar')).toBeInTheDocument()
+    expect(screen.getByTestId('bar-title')).toHaveTextContent('Overview')
+    expect(screen.getByTestId('bar-time')).toHaveTextContent('10:30')
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeGeneralPanel
+          data-testid={testId}
+          topic="CPU usage"
+          subtext="Last hour"
+          titleBarProps={{
+            title: 'Overview',
+            time: '10:30',
+            hyperLinkProps: { href: '/usage', children: 'View all' },
+          }}
+        >
+          Content Text
+        </CubeGeneralPanel>,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

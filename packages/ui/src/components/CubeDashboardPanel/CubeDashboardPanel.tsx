@@ -12,6 +12,7 @@ export const CubeDashboardPanel = (props: CubeDashboardPanelProps) => {
     className: classNameProp,
     useContentWrapper = true,
     children,
+    'data-testid': testId,
     ...headerProps
   } = props
 
@@ -21,8 +22,9 @@ export const CubeDashboardPanel = (props: CubeDashboardPanelProps) => {
     <div
       className={className}
       style={{ boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)' }}
+      data-testid={testId || undefined}
     >
-      <CubeDashboardPanelHeader {...headerProps} />
+      <CubeDashboardPanelHeader data-testid={testId} {...headerProps} />
       {useContentWrapper ? (
         <CubeDashboardPanelContentBox>{children}</CubeDashboardPanelContentBox>
       ) : (

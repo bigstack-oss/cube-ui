@@ -9,6 +9,7 @@ import {
 import { isNil } from 'lodash'
 import { MonochromeInformationCircle } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
+import { testIdOf } from '@utils/testId'
 import { CubeGeneralPanel } from '../CubeGeneralPanel/CubeGeneralPanel'
 import { CubeCollapsiblePanelLayoutContext } from './cubeCollapsiblePanelLayoutContext'
 import { toggleButton } from './cubeCollapsiblePanelLayoutStyles'
@@ -17,7 +18,13 @@ import type { CubeCollapsiblePanelLayoutLeftPanelProps } from './cubeCollapsible
 export const CubeCollapsiblePanelLayoutLeftPanel = (
   props: CubeCollapsiblePanelLayoutLeftPanelProps,
 ) => {
-  const { customToggleButton, rightSlot, children, ...restProps } = props
+  const {
+    customToggleButton,
+    rightSlot,
+    children,
+    'data-testid': testId,
+    ...restProps
+  } = props
 
   const { isOpen, toggle } = useContext(CubeCollapsiblePanelLayoutContext)
   const { t } = useCubeUiTranslation()
@@ -30,6 +37,7 @@ export const CubeCollapsiblePanelLayoutLeftPanel = (
         onClick={() => toggle()}
         aria-label={t('component.collapsiblePanelLayout.togglePanel')}
         aria-expanded={isOpen}
+        data-testid={testIdOf(testId, 'toggle')}
       >
         <MonochromeInformationCircle className="icon-lg text-functional-text" />
       </button>
@@ -60,6 +68,7 @@ export const CubeCollapsiblePanelLayoutLeftPanel = (
   return (
     <CubeGeneralPanel
       {...restProps}
+      data-testid={testId}
       containerClassName="min-w-0 flex-1"
       rightSlot={
         <>

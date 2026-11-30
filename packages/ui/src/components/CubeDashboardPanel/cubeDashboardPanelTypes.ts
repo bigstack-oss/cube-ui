@@ -1,9 +1,10 @@
 import type { PropsWithChildren, ReactElement, ReactNode } from 'react'
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { CubeButtonProps } from '../CubeButton/cubeButtonTypes'
 import type { CubeHyperlinkProps } from '../CubeHyperlink/cubeHyperlinkTypes'
 
-export type CubeDashboardPanelHeaderProps = {
+export type CubeDashboardPanelHeaderProps = CubeTestIdProps & {
   title: string
   errorCount?: number
   time?: string | null
@@ -12,18 +13,18 @@ export type CubeDashboardPanelHeaderProps = {
    */
   isTimeLoading?: boolean
 } & (
-  | {
-      hyperLinkProps?: never
-      HyperLinkContainer?: never
-    }
-  | {
-      hyperLinkProps: Pick<
-        CubeHyperlinkProps,
-        'href' | 'disabled' | 'target' | 'onClick'
-      >
-      HyperLinkContainer?: ReactElement<PropsWithChildren>
-    }
-)
+    | {
+        hyperLinkProps?: never
+        HyperLinkContainer?: never
+      }
+    | {
+        hyperLinkProps: Pick<
+          CubeHyperlinkProps,
+          'href' | 'disabled' | 'target' | 'onClick'
+        >
+        HyperLinkContainer?: ReactElement<PropsWithChildren>
+      }
+  )
 
 export type CubeDashboardPanelProps = PropsWithChildren &
   PropsWithClassName &
@@ -39,7 +40,8 @@ export type CubeDashboardPanelRowProps = PropsWithChildren & PropsWithClassName
 export type CubeDashboardPanelColProps = PropsWithChildren & PropsWithClassName
 
 export type CubeDashboardPanelItemProps = PropsWithChildren &
-  PropsWithClassName & {
+  PropsWithClassName &
+  CubeTestIdProps & {
     topic?: string
     subtext?: string
     /**
