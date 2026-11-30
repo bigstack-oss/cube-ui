@@ -198,3 +198,78 @@ describe('CubePercentagePieChart', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubePercentagePieChart test IDs', () => {
+  it('tags the chart and the values a test reads', () => {
+    render(
+      <CubePercentagePieChart
+        data-testid="memory"
+        title="Memory"
+        unit="GB"
+        used={380}
+        total={755.1}
+      />,
+    )
+
+    expect(screen.getByTestId('memory')).toBeInTheDocument()
+    expect(screen.getByTestId('memory-title')).toHaveTextContent('Memory')
+    expect(screen.getByTestId('memory-value')).toHaveTextContent('50%')
+    expect(screen.getByTestId('memory-total')).toHaveTextContent('755.1 GB')
+    expect(screen.getByTestId('memory-used')).toHaveTextContent(
+      '380/755.1 GB Used',
+    )
+    expect(screen.queryByTestId('memory-over-threshold')).toBeNull()
+  })
+
+  it('tags the over-threshold message', () => {
+    render(
+      <CubePercentagePieChart
+        data-testid="memory"
+        title="Memory"
+        unit="GB"
+        used={90}
+        total={100}
+        thresholdPercentage={80}
+        overThresholdText="Over limit"
+      />,
+    )
+
+    expect(screen.getByTestId('memory-over-threshold')).toHaveTextContent(
+      'Over limit',
+    )
+  })
+
+  it('keeps the title tagged and tags nothing else while it loads', () => {
+    render(
+      <CubePercentagePieChart
+        data-testid="memory"
+        title="Memory"
+        unit="GB"
+        used={380}
+        total={755.1}
+        isLoading
+      />,
+    )
+
+    expect(screen.getByTestId('memory-title')).toBeInTheDocument()
+    expect(screen.queryByTestId('memory-value')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubePercentagePieChart
+          data-testid={testId}
+          title="Memory"
+          unit="GB"
+          used={90}
+          total={100}
+          thresholdPercentage={80}
+        />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

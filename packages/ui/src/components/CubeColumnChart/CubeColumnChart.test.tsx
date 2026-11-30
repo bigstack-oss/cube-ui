@@ -271,3 +271,60 @@ describe('CubeColumnChart', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeColumnChart test IDs', () => {
+  // The bars are drawn on a canvas, so only the chart and its empty state are
+  // in the DOM. The mocked <Bar> above carries its own test ID.
+  const own = ':not([data-testid="bar-chart"])'
+
+  it('tags the chart', () => {
+    const { container } = render(
+      <CubeColumnChart
+        data-testid="events"
+        data={items}
+        yAxisTitle="Occurrences"
+      />,
+    )
+
+    expect(screen.getByTestId('events')).toContainElement(
+      screen.getByTestId('bar-chart'),
+    )
+    expect(container.querySelectorAll(`[data-testid]${own}`)).toHaveLength(1)
+  })
+
+  it('tags the empty state', () => {
+    render(
+      <CubeColumnChart
+        data-testid="events"
+        data={[]}
+        yAxisTitle="Occurrences"
+      />,
+    )
+
+    expect(screen.getByTestId('events-empty')).toHaveTextContent('No Data')
+    expect(screen.queryByTestId('events')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeColumnChart
+          data-testid={testId}
+          data={items}
+          yAxisTitle="Occurrences"
+        />,
+      )
+      const { container: emptyContainer } = render(
+        <CubeColumnChart
+          data-testid={testId}
+          data={[]}
+          yAxisTitle="Occurrences"
+        />,
+      )
+
+      expect(container.querySelector(`[data-testid]${own}`)).toBeNull()
+      expect(emptyContainer.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

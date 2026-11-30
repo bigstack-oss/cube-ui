@@ -1,5 +1,6 @@
 import { useMemo, type MouseEvent, type ReactNode } from 'react'
 import type { PropsWithClassName } from '@shared-types/react-types'
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import { CubeTooltip } from '../CubeTooltip/CubeTooltip'
 import {
   computeChildrenTransform,
@@ -14,28 +15,29 @@ import { CubeSegmentedBarSkeleton } from './CubeSegmentedBarSkeleton'
 import { SegmentedRect } from './SegmentedRect'
 import { useSegmentedBarWidth } from './useSegmentedBarWidth'
 
-export type CubeSegmentedBarProps = PropsWithClassName & {
-  /**
-   * By default, the bar matches its parent's width.
-   * Use this prop to set a fixed width if the parent's width is unknown
-   * (e.g., in a table cell) or a specific width is needed.
-   */
-  width?: number
-  /**
-   * The start and end x-ticks may be cut-off,
-   * so we have to add padding to ensure they are fully visible.
-   */
-  paddingX?: number
-  barMarginTop?: number
-  /**
-   * @default false
-   */
-  rounded?: boolean
-  segments: Segment[]
-  onMouseEnterSegment?: (index: number, e: MouseEvent<SVGRectElement>) => void
-  onMouseLeaveSegment?: (index: number, e: MouseEvent<SVGRectElement>) => void
-  overlay?: (barWidth: number, svgHeight: number) => ReactNode
-} & WithChildrenProps
+export type CubeSegmentedBarProps = PropsWithClassName &
+  CubeTestIdProps & {
+    /**
+     * By default, the bar matches its parent's width.
+     * Use this prop to set a fixed width if the parent's width is unknown
+     * (e.g., in a table cell) or a specific width is needed.
+     */
+    width?: number
+    /**
+     * The start and end x-ticks may be cut-off,
+     * so we have to add padding to ensure they are fully visible.
+     */
+    paddingX?: number
+    barMarginTop?: number
+    /**
+     * @default false
+     */
+    rounded?: boolean
+    segments: Segment[]
+    onMouseEnterSegment?: (index: number, e: MouseEvent<SVGRectElement>) => void
+    onMouseLeaveSegment?: (index: number, e: MouseEvent<SVGRectElement>) => void
+    overlay?: (barWidth: number, svgHeight: number) => ReactNode
+  } & WithChildrenProps
 
 type WithChildrenProps =
   | {
@@ -61,6 +63,7 @@ export const CubeSegmentedBar = (props: CubeSegmentedBarProps) => {
     childrenDimensions,
     children,
     overlay,
+    'data-testid': testId,
   } = props
 
   if (width !== undefined && width <= 0) {
@@ -140,6 +143,7 @@ export const CubeSegmentedBar = (props: CubeSegmentedBarProps) => {
     <svg
       ref={svgRef}
       className={className}
+      data-testid={testId || undefined}
       viewBox={`0 0 ${containerWidth} ${svgHeight}`}
       width={containerWidth}
       height={svgHeight}

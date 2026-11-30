@@ -145,3 +145,73 @@ describe('CubeCountSegmentedChart', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeCountSegmentedChart test IDs', () => {
+  it('tags the chart, its texts and its bar', () => {
+    const { container } = render(
+      <CubeCountSegmentedChart
+        data-testid="vms"
+        title="VM Status"
+        subtext="52 Instances"
+        countInfos={countInfos}
+      />,
+    )
+
+    expect(screen.getByTestId('vms')).toBeInTheDocument()
+    expect(screen.getByTestId('vms-title')).toHaveTextContent('VM Status')
+    expect(screen.getByTestId('vms-subtext')).toHaveTextContent('52 Instances')
+    expect(container.querySelector('svg')).toBe(screen.getByTestId('vms-bar'))
+  })
+
+  it('tags each count, so a test reads one by its name', () => {
+    render(
+      <CubeCountSegmentedChart
+        data-testid="vms"
+        overview={{ name: 'Total', count: 52 }}
+        countInfos={countInfos}
+      />,
+    )
+
+    expect(
+      screen.getAllByTestId('vms-item').map((item) => item.dataset.key),
+    ).toEqual(['Total', 'Running', 'Stopped', 'Error'])
+    expect(
+      document.querySelector('[data-testid="vms-value"][data-key="Running"]'),
+    ).toHaveTextContent('51')
+    expect(
+      document.querySelector('[data-testid="vms-value"][data-key="Total"]'),
+    ).toHaveTextContent('52')
+  })
+
+  it('tags nothing in the counts while it loads', () => {
+    render(
+      <CubeCountSegmentedChart
+        data-testid="vms"
+        title="VM Status"
+        countInfos={countInfos}
+        isLoading
+      />,
+    )
+
+    expect(screen.getByTestId('vms-title')).toBeInTheDocument()
+    expect(screen.queryByTestId('vms-item')).toBeNull()
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeCountSegmentedChart
+          data-testid={testId}
+          title="VM Status"
+          subtext="52 Instances"
+          overview={{ name: 'Total', count: 52 }}
+          countInfos={countInfos}
+        />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+      expect(container.querySelector('[data-key]')).toBeNull()
+    },
+  )
+})

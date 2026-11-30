@@ -1,4 +1,5 @@
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
+import { testIdOf } from '@utils/testId'
 import { CubePercentagePieChartPie } from './CubePercentagePieChartPie'
 import { CubePercentagePieChartSkeleton } from './CubePercentagePieChartSkeleton'
 import {
@@ -32,6 +33,7 @@ export const CubePercentagePieChart = (props: CubePercentagePieChartProps) => {
     percentageFormatter = defaultPercentageFormatter,
     overThresholdText: overThresholdTextProps,
     isLoading = false,
+    'data-testid': testId,
   } = props
 
   const { t } = useCubeUiTranslation()
@@ -46,8 +48,10 @@ export const CubePercentagePieChart = (props: CubePercentagePieChartProps) => {
   const isOverThreshold = chartPercentage > thresholdPercentage
 
   return (
-    <div className={chart()}>
-      <span className={titleStyle()}>{title}</span>
+    <div className={chart()} data-testid={testId || undefined}>
+      <span className={titleStyle()} data-testid={testIdOf(testId, 'title')}>
+        {title}
+      </span>
       {isLoading ? (
         <CubePercentagePieChartSkeleton />
       ) : (
@@ -59,18 +63,29 @@ export const CubePercentagePieChart = (props: CubePercentagePieChartProps) => {
               thresholdPercentage={thresholdPercentage}
             />
             <div className={pieLabel()}>
-              <span className={percentageStyle()}>
+              <span
+                className={percentageStyle()}
+                data-testid={testIdOf(testId, 'value')}
+              >
                 {percentageFormatter(chartPercentage)}
               </span>
               <div className={pieDetails()}>
-                <span className={totalStyle()}>{`${total} ${unit}`}</span>
+                <span
+                  className={totalStyle()}
+                  data-testid={testIdOf(testId, 'total')}
+                >{`${total} ${unit}`}</span>
                 {isOverThreshold && (
-                  <span className={overThreshold()}>{overThresholdText}</span>
+                  <span
+                    className={overThreshold()}
+                    data-testid={testIdOf(testId, 'over-threshold')}
+                  >
+                    {overThresholdText}
+                  </span>
                 )}
               </div>
             </div>
           </div>
-          <span className={usage()}>
+          <span className={usage()} data-testid={testIdOf(testId, 'used')}>
             {`${used}/${total} ${unit} ${t('component.percentagePieChart.used')}`}
           </span>
         </>

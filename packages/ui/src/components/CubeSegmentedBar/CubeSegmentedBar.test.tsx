@@ -218,3 +218,24 @@ describe('CubeSegmentedBar', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeSegmentedBar test IDs', () => {
+  it('tags the bar', () => {
+    const { container } = render(
+      <CubeSegmentedBar segments={segments} data-testid="usage-bar" />,
+    )
+
+    expect(screen.getByTestId('usage-bar')).toBe(container.querySelector('svg'))
+  })
+
+  it.each([undefined, ''])(
+    'renders no test IDs for a data-testid of %j',
+    (testId) => {
+      const { container } = render(
+        <CubeSegmentedBar segments={segments} data-testid={testId} />,
+      )
+
+      expect(container.querySelector('[data-testid]')).toBeNull()
+    },
+  )
+})

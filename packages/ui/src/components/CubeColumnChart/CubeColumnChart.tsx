@@ -14,6 +14,7 @@ import { MonochromeChart } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { hexToRGBA } from '@internals/utils/theme/hexToRGBA'
 import { useCubeColorTokens } from '@internals/utils/theme/useCubeColorTokens'
+import { testIdOf } from '@utils/testId'
 import { getTypography } from '@theme/tokens/utils/typography/typography'
 import { CubeColumnChartSkeleton } from './CubeColumnChartSkeleton'
 import {
@@ -61,6 +62,7 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
     onBarClick: onBarClickProp,
     onBarHover,
     onEmptyHover,
+    'data-testid': testId,
   } = props
 
   const { t } = useCubeUiTranslation()
@@ -95,7 +97,7 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
 
   if (!chartData) {
     return (
-      <div className={empty()}>
+      <div className={empty()} data-testid={testIdOf(testId, 'empty')}>
         <MonochromeChart className={emptyIcon()} />
         <p className={emptyText()}>{t('component.common.noData')}</p>
       </div>
@@ -131,7 +133,7 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
   }
 
   return (
-    <div ref={setElement} className={chart()}>
+    <div ref={setElement} className={chart()} data-testid={testId || undefined}>
       <Bar
         data={chartData}
         options={chartOptions}

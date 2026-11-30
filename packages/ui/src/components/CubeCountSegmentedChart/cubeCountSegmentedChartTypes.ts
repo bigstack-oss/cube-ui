@@ -1,3 +1,4 @@
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { FillColorClass } from '@theme/tokens/cubeTheme'
 
 export type CubeCountSegmentedChartCountInfo = {
@@ -14,7 +15,7 @@ export type CubeCountSegmentedChartOverview = Pick<
   'name' | 'count'
 >
 
-export type CubeCountSegmentedChartProps = {
+export type CubeCountSegmentedChartProps = CubeTestIdProps & {
   title?: string
   subtext?: string
   /**

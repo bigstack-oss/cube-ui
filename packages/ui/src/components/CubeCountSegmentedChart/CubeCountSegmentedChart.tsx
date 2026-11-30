@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { range } from 'lodash'
+import { testIdOf } from '@utils/testId'
 import { CubeSegmentedBar } from '../CubeSegmentedBar/CubeSegmentedBar'
 import { CubeSegmentedBarSkeleton } from '../CubeSegmentedBar/CubeSegmentedBarSkeleton'
 import type { Segment } from '../CubeSegmentedBar/cubeSegmentedBarUtils'
@@ -27,6 +28,7 @@ export const CubeCountSegmentedChart = (
     countInfos,
     isLoading,
     skeletonCount = 5,
+    'data-testid': testId,
   } = props
 
   const segments = useMemo<Segment[]>(
@@ -38,14 +40,23 @@ export const CubeCountSegmentedChart = (
     if (subtext === undefined) return null
     if (isLoading) return <CubeSkeleton className="h-[18px] w-[48px]" />
 
-    return <span className={subtextStyle()}>{subtext}</span>
+    return (
+      <span
+        className={subtextStyle()}
+        data-testid={testIdOf(testId, 'subtext')}
+      >
+        {subtext}
+      </span>
+    )
   }
 
   const renderHeader = () => {
     if (!title && !subtext) return null
     return (
       <div className={header()}>
-        <span className={titleStyle()}>{title}</span>
+        <span className={titleStyle()} data-testid={testIdOf(testId, 'title')}>
+          {title}
+        </span>
         {renderSubtext()}
       </div>
     )
@@ -53,7 +64,7 @@ export const CubeCountSegmentedChart = (
 
   if (isLoading) {
     return (
-      <div className={container()}>
+      <div className={container()} data-testid={testId || undefined}>
         <div className={barSection()}>
           {renderHeader()}
           <CubeSegmentedBarSkeleton />
@@ -71,15 +82,28 @@ export const CubeCountSegmentedChart = (
   }
 
   return (
-    <div className={container()}>
+    <div className={container()} data-testid={testId || undefined}>
       <div className={barSection()}>
         {renderHeader()}
-        <CubeSegmentedBar rounded segments={segments} />
+        <CubeSegmentedBar
+          rounded
+          segments={segments}
+          data-testid={testIdOf(testId, 'bar')}
+        />
       </div>
       <div className={counts({ isLoading: false })}>
-        {overview && <CubeCountSegmentedChartCountInfo {...overview} />}
+        {overview && (
+          <CubeCountSegmentedChartCountInfo
+            {...overview}
+            data-testid={testId}
+          />
+        )}
         {countInfos.map((segment) => (
-          <CubeCountSegmentedChartCountInfo key={segment.name} {...segment} />
+          <CubeCountSegmentedChartCountInfo
+            key={segment.name}
+            {...segment}
+            data-testid={testId}
+          />
         ))}
       </div>
     </div>

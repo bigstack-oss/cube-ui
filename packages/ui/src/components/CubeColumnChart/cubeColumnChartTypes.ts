@@ -1,3 +1,4 @@
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { ChartData, TooltipCallbacks } from 'chart.js'
 
 export type CubeColumnChartBaseData = {
@@ -16,30 +17,31 @@ export type CubeColumnChartReturnData<T extends CubeColumnChartBaseData> =
     items: CubeColumnChartData<T>[]
   }
 
-export type CubeColumnChartProps<T extends CubeColumnChartBaseData> = {
-  /**
-   * @default false
-   */
-  isLoading?: boolean
-  /**
-   * One bar per item. An empty array shows "No Data".
-   */
-  data: T[]
-  yAxisTitle: string
-  /**
-   * Returns Chart.js tooltip callbacks, for example a custom title or label.
-   */
-  tooltipCallbackFn?: () => TooltipCallbacks<'bar'>
-  onBarClick?: (bar: T) => void
-  /**
-   * Called on every pointer move over a bar; the other bars are dimmed.
-   */
-  onBarHover?: (data: T) => void
-  /**
-   * Called on every pointer move outside the bars.
-   */
-  onEmptyHover?: () => void
-}
+export type CubeColumnChartProps<T extends CubeColumnChartBaseData> =
+  CubeTestIdProps & {
+    /**
+     * @default false
+     */
+    isLoading?: boolean
+    /**
+     * One bar per item. An empty array shows "No Data".
+     */
+    data: T[]
+    yAxisTitle: string
+    /**
+     * Returns Chart.js tooltip callbacks, for example a custom title or label.
+     */
+    tooltipCallbackFn?: () => TooltipCallbacks<'bar'>
+    onBarClick?: (bar: T) => void
+    /**
+     * Called on every pointer move over a bar; the other bars are dimmed.
+     */
+    onBarHover?: (data: T) => void
+    /**
+     * Called on every pointer move outside the bars.
+     */
+    onEmptyHover?: () => void
+  }
 
 /**
  * Theme colors resolved from the `--cube-color-*` CSS variables, because the

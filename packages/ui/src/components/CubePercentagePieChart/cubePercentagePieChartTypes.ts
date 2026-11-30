@@ -1,6 +1,7 @@
+import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import type { StrokeColorClass } from '@theme/tokens/cubeTheme'
 
-export type CubePercentagePieChartProps = {
+export type CubePercentagePieChartProps = CubeTestIdProps & {
   title: string
   unit: string
   total: number
