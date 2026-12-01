@@ -32,6 +32,7 @@ const ColorSections = () => (
             colorName="Background / Table-header"
             bgClassName="bg-scene-background"
           />
+          <ColorBox colorName="White / Surface" bgClassName="bg-scene-white" />
         </ColorPaletteRow>
         <ColorPaletteRow
           title="Functional Color"

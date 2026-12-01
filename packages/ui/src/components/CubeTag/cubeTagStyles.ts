@@ -142,7 +142,7 @@ const primaryBlueCompounds: Compound[] = [
       hasCloseButton: true,
       disabled: false,
       className: twMerge(
-        '[&>svg]:text-grey-0 [&>svg]:hover:text-functional-text',
+        '[&>svg]:text-scene-white [&>svg]:hover:text-functional-text',
       ),
     },
     {
@@ -363,21 +363,21 @@ const darkCompounds: Compound[] = [
   ...compoundsCreator('dark', 'filled', [
     {
       disabled: false,
-      className: twMerge('bg-dark-500 hover:bg-dark-400', 'text-grey-0'),
+      className: twMerge('bg-dark-500 hover:bg-dark-400', 'text-scene-white'),
     },
     {
       disabled: true,
-      className: twMerge('bg-functional-disable', 'text-grey-0'),
+      className: twMerge('bg-functional-disable', 'text-scene-white'),
     },
     {
       hasCloseButton: true,
       disabled: false,
-      className: twMerge('[&>svg]:text-dark-150 [&>svg]:hover:text-grey-0'),
+      className: twMerge('[&>svg]:text-dark-150 [&>svg]:hover:text-scene-white'),
     },
     {
       hasCloseButton: true,
       disabled: true,
-      className: twMerge('[&>svg]:text-grey-0'),
+      className: twMerge('[&>svg]:text-scene-white'),
     },
     {
       hasIcon: true,
@@ -387,7 +387,7 @@ const darkCompounds: Compound[] = [
     {
       hasIcon: true,
       disabled: true,
-      className: twMerge('[&>svg]:text-grey-0'),
+      className: twMerge('[&>svg]:text-scene-white'),
     },
   ]),
   ...compoundsCreator('dark', 'stroke', [

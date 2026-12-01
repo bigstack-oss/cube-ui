@@ -45,7 +45,7 @@ describe('CubeContentSwitcher', () => {
       'text-functional-text',
     )
     expect(getItem('Item 2')).toHaveClass(
-      'bg-grey-0',
+      'bg-scene-white',
       'text-functional-text-light',
       'hover:bg-functional-hover-secondary',
     )

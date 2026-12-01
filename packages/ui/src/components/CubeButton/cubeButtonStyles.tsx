@@ -8,11 +8,11 @@ export const button = cva(
     variants: {
       type: {
         primary: [
-          'bg-primary text-grey-0',
+          'bg-primary text-scene-white',
           'hover:bg-functional-hover-primary',
         ],
         secondary: [
-          'border border-primary bg-grey-0 text-primary',
+          'border border-primary bg-scene-white text-primary',
           'hover:border-functional-hover-primary hover:bg-functional-hover-secondary',
         ],
         ghost: [
@@ -20,8 +20,8 @@ export const button = cva(
           'hover:bg-functional-hover-secondary',
         ],
         warning: [
-          'border border-status-negative bg-grey-0 text-status-negative',
-          'hover:bg-status-negative hover:text-grey-0',
+          'border border-status-negative bg-scene-white text-status-negative',
+          'hover:bg-status-negative hover:text-scene-white',
         ],
         light: ['bg-secondary text-dark-400', 'hover:bg-secondary-400'],
       },
@@ -66,15 +66,15 @@ export const button = cva(
         type: 'secondary',
         disabled: true,
         className: [
-          'border-functional-disable-text bg-grey-0 text-functional-disable-text',
-          'hover:border-functional-disable-text hover:bg-grey-0',
+          'border-functional-disable-text bg-scene-white text-functional-disable-text',
+          'hover:border-functional-disable-text hover:bg-scene-white',
         ],
       },
       {
         type: 'secondary',
         loading: true,
         className: [
-          'border-functional-border-darker bg-grey-0 text-functional-border-darker',
+          'border-functional-border-darker bg-scene-white text-functional-border-darker',
           'hover:border-functional-border-darker hover:text-functional-border-darker',
         ],
       },
@@ -95,15 +95,15 @@ export const button = cva(
         type: 'warning',
         disabled: true,
         className: [
-          'border-red-100 bg-grey-0 text-red-100',
-          'hover:border-red-100 hover:bg-grey-0 hover:text-red-100',
+          'border-red-100 bg-scene-white text-red-100',
+          'hover:border-red-100 hover:bg-scene-white hover:text-red-100',
         ],
       },
       {
         type: 'warning',
         loading: true,
         className: [
-          'border-red-200 bg-grey-0 text-red-200',
+          'border-red-200 bg-scene-white text-red-200',
           'hover:text-red-200',
         ],
       },

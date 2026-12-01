@@ -36,7 +36,7 @@ const cubeCOS = {
   'functional-text': '#3f4453',
   'functional-text-light': '#858a9a',
   'dark-700': '#262932',
-  'grey-0': '#ffffff',
+  'scene-white': '#ffffff',
   'primary-200': '#b4c0fd',
 }
 

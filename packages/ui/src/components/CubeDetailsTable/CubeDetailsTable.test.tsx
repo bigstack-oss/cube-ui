@@ -17,7 +17,7 @@ describe('CubeDetailsTable', () => {
 
     const header = screen.getByText('License')
     expect(header).toHaveAttribute('colspan', '2')
-    expect(header).toHaveClass('bg-functional-text', 'text-grey-0')
+    expect(header).toHaveClass('bg-functional-text', 'text-scene-white')
   })
 
   it('renders a title and content per row', () => {

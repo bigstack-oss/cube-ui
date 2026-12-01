@@ -27,7 +27,7 @@ export const trigger = cva(
         isSelected: false,
         disabled: false,
         class:
-          'border-blue-700 bg-grey-0 text-blue-700 hover:border-blue-600 hover:text-blue-600',
+          'border-blue-700 bg-scene-white text-blue-700 hover:border-blue-600 hover:text-blue-600',
       },
       {
         isSelected: false,

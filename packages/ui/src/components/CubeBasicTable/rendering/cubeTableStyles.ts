@@ -27,7 +27,7 @@ export const tableTh = cva(
 export const tableTd = cva(
   [
     'primary-body4 px-4 py-2.5 text-functional-text',
-    'border-b border-b-functional-border-divider bg-grey-0',
+    'border-b border-b-functional-border-divider bg-scene-white',
     'first-of-type:border-l last-of-type:border-r',
   ],
   {

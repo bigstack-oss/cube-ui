@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const dashboardPanel = cva(
-  'flex w-full flex-col gap-y-3 rounded-[5px] bg-grey-0 p-4',
+  'flex w-full flex-col gap-y-3 rounded-[5px] bg-scene-white p-4',
 )
 
 export const dashboardPanelContentBox = cva(

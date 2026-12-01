@@ -5,7 +5,7 @@ import type { CubeContentSwitcherSize } from './cubeContentSwitcherTypes'
 export const defaultItem = cva(
   [
     'flex items-center justify-center',
-    'border-y border-primary-200 bg-grey-0',
+    'border-y border-primary-200 bg-scene-white',
     'whitespace-nowrap font-medium text-functional-text-light transition-colors',
     'first-of-type:rounded-l-[5px] first-of-type:border-l',
     'last-of-type:rounded-r-[5px] last-of-type:border-r',
@@ -64,7 +64,7 @@ export const radiusItem = cva(
       {
         isActive: false,
         disabled: false,
-        class: 'bg-grey-0 text-functional-text-light hover:bg-secondary-50',
+        class: 'bg-scene-white text-functional-text-light hover:bg-secondary-50',
       },
       {
         isActive: true,
@@ -72,7 +72,7 @@ export const radiusItem = cva(
         class:
           'bg-secondary-300 text-functional-text [box-shadow:0px_0px_2px_0px_rgba(0,_0,_0,_0.20)]',
       },
-      { disabled: true, class: 'bg-grey-0 text-functional-disable-text' },
+      { disabled: true, class: 'bg-scene-white text-functional-disable-text' },
     ],
   },
 )

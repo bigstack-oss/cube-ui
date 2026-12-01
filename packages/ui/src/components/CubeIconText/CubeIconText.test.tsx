@@ -21,7 +21,7 @@ describe('CubeIconText', () => {
 
     expect(screen.getByText('Tag')).toHaveClass(
       'bg-cosmos-primary',
-      'text-grey-0',
+      'text-scene-white',
     )
   })
 
@@ -30,7 +30,7 @@ describe('CubeIconText', () => {
 
     expect(screen.getByText('Tag')).toHaveClass(
       'border-cosmos-primary',
-      'bg-grey-0',
+      'bg-scene-white',
       'text-cosmos-primary',
     )
   })

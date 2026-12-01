@@ -147,6 +147,7 @@ export const cubeTheme = {
     scene: {
       gradient: 'var(--cube-color-scene-gradient)',
       background: 'var(--cube-color-scene-background)',
+      white: 'var(--cube-color-scene-white)',
     },
     functional: {
       title: 'var(--cube-color-functional-title)',

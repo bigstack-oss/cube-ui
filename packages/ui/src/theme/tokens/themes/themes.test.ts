@@ -64,4 +64,19 @@ describe('theme palettes', () => {
     expect(tokens.get('cube-color-primary-DEFAULT')).toBe('#16bdce')
     expect(tokens.get('cube-color-secondary-DEFAULT')).toBe('#ff9259')
   })
+
+  it('defines scene-white as white in CubeCOS', () => {
+    expect(cosTokens.get('cube-color-scene-white')).toBe('#ffffff')
+  })
+
+  // Components use scene-white for white surfaces and text, so a theme that
+  // changes its grey-0 (like CubeCMP) still gets white panels.
+  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR', 'cubeCMP'])(
+    '%s keeps scene-white white',
+    (theme) => {
+      expect(tokensOf(readTheme(theme)).has('cube-color-scene-white')).toBe(
+        false,
+      )
+    },
+  )
 })

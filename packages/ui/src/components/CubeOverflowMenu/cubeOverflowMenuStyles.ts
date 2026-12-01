@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 
 export const menu = cva([
   'z-10',
-  'rounded-[5px] border border-functional-border-divider bg-grey-0 py-2',
+  'rounded-[5px] border border-functional-border-divider bg-scene-white py-2',
   'shadow-[0px_0px_2px_0px_rgba(0,_0,_0,_0.20)]',
 ])
 

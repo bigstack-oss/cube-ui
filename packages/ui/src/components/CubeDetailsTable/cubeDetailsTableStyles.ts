@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 
 export const detailsTableHeader = cva([
   'rounded-t-[5px] bg-functional-text px-4 py-2',
-  'secondary-body3 text-left font-semibold text-grey-0',
+  'secondary-body3 text-left font-semibold text-scene-white',
   'border-x border-t border-functional-border-divider',
 ])
 
@@ -16,7 +16,7 @@ export const detailsTableRow = cva([
 export const detailsTableCell = cva(
   [
     'primary-body4 whitespace-nowrap px-4 py-2.5 text-left',
-    'border-b border-b-functional-border-divider bg-grey-0',
+    'border-b border-b-functional-border-divider bg-scene-white',
     'first:border-l last:border-r',
   ],
   {

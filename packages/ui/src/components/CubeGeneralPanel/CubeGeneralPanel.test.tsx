@@ -96,7 +96,7 @@ describe('CubeGeneralPanel', () => {
 
     const outer = container.firstChild as HTMLElement
     expect(outer).toHaveClass('flex-col', 'gap-y-3', 'w-[400px]')
-    expect(outer.firstChild).toHaveClass('p-4', 'bg-grey-0')
+    expect(outer.firstChild).toHaveClass('p-4', 'bg-scene-white')
     expect(outer.firstChild).not.toHaveClass('p-6')
   })
 
