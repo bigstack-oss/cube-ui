@@ -149,3 +149,4 @@ const pinnedThemeStory = (theme: CubeThemeName, title: string): Story => ({
 export const CubeCOS: Story = pinnedThemeStory('cubeCOS', 'CubeCOS Palette')
 export const CubeEMP: Story = pinnedThemeStory('cubeEMP', 'CubeEMP Palette')
 export const CubeAIR: Story = pinnedThemeStory('cubeAIR', 'CubeAIR Palette')
+export const CubeCMP: Story = pinnedThemeStory('cubeCMP', 'CubeCMP Palette')

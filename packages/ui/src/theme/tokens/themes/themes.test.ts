@@ -23,7 +23,7 @@ const tokensOf = (css: string) =>
 const cosTokens = tokensOf(readTheme('cubeCOS'))
 
 describe('theme palettes', () => {
-  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR'])(
+  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR', 'cubeCMP'])(
     '%s only overrides tokens that CubeCOS defines',
     (theme) => {
       const tokens = [...tokensOf(readTheme(theme)).keys()]
@@ -43,8 +43,25 @@ describe('theme palettes', () => {
     },
   )
 
-  it('is applied for every theme name', () => {
-    expect(readFile('index.css')).toContain("@import './cubeAIR.css';")
-    expect(readTheme('cubeAIR')).toContain("[data-cube-theme='cubeAIR']")
+  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR', 'cubeCMP'])(
+    '%s is imported and scoped to its theme name',
+    (theme) => {
+      expect(readFile('index.css')).toContain(`@import './${theme}.css';`)
+      expect(readTheme(theme)).toContain(`[data-cube-theme='${theme}']`)
+    },
+  )
+
+  it('cubeCMP inherits the CubeCOS scene gradient', () => {
+    // The CMP design system defines no scene gradient.
+    expect(
+      tokensOf(readTheme('cubeCMP')).has('cube-color-scene-gradient'),
+    ).toBe(false)
+  })
+
+  it('cubeCMP sets its brand colors', () => {
+    const tokens = tokensOf(readTheme('cubeCMP'))
+
+    expect(tokens.get('cube-color-primary-DEFAULT')).toBe('#16bdce')
+    expect(tokens.get('cube-color-secondary-DEFAULT')).toBe('#ff9259')
   })
 })

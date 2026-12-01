@@ -1,0 +1,86 @@
+/**
+ * CubeCMP - palette from the CMP Design System in Figma ("CMP Design System 2026").
+ *
+ * Only overrides the tokens that differ from CubeCOS; everything else
+ * (including the scene gradient, which the CMP design system doesn't define)
+ * inherits CubeCOS's value via normal CSS cascade. See `index.css` in this
+ * folder for how theme files compose.
+ */
+
+[data-cube-theme='cubeCMP'] {
+  --cube-color-primary-DEFAULT: #16bdce;
+  --cube-color-primary-0: #e7fafc;
+  --cube-color-primary-50: #d2f4f7;
+  --cube-color-primary-100: #bdeef3;
+  --cube-color-primary-150: #a8e8ee;
+  --cube-color-primary-200: #93e2ea;
+  --cube-color-primary-300: #6ad5e0;
+  --cube-color-primary-400: #40c9d7;
+  --cube-color-primary-500: #16bdce;
+  --cube-color-primary-600: #1297a5;
+  --cube-color-primary-700: #0d717c;
+  --cube-color-primary-800: #094c52;
+  --cube-color-primary-850: #07393e;
+
+  --cube-color-secondary-DEFAULT: #ff9259;
+  --cube-color-secondary-0: #fff6f2;
+  --cube-color-secondary-50: #ffece3;
+  --cube-color-secondary-100: #ffe2d3;
+  --cube-color-secondary-150: #ffd8c4;
+  --cube-color-secondary-200: #ffceb5;
+  --cube-color-secondary-300: #ffba96;
+  --cube-color-secondary-400: #ffa678;
+  --cube-color-secondary-500: #ff9259;
+  --cube-color-secondary-600: #f28247;
+  --cube-color-secondary-700: #e57235;
+  --cube-color-secondary-800: #d96224;
+  --cube-color-secondary-850: #d25a1b;
+
+  --cube-color-grey-0: #f5f5f5;
+  --cube-color-grey-50: #ececec;
+  --cube-color-grey-100: #e2e2e2;
+  --cube-color-grey-150: #d8d8d8;
+  --cube-color-grey-200: #cecece;
+  --cube-color-grey-300: #bababa;
+  --cube-color-grey-400: #a6a6a6;
+  --cube-color-grey-500: #929292;
+  --cube-color-grey-600: #7e7e7e;
+  --cube-color-grey-700: #6a6a6a;
+  --cube-color-grey-800: #565656;
+  --cube-color-grey-850: #4c4c4c;
+
+  --cube-color-blue-0: #f2f7fe;
+  --cube-color-blue-50: #e2edfd;
+  --cube-color-blue-100: #d3e2fc;
+  --cube-color-blue-150: #c3d8fa;
+  --cube-color-blue-200: #b4cef9;
+  --cube-color-blue-300: #94b9f7;
+  --cube-color-blue-400: #75a5f4;
+  --cube-color-blue-500: #5690f2;
+  --cube-color-blue-600: #4780df;
+  --cube-color-blue-700: #386fcc;
+  --cube-color-blue-800: #295fba;
+  --cube-color-blue-850: #2257b0;
+
+  --cube-color-scene-background: #f7f7f7;
+
+  --cube-color-functional-title: #433f3d;
+  --cube-color-functional-text: #565656;
+  --cube-color-functional-text-light: #929292;
+  --cube-color-functional-hover-primary: #3cd0df;
+  --cube-color-functional-hover-secondary: #ffd8c4;
+  --cube-color-functional-hover-grey: #f7f7f7;
+  --cube-color-functional-hover-grey-darker: #e2e2e2;
+  --cube-color-functional-border-divider: #ececec;
+  --cube-color-functional-border-darker: #e2e2e2; /* Figma has no variable for this swatch; value sampled from its fill (same as grey-100). TBC with design. */
+  --cube-color-functional-disable: #f0f1f3;
+  --cube-color-functional-disable-text: #e9e9e9;
+  --cube-color-functional-disable-light: #f7f7f7;
+  --cube-color-functional-skeleton: #ededed;
+
+  --cube-color-status-neutral: #5690f2;
+
+  --cube-color-chart-1: #40c9d7; /* Figma swatch label says #57E2E2; this is the variable (fill) value. TBC with design. */
+  --cube-color-chart-2: #ffa678; /* Figma swatch label says #FF9259; this is the variable (fill) value. TBC with design. */
+  --cube-color-chart-3: #5690f2;
+}
