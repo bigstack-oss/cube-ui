@@ -133,15 +133,19 @@ const ColorSections = () => (
 const pinnedThemeStory = (theme: CubeThemeName, title: string): Story => ({
   name: theme,
   render: () => (
-    <div data-cube-theme={theme}>
-      <PinnedThemeContext.Provider value={theme}>
-        <StoryLayout
-          title={title}
-          desc={`Color palette for ${theme}. Pinned independently of the toolbar 'Theme' setting.`}
-        >
-          <ColorSections />
-        </StoryLayout>
-      </PinnedThemeContext.Provider>
+    // The CubeCOS layer keeps tokens the theme doesn't override at their
+    // CubeCOS values, instead of inheriting the toolbar theme's.
+    <div data-cube-theme="cubeCOS">
+      <div data-cube-theme={theme}>
+        <PinnedThemeContext.Provider value={theme}>
+          <StoryLayout
+            title={title}
+            desc={`Color palette for ${theme}. Pinned independently of the toolbar 'Theme' setting.`}
+          >
+            <ColorSections />
+          </StoryLayout>
+        </PinnedThemeContext.Provider>
+      </div>
     </div>
   ),
 })

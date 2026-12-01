@@ -59,12 +59,17 @@ const readCustomProperty = (
     return getComputedStyle(document.documentElement).getPropertyValue(varName)
   }
 
-  // A probe element inside the theme picks up that theme's values.
+  // A probe element inside the theme picks up that theme's values. It sits in
+  // a CubeCOS layer, so tokens the theme doesn't override come from CubeCOS,
+  // not from the toolbar theme on the document root.
+  const base = document.createElement('div')
+  base.dataset.cubeTheme = 'cubeCOS'
   const probe = document.createElement('div')
   probe.dataset.cubeTheme = theme
-  document.body.appendChild(probe)
+  base.appendChild(probe)
+  document.body.appendChild(base)
   const value = getComputedStyle(probe).getPropertyValue(varName)
-  probe.remove()
+  base.remove()
 
   return value
 }
