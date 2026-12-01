@@ -20,7 +20,7 @@ export const OverflowMenuTrigger = (props: OverflowMenuTriggerProps) => {
       )}
       onClick={onClick}
     >
-      <MonochromeNotification className="icon-md text-cosmos-primary group-hover:text-functional-hover-primary" />
+      <MonochromeNotification className="icon-md text-primary group-hover:text-functional-hover-primary" />
     </div>
   )
 }

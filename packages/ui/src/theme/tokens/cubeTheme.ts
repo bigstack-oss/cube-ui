@@ -24,7 +24,7 @@ export const cubeTheme = {
     // `themes/*.css`) so a consuming product can swap colors at runtime
     // without a rebuild. Only `cubeCOS` sets all of them; other
     // themes only need to override the tokens that actually differ (e.g.
-    // primary/secondary/cosmos) - anything unset falls back to `cubeCOS`'s
+    // primary/secondary) - anything unset falls back to `cubeCOS`'s
     // value via normal CSS cascade.
     primary: {
       DEFAULT: 'var(--cube-color-primary-DEFAULT)',
@@ -140,10 +140,6 @@ export const cubeTheme = {
       800: 'var(--cube-color-red-800)',
       850: 'var(--cube-color-red-850)',
     },
-    cosmos: {
-      primary: 'var(--cube-color-primary-DEFAULT)',
-      secondary: 'var(--cube-color-secondary-DEFAULT)',
-    },
     scene: {
       gradient: 'var(--cube-color-scene-gradient)',
       background: 'var(--cube-color-scene-background)',
@@ -228,42 +224,34 @@ export const cubeTheme = {
   },
 } satisfies Partial<CustomThemeConfig>
 
-export type BorderColorClass = `border-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+type CubeColors = typeof cubeTheme.colors
 
-export type BackgroundColorClass = `bg-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+/**
+ * Color scales with a `DEFAULT` step, e.g. `primary`. Tailwind names that step
+ * without a suffix (`bg-primary`), so the class types below add it explicitly.
+ */
+type DefaultColorKey = {
+  [Key in keyof CubeColors]: CubeColors[Key] extends { DEFAULT: string }
+    ? Key
+    : never
+}[keyof CubeColors]
 
-export type FillColorClass = `fill-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+type ColorKey =
+  | FlattenedObjectKeys<
+      CubeColors,
+      // Separator
+      '-',
+      // Excluded keys
+      'DEFAULT'
+    >
+  | DefaultColorKey
 
-export type StrokeColorClass = `stroke-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+export type BorderColorClass = `border-${ColorKey}`
 
-export type TextColorClass = `text-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+export type BackgroundColorClass = `bg-${ColorKey}`
+
+export type FillColorClass = `fill-${ColorKey}`
+
+export type StrokeColorClass = `stroke-${ColorKey}`
+
+export type TextColorClass = `text-${ColorKey}`

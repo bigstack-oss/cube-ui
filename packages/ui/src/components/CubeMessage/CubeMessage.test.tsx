@@ -46,7 +46,7 @@ describe('CubeMessage', () => {
       </CubeMessage>,
     )
 
-    expect(screen.getByText('Tag')).toHaveClass('bg-cosmos-primary')
+    expect(screen.getByText('Tag')).toHaveClass('bg-primary')
   })
 
   it('renders no tag when tag is omitted', () => {

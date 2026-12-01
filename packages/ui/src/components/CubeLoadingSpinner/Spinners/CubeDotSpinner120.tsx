@@ -11,10 +11,7 @@ export const CubeDotSpinner120 = (
   return (
     // The size of container must be equal to the size of dots.
     <div
-      className={twMerge(
-        'relative inline size-4 text-cosmos-primary',
-        className,
-      )}
+      className={twMerge('relative inline size-4 text-primary', className)}
       data-testid={testId}
     >
       <Dot120 className="absolute rotate-0 animate-cube-dot-spinner-120-vector-0" />

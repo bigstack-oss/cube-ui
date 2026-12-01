@@ -12,7 +12,7 @@ export const CubeDotSpinner45 = (
     <div
       className={twMerge(
         // The size of container must be equal to the size of dots.
-        'relative inline size-4 text-cosmos-primary',
+        'relative inline size-4 text-primary',
         className,
       )}
       data-testid={testId}

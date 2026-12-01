@@ -372,7 +372,9 @@ const darkCompounds: Compound[] = [
     {
       hasCloseButton: true,
       disabled: false,
-      className: twMerge('[&>svg]:text-dark-150 [&>svg]:hover:text-scene-white'),
+      className: twMerge(
+        '[&>svg]:text-dark-150 [&>svg]:hover:text-scene-white',
+      ),
     },
     {
       hasCloseButton: true,

@@ -64,7 +64,8 @@ export const radiusItem = cva(
       {
         isActive: false,
         disabled: false,
-        class: 'bg-scene-white text-functional-text-light hover:bg-secondary-50',
+        class:
+          'bg-scene-white text-functional-text-light hover:bg-secondary-50',
       },
       {
         isActive: true,

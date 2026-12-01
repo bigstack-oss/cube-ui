@@ -10,7 +10,7 @@ const numberSpan = cva(
   {
     variants: {
       disabled: {
-        false: ['bg-cosmos-secondary text-functional-text'],
+        false: ['bg-secondary text-functional-text'],
         true: ['bg-secondary-150 text-functional-text-light'],
       },
     },

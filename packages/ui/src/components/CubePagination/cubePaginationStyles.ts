@@ -20,7 +20,8 @@ export const paginationItemButton = cva(
       {
         isActive: false,
         disabled: false,
-        class: 'bg-scene-white text-functional-text hover:bg-functional-hover-grey',
+        class:
+          'bg-scene-white text-functional-text hover:bg-functional-hover-grey',
       },
       {
         isActive: true,

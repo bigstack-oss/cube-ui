@@ -13,6 +13,16 @@ export const PinnedThemeContext = createContext<CubeThemeName | undefined>(
 )
 
 /**
+ * The product name each theme's brand colors (`primary` / `secondary`) go by.
+ */
+export const brandColorNames: Record<CubeThemeName, string> = {
+  cubeCOS: 'COSMOS',
+  cubeEMP: 'EMPOWER',
+  cubeAIR: 'AIRWAY',
+  cubeCMP: 'COSMOS',
+}
+
+/**
  * Retrieve color value from cubeTheme with the provided bg class name.
  * For example, from `bg-primary-500` to `#4C68F9`.
  */
@@ -32,10 +42,11 @@ export const resolveThemeColor = (
     .replace('bg-', '')
     .split('-')
 
-  // ['hover', 'grey', 'darker'] -> 'hover-grey-darker
-  const propertyKey = propertyKeyParts.join('-')
+  // ['hover', 'grey', 'darker'] -> 'hover-grey-darker'
+  // 'bg-primary' has no step, so it reads the scale's `DEFAULT`.
+  const propertyKey = propertyKeyParts.join('-') || 'DEFAULT'
 
-  if (!categoryKey || !propertyKey) {
+  if (!categoryKey) {
     console.warn(`Invalid bgClassName: ${bgClassName}`)
     return undefined
   }

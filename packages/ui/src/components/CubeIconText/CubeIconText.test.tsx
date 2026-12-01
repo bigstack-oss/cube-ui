@@ -20,7 +20,7 @@ describe('CubeIconText', () => {
     render(<CubeIconText type="primary">Tag</CubeIconText>)
 
     expect(screen.getByText('Tag')).toHaveClass(
-      'bg-cosmos-primary',
+      'bg-primary',
       'text-scene-white',
     )
   })
@@ -29,9 +29,9 @@ describe('CubeIconText', () => {
     render(<CubeIconText type="primary-outline">Tag</CubeIconText>)
 
     expect(screen.getByText('Tag')).toHaveClass(
-      'border-cosmos-primary',
+      'border-primary',
       'bg-scene-white',
-      'text-cosmos-primary',
+      'text-primary',
     )
   })
 
