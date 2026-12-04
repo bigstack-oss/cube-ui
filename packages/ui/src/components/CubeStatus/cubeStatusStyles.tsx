@@ -10,7 +10,7 @@ export const status = cva(
   {
     variants: {
       type: {
-        neutral: 'border-primary text-primary',
+        neutral: 'border-status-label-neutral text-status-label-neutral',
         success: 'border-status-positive text-status-positive',
         warning: 'border-status-negative text-status-negative',
         others: 'border-functional-text-light text-functional-text-light',

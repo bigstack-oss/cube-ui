@@ -38,8 +38,8 @@ export const filterInputWrapper = cva(
 
 export const filterInput = cva(
   [
-    'primary-body2 h-[34px] w-full truncate rounded-[5px] bg-grey-100',
-    'border border-grey-100 py-[7px] pl-4',
+    'primary-body2 h-[34px] w-full truncate rounded-[5px] bg-scene-background',
+    'border border-transparent py-[7px] pl-4',
     'text-functional-text placeholder:text-functional-text-light',
     'outline-none hover:border-functional-hover-primary focus:border-functional-hover-primary',
   ],
@@ -54,7 +54,7 @@ export const filterInput = cva(
 )
 
 export const filterItem = cva(
-  'primary-body3 px-4 py-[10px] hover:bg-functional-hover-secondary',
+  'primary-body3 px-4 py-[10px] hover:bg-search-bar-item-hover',
 )
 
 export const globalContainer = cva([
@@ -82,7 +82,7 @@ export const globalInput = cva(
 )
 
 export const globalItem = cva(
-  'primary-body3 cursor-pointer px-4 py-[10px] text-functional-text hover:bg-functional-hover-secondary',
+  'primary-body3 cursor-pointer px-4 py-[10px] text-functional-text hover:bg-search-bar-item-hover',
   {
     variants: {
       isRecent: {
@@ -124,7 +124,7 @@ export const categoryItem = cva(
   {
     variants: {
       hasData: {
-        true: 'cursor-pointer hover:bg-functional-hover-secondary',
+        true: 'cursor-pointer hover:bg-search-bar-item-hover',
         false: '',
       },
     },

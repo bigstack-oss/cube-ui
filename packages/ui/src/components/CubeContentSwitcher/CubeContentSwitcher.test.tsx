@@ -41,13 +41,13 @@ describe('CubeContentSwitcher', () => {
 
     expect(screen.getAllByRole('button')).toHaveLength(2)
     expect(getItem('Item 1')).toHaveClass(
-      'bg-primary-200',
+      'bg-content-switcher-selected-md',
       'text-functional-text',
     )
     expect(getItem('Item 2')).toHaveClass(
       'bg-scene-white',
       'text-functional-text-light',
-      'hover:bg-functional-hover-secondary',
+      'hover:bg-content-switcher-hover',
     )
   })
 
@@ -55,6 +55,16 @@ describe('CubeContentSwitcher', () => {
     renderSwitcher({ variant: 'default', size })
 
     expect(getItem('Item 1')).toHaveClass(size === 'sm' ? 'h-6' : 'h-8')
+  })
+
+  // CubeCMP gives the md size its own selected color; sm keeps primary-200.
+  it.each([
+    ['md', 'bg-content-switcher-selected-md'],
+    ['sm', 'bg-primary-200'],
+  ] as const)('fills the active %s item with %s', (size, bgClass) => {
+    renderSwitcher({ variant: 'default', size })
+
+    expect(getItem('Item 1')).toHaveClass(bgClass)
   })
 
   it('uses the md size by default', () => {
@@ -68,7 +78,10 @@ describe('CubeContentSwitcher', () => {
 
     const item = getItem('Item 1')
     expect(item).toHaveClass('rounded-full', 'bg-secondary-300')
-    expect(item.parentElement).toHaveClass('border-secondary-200', 'p-[2px]')
+    expect(item.parentElement).toHaveClass(
+      'border-content-switcher-radius-border',
+      'p-[2px]',
+    )
     expect(getItem('Item 2')).toHaveClass('hover:bg-secondary-50')
   })
 

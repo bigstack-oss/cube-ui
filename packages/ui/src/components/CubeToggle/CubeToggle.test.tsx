@@ -56,7 +56,7 @@ describe('CubeToggle', () => {
     )
 
     const toggle = screen.getByRole('switch', { name: 'Enable notifications' })
-    expect(toggle).toHaveClass('bg-status-positive')
+    expect(toggle).toHaveClass('bg-toggle-checked')
     expect(toggle).toHaveAttribute('aria-checked', 'true')
   })
 

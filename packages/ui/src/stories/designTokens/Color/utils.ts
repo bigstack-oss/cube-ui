@@ -36,22 +36,24 @@ export const resolveThemeColor = (
     return undefined
   }
 
-  // - 'bg-primary-500' -> ['primary', '500']
-  // - 'bg-functional-hover-grey-darker' -> ['functional', 'hover', 'grey', 'darker']
-  const [categoryKey, ...propertyKeyParts] = bgClassName
-    .replace('bg-', '')
-    .split('-')
-
-  // ['hover', 'grey', 'darker'] -> 'hover-grey-darker'
-  // 'bg-primary' has no step, so it reads the scale's `DEFAULT`.
-  const propertyKey = propertyKeyParts.join('-') || 'DEFAULT'
+  // The color group is the longest group name the class starts with, since a
+  // group name may itself contain a hyphen:
+  // - 'bg-primary-500' -> 'primary' + '500'
+  // - 'bg-functional-hover-grey-darker' -> 'functional' + 'hover-grey-darker'
+  // - 'bg-content-switcher-border' -> 'content-switcher' + 'border'
+  const name = bgClassName.slice('bg-'.length)
+  const categoryKey = Object.keys(colors)
+    .filter((key) => name === key || name.startsWith(`${key}-`))
+    .sort((a, b) => b.length - a.length)[0] as keyof typeof colors | undefined
 
   if (!categoryKey) {
     console.warn(`Invalid bgClassName: ${bgClassName}`)
     return undefined
   }
 
-  const category = colors[categoryKey as keyof typeof colors]
+  // 'bg-primary' has no step, so it reads the scale's `DEFAULT`.
+  const propertyKey = name.slice(categoryKey.length + 1) || 'DEFAULT'
+  const category = colors[categoryKey]
   const colorValue = category[propertyKey as keyof typeof category]
 
   if (!colorValue) {

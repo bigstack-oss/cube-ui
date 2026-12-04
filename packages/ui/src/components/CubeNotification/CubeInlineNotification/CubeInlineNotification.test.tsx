@@ -23,7 +23,7 @@ describe('CubeInlineNotification', () => {
   })
 
   it.each([
-    ['neutral', 'border-primary', 0],
+    ['neutral', 'border-notification-neutral-border', 0],
     ['positive', 'border-status-positive', 1],
     ['warning', 'border-status-warning', 1],
     ['error', 'border-status-negative', 1],

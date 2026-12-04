@@ -120,6 +120,140 @@ const ColorSections = () => {
               />
             ))}
           </ColorPaletteRow>
+          <ColorPaletteRow
+            title="Customized Component Color"
+            desc="One component's own color, for a product that changes it without changing the functional color."
+          >
+            <ColorBox
+              colorName="Status Label / Neutral"
+              bgClassName="bg-status-label-neutral"
+            />
+            <ColorBox
+              colorName="Notification / Neutral border"
+              bgClassName="bg-notification-neutral-border"
+            />
+            <ColorBox
+              colorName="Notification / Neutral bg"
+              bgClassName="bg-notification-neutral-bg"
+            />
+            <ColorBox colorName="Message / Bg" bgClassName="bg-message-bg" />
+            <ColorBox
+              colorName="Message / Tag bg"
+              bgClassName="bg-message-tag-bg"
+            />
+            <ColorBox
+              colorName="Message / Tag text"
+              bgClassName="bg-message-tag-text"
+            />
+            <ColorBox
+              colorName="Toggle / Checked"
+              bgClassName="bg-toggle-checked"
+            />
+            <ColorBox
+              colorName="Toggle / Checked hover"
+              bgClassName="bg-toggle-checked-hover"
+            />
+            <ColorBox
+              colorName="Toggle / Checked disabled"
+              bgClassName="bg-toggle-checked-disabled"
+            />
+            <ColorBox
+              colorName="Toggle / Checked disabled border"
+              bgClassName="bg-toggle-checked-disabled-border"
+            />
+            <ColorBox
+              colorName="Content Switcher / Border"
+              bgClassName="bg-content-switcher-border"
+            />
+            <ColorBox
+              colorName="Content Switcher / Hover"
+              bgClassName="bg-content-switcher-hover"
+            />
+            <ColorBox
+              colorName="Content Switcher / Selected md"
+              bgClassName="bg-content-switcher-selected-md"
+            />
+            <ColorBox
+              colorName="Content Switcher / Radius border"
+              bgClassName="bg-content-switcher-radius-border"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger"
+              bgClassName="bg-date-picker-trigger"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger hover"
+              bgClassName="bg-date-picker-trigger-hover"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger disabled"
+              bgClassName="bg-date-picker-trigger-disabled"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger selected bg"
+              bgClassName="bg-date-picker-trigger-selected-bg"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger selected hover bg"
+              bgClassName="bg-date-picker-trigger-selected-hover-bg"
+            />
+            <ColorBox
+              colorName="Date Picker / Trigger selected text"
+              bgClassName="bg-date-picker-trigger-selected-text"
+            />
+            <ColorBox
+              colorName="Date Picker / Day hover"
+              bgClassName="bg-date-picker-day-hover"
+            />
+            <ColorBox
+              colorName="Date Picker / Day accent"
+              bgClassName="bg-date-picker-day-accent"
+            />
+            <ColorBox
+              colorName="Date Picker / Day selected hover"
+              bgClassName="bg-date-picker-day-selected-hover"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Border"
+              bgClassName="bg-dropdown-filter-border"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Selected hover border"
+              bgClassName="bg-dropdown-filter-selected-hover-border"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Disabled border"
+              bgClassName="bg-dropdown-filter-disabled-border"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Selected bg"
+              bgClassName="bg-dropdown-filter-selected-bg"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Selected hover bg"
+              bgClassName="bg-dropdown-filter-selected-hover-bg"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Selected text"
+              bgClassName="bg-dropdown-filter-selected-text"
+            />
+            <ColorBox
+              colorName="Dropdown Filter / Search bg"
+              bgClassName="bg-dropdown-filter-search-bg"
+            />
+            <ColorBox
+              colorName="Search Bar / Item hover"
+              bgClassName="bg-search-bar-item-hover"
+            />
+            <ColorBox
+              colorName="Table / Row selected"
+              bgClassName="bg-table-row-selected"
+            />
+            <ColorBox
+              colorName="Table / Row selected hover"
+              bgClassName="bg-table-row-selected-hover"
+            />
+          </ColorPaletteRow>
         </div>
       </StoryLayout.Section>
 

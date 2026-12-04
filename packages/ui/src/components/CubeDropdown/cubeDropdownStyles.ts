@@ -139,8 +139,8 @@ export const triggerContainer = cva(
         isSelected: false,
         disabled: false,
         class: [
-          'hover:border-blue-700',
-          'border-blue-700',
+          'hover:border-dropdown-filter-border',
+          'border-dropdown-filter-border',
           'text-functional-text',
           'bg-white',
         ],
@@ -150,10 +150,10 @@ export const triggerContainer = cva(
         isSelected: true,
         disabled: false,
         class: [
-          'hover:border-blue-800 hover:bg-secondary-100',
-          'border-blue-700',
-          'text-blue-850',
-          'bg-secondary-50',
+          'hover:border-dropdown-filter-selected-hover-border hover:bg-dropdown-filter-selected-hover-bg',
+          'border-dropdown-filter-border',
+          'text-dropdown-filter-selected-text',
+          'bg-dropdown-filter-selected-bg',
         ],
       },
       {
@@ -161,8 +161,8 @@ export const triggerContainer = cva(
         isSelected: false,
         disabled: true,
         class: [
-          'hover:border-blue-200',
-          'border-blue-200',
+          'hover:border-dropdown-filter-disabled-border',
+          'border-dropdown-filter-disabled-border',
           'text-functional-disable-text',
           'bg-white',
         ],
@@ -172,8 +172,8 @@ export const triggerContainer = cva(
         isSelected: true,
         disabled: true,
         class: [
-          'hover:border-blue-200',
-          'border-blue-200',
+          'hover:border-dropdown-filter-disabled-border',
+          'border-dropdown-filter-disabled-border',
           'text-functional-disable-text',
           'bg-secondary-0',
         ],
@@ -222,7 +222,11 @@ export const triggerCount = cva('primary-body3', {
       disabled: true,
       class: 'text-functional-disable-text',
     },
-    { variant: 'withFilter', disabled: false, class: 'text-blue-850' },
+    {
+      variant: 'withFilter',
+      disabled: false,
+      class: 'text-dropdown-filter-selected-text',
+    },
   ],
 })
 
@@ -277,7 +281,7 @@ export const filterContainer = cva('relative flex shrink-0 items-center', {
 
 export const filterInput = cva([
   'primary-body2 w-full rounded-[5px] px-4 py-[7px] outline-none',
-  'bg-secondary-0 text-functional-text placeholder:text-functional-text-light',
+  'bg-dropdown-filter-search-bg text-functional-text placeholder:text-functional-text-light',
 ])
 
 export const filterIcon = cva(

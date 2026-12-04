@@ -49,7 +49,11 @@ export const CubeMessage = (props: CubeMessageProps) => {
   const renderTag = () => {
     if (!tag) return null
     return (
-      <CubeIconText type="primary" data-testid={testIdOf(testId, 'tag')}>
+      <CubeIconText
+        type="primary"
+        className="bg-message-tag-bg text-message-tag-text"
+        data-testid={testIdOf(testId, 'tag')}
+      >
         {tag}
       </CubeIconText>
     )
@@ -58,7 +62,7 @@ export const CubeMessage = (props: CubeMessageProps) => {
   return (
     <div className="flex flex-col gap-y-1" data-testid={testId || undefined}>
       {renderHeader()}
-      <div className="flex items-center gap-3 rounded-[5px] bg-secondary-50 px-4 py-[14px]">
+      <div className="flex items-center gap-3 rounded-[5px] bg-message-bg px-4 py-[14px]">
         {renderTag()}
         <p
           className="primary-body3 text-primary"

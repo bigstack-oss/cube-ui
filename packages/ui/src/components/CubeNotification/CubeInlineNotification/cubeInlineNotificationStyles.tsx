@@ -10,7 +10,8 @@ export const inlineNotification = cva(
   {
     variants: {
       type: {
-        neutral: 'border-primary bg-primary-0',
+        neutral:
+          'border-notification-neutral-border bg-notification-neutral-bg',
         positive: 'border-status-positive bg-green-0',
         warning: 'border-status-warning bg-yellow-0',
         error: 'border-status-negative bg-red-0',

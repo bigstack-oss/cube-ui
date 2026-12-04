@@ -145,6 +145,65 @@ export const cubeTheme = {
       background: 'var(--cube-color-scene-background)',
       white: 'var(--cube-color-scene-white)',
     },
+    // Component tokens (themes/componentTokens.css): one component's own color,
+    // so a product can change it without touching the shared functional token.
+    'status-label': {
+      neutral: 'var(--cube-color-status-label-neutral)',
+    },
+    notification: {
+      'neutral-border': 'var(--cube-color-notification-neutral-border)',
+      'neutral-bg': 'var(--cube-color-notification-neutral-bg)',
+    },
+    message: {
+      bg: 'var(--cube-color-message-bg)',
+      'tag-bg': 'var(--cube-color-message-tag-bg)',
+      'tag-text': 'var(--cube-color-message-tag-text)',
+    },
+    toggle: {
+      checked: 'var(--cube-color-toggle-checked)',
+      'checked-hover': 'var(--cube-color-toggle-checked-hover)',
+      'checked-disabled': 'var(--cube-color-toggle-checked-disabled)',
+      'checked-disabled-border':
+        'var(--cube-color-toggle-checked-disabled-border)',
+    },
+    'content-switcher': {
+      border: 'var(--cube-color-content-switcher-border)',
+      hover: 'var(--cube-color-content-switcher-hover)',
+      'selected-md': 'var(--cube-color-content-switcher-selected-md)',
+      'radius-border': 'var(--cube-color-content-switcher-radius-border)',
+    },
+    'date-picker': {
+      trigger: 'var(--cube-color-date-picker-trigger)',
+      'trigger-hover': 'var(--cube-color-date-picker-trigger-hover)',
+      'trigger-disabled': 'var(--cube-color-date-picker-trigger-disabled)',
+      'trigger-selected-bg':
+        'var(--cube-color-date-picker-trigger-selected-bg)',
+      'trigger-selected-hover-bg':
+        'var(--cube-color-date-picker-trigger-selected-hover-bg)',
+      'trigger-selected-text':
+        'var(--cube-color-date-picker-trigger-selected-text)',
+      'day-hover': 'var(--cube-color-date-picker-day-hover)',
+      'day-accent': 'var(--cube-color-date-picker-day-accent)',
+      'day-selected-hover': 'var(--cube-color-date-picker-day-selected-hover)',
+    },
+    'dropdown-filter': {
+      border: 'var(--cube-color-dropdown-filter-border)',
+      'selected-hover-border':
+        'var(--cube-color-dropdown-filter-selected-hover-border)',
+      'disabled-border': 'var(--cube-color-dropdown-filter-disabled-border)',
+      'selected-bg': 'var(--cube-color-dropdown-filter-selected-bg)',
+      'selected-hover-bg':
+        'var(--cube-color-dropdown-filter-selected-hover-bg)',
+      'selected-text': 'var(--cube-color-dropdown-filter-selected-text)',
+      'search-bg': 'var(--cube-color-dropdown-filter-search-bg)',
+    },
+    'search-bar': {
+      'item-hover': 'var(--cube-color-search-bar-item-hover)',
+    },
+    table: {
+      'row-selected': 'var(--cube-color-table-row-selected)',
+      'row-selected-hover': 'var(--cube-color-table-row-selected-hover)',
+    },
     functional: {
       title: 'var(--cube-color-functional-title)',
       text: 'var(--cube-color-functional-text)',

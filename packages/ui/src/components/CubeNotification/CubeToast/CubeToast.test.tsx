@@ -44,7 +44,7 @@ describe('CubeToast', () => {
   })
 
   it.each([
-    ['neutral', 'border-primary'],
+    ['neutral', 'border-notification-neutral-border'],
     ['positive', 'border-status-positive'],
     ['warning', 'border-status-warning'],
     ['error', 'border-status-negative'],

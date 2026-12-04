@@ -5,7 +5,7 @@ import type { CubeContentSwitcherSize } from './cubeContentSwitcherTypes'
 export const defaultItem = cva(
   [
     'flex items-center justify-center',
-    'border-y border-primary-200 bg-scene-white',
+    'border-y border-content-switcher-border bg-scene-white',
     'whitespace-nowrap font-medium text-functional-text-light transition-colors',
     'first-of-type:rounded-l-[5px] first-of-type:border-l',
     'last-of-type:rounded-r-[5px] last-of-type:border-r',
@@ -29,12 +29,24 @@ export const defaultItem = cva(
       {
         isActive: true,
         disabled: false,
-        className: 'bg-primary-200 text-functional-text',
+        className: 'text-functional-text',
+      },
+      {
+        isActive: true,
+        disabled: false,
+        size: 'md',
+        className: 'bg-content-switcher-selected-md',
+      },
+      {
+        isActive: true,
+        disabled: false,
+        size: 'sm',
+        className: 'bg-primary-200',
       },
       {
         isActive: false,
         disabled: false,
-        className: 'hover:bg-functional-hover-secondary',
+        className: 'hover:bg-content-switcher-hover',
       },
       {
         disabled: true,
@@ -79,7 +91,7 @@ export const radiusItem = cva(
 )
 
 export const radiusItemWrapper = cva([
-  'box-border border-y border-secondary-200 p-[2px]',
+  'box-border border-y border-content-switcher-radius-border p-[2px]',
   'first-of-type:rounded-l-full first-of-type:border-l',
   'last-of-type:rounded-r-full last-of-type:border-r',
 ])

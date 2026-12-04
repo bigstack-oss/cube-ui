@@ -16,18 +16,26 @@ const tokensOf = (css: string) =>
   new Map(
     [...css.matchAll(/--(cube-color-[\w-]+):\s*([^;]+);/g)].map((match) => [
       match[1],
-      match[2]!.trim(),
+      // Prettier may wrap a long `var(...)` across lines; compare it unwrapped.
+      match[2]!
+        .replace(/\s+/g, ' ')
+        .replace(/\(\s+/g, '(')
+        .replace(/\s+\)/g, ')')
+        .trim(),
     ]),
   )
 
 const cosTokens = tokensOf(readTheme('cubeCOS'))
+const componentTokens = tokensOf(readFile('componentTokens.css'))
+// Every token a theme file may override: CubeCOS's plus the component tokens.
+const baseTokens = new Set([...cosTokens.keys(), ...componentTokens.keys()])
 
 describe('theme palettes', () => {
   it.each<CubeThemeName>(['cubeEMP', 'cubeAIR', 'cubeCMP'])(
-    '%s only overrides tokens that CubeCOS defines',
+    '%s only overrides tokens that CubeCOS or componentTokens define',
     (theme) => {
       const tokens = [...tokensOf(readTheme(theme)).keys()]
-      const unknown = tokens.filter((token) => !cosTokens.has(token))
+      const unknown = tokens.filter((token) => !baseTokens.has(token))
 
       expect(tokens.length).toBeGreaterThan(0)
       expect(unknown).toEqual([])
@@ -77,6 +85,70 @@ describe('theme palettes', () => {
       expect(tokensOf(readTheme(theme)).has('cube-color-scene-white')).toBe(
         false,
       )
+    },
+  )
+})
+
+describe('component tokens', () => {
+  it('are declared on every theme element, so nested themes re-resolve them', () => {
+    expect(readFile('componentTokens.css')).toMatch(
+      /:root,\s*\[data-cube-theme\]\s*\{/,
+    )
+  })
+
+  it('load before the theme files, so a theme override wins', () => {
+    const index = readFile('index.css')
+    const first = index.indexOf("@import './componentTokens.css';")
+
+    expect(first).toBeGreaterThan(-1)
+    for (const theme of ['cubeCOS', 'cubeEMP', 'cubeAIR', 'cubeCMP']) {
+      expect(index.indexOf(`@import './${theme}.css';`)).toBeGreaterThan(first)
+    }
+  })
+
+  // Fixed defaults keep a color that a component hard-coded before it had a
+  // token and that no CubeCOS token has. Keep this list short.
+  const fixedDefaults = new Map([
+    ['cube-color-table-row-selected-hover', '#ecf1ff'],
+  ])
+
+  const tokenDefaults = [...componentTokens].filter(
+    ([token]) => !fixedDefaults.has(token!),
+  ) as [string, string][]
+
+  it.each(tokenDefaults)(
+    '%s defaults to a CubeCOS token, not a fixed color',
+    (_token, value) => {
+      const reference = /^var\(--(cube-color-[\w-]+)\)$/.exec(value)?.[1]
+
+      expect(reference && cosTokens.has(reference)).toBe(true)
+    },
+  )
+
+  it.each([...fixedDefaults])(
+    '%s keeps its fixed default %s',
+    (token, value) => {
+      expect(componentTokens.get(token)?.toLowerCase()).toBe(value)
+    },
+  )
+
+  // Any theme, CubeCOS included, may customize a component token in its own
+  // file. A token no theme customizes is an exception that no longer exists:
+  // remove it and let the component use the functional token again.
+  it.each([...componentTokens.keys()])(
+    '%s is customized by at least one theme',
+    (token) => {
+      const themes: CubeThemeName[] = [
+        'cubeCOS',
+        'cubeEMP',
+        'cubeAIR',
+        'cubeCMP',
+      ]
+      const customizedBy = themes.filter((theme) =>
+        tokensOf(readTheme(theme)).has(token),
+      )
+
+      expect(customizedBy).not.toHaveLength(0)
     },
   )
 })

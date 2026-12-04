@@ -19,10 +19,14 @@
  * the same root element; the more specific/later declaration wins per
  * property, not per selector block).
  *
+ * `componentTokens.css` loads first: it defaults each component token to a
+ * functional token, and a theme file overrides only the ones it customizes.
+ *
  * To add a new palette: add a `CubeThemeName` entry in `@bigstack-oss/cube-ui`'s
  * `src/theme/types.ts`, add a `your-theme.css` file here, and import it below.
  */
 
+@import './componentTokens.css';
 @import './cubeCOS.css';
 @import './cubeEMP.css';
 @import './cubeAIR.css';
