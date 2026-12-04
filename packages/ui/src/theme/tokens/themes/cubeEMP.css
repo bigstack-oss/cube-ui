@@ -94,11 +94,11 @@
   --cube-color-chart-11: #f9c300;
   --cube-color-chart-20: #96b524;
 
-  /* Not in Figma (EMP defines no theme gradient): derived from the brand
-     primary and secondary until design provides one. */
   --cube-color-scene-gradient: linear-gradient(
     90deg,
-    var(--cube-color-primary-DEFAULT) 0%,
-    var(--cube-color-secondary-DEFAULT) 100%
+    #955bff 6%,
+    #bf0fff 30%,
+    #d19f66 70%,
+    #b8e70f 94%
   );
 }

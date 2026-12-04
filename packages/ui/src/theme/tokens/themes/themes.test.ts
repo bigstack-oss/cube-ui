@@ -42,7 +42,7 @@ describe('theme palettes', () => {
     },
   )
 
-  it.each<CubeThemeName>(['cubeCOS', 'cubeEMP', 'cubeAIR'])(
+  it.each<CubeThemeName>(['cubeCOS', 'cubeEMP', 'cubeAIR', 'cubeCMP'])(
     '%s sets its own scene gradient',
     (theme) => {
       expect(
@@ -58,13 +58,6 @@ describe('theme palettes', () => {
       expect(readTheme(theme)).toContain(`[data-cube-theme='${theme}']`)
     },
   )
-
-  it('cubeCMP inherits the CubeCOS scene gradient', () => {
-    // The CMP design system defines no scene gradient.
-    expect(
-      tokensOf(readTheme('cubeCMP')).has('cube-color-scene-gradient'),
-    ).toBe(false)
-  })
 
   it('cubeCMP sets its brand colors', () => {
     const tokens = tokensOf(readTheme('cubeCMP'))

@@ -2,7 +2,6 @@
  * CubeCMP - palette from the CMP Design System in Figma ("CMP Design System 2026").
  *
  * Only overrides the tokens that differ from CubeCOS; everything else
- * (including the scene gradient, which the CMP design system doesn't define)
  * inherits CubeCOS's value via normal CSS cascade. See `index.css` in this
  * folder for how theme files compose.
  */
@@ -145,5 +144,12 @@
   --cube-color-table-row-selected: var(--cube-color-secondary-50);
   --cube-color-table-row-selected-hover: var(
     --cube-color-functional-hover-secondary
+  );
+
+  --cube-color-scene-gradient: linear-gradient(
+    90deg,
+    #16bdce 4%,
+    #c2ab3b 49%,
+    #ff9259 94%
   );
 }
