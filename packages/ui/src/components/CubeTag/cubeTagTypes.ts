@@ -5,12 +5,17 @@ import type {
 } from '@shared-types/test-id-types'
 import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
 
+/**
+ * Tag colors are numbered, not named: what each number looks like is up to
+ * the theme, so a semantic name (`blue`, `cyan`, ...) would not hold across
+ * products.
+ */
 export const cubeTagColors = [
-  'default',
-  'primary-blue',
-  'blue',
-  'cyan',
-  'dark',
+  'color-1',
+  'color-2',
+  'color-3',
+  'color-4',
+  'color-5',
 ] as const
 
 export const cubeTagVariants = ['filled', 'stroke'] as const
@@ -24,7 +29,7 @@ export type CubeTagProps = PropsWithClassName &
   CubeTestKeyProps & {
     children?: string
     /**
-     * @default "default"
+     * @default "color-1"
      */
     color?: CubeTagColor
     variant: CubeTagVariant

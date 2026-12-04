@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { MonochromeTag } from '@icons'
 import { CubeTag } from './CubeTag'
+import type { CubeTagColor } from './cubeTagTypes'
 
 describe('CubeTag', () => {
   it('renders its children', () => {
@@ -57,6 +58,38 @@ describe('CubeTag', () => {
     )
 
     expect(screen.queryByText('Text only')).not.toBeInTheDocument()
+  })
+
+  it('uses color-1 when no color is given', () => {
+    render(<CubeTag variant="filled">Tag</CubeTag>)
+
+    expect(screen.getByText('Tag')).toHaveClass('bg-functional-border-divider')
+  })
+
+  it.each([
+    ['color-1', 'bg-functional-border-divider'],
+    ['color-2', 'bg-primary-200'],
+    ['color-3', 'bg-blue-200'],
+    ['color-4', 'bg-secondary-200'],
+    ['color-5', 'bg-dark-500'],
+  ] as const)('styles the filled %s tag', (color, bgClass) => {
+    render(
+      <CubeTag color={color} variant="filled">
+        Tag
+      </CubeTag>,
+    )
+
+    expect(screen.getByText('Tag')).toHaveClass(bgClass)
+  })
+
+  it('accepts only numbered colors', () => {
+    // Checked by `tsc`: the semantic names are gone.
+    // @ts-expect-error - renamed to color-2
+    const primaryBlue: CubeTagColor = 'primary-blue'
+    // @ts-expect-error - renamed to color-4
+    const cyan: CubeTagColor = 'cyan'
+
+    expect([primaryBlue, cyan]).toHaveLength(2)
   })
 
   it('has no accessibility violations', async () => {

@@ -35,7 +35,7 @@ export const CubeSideBarTimeZone = (props: CubeSideBarTimeZoneProps) => {
     }
 
     return (
-      <CubeTag color="primary-blue" variant="stroke">
+      <CubeTag color="color-2" variant="stroke">
         {`UTC ${utcTimeZoneToDisplay(utcTimeZone)}`}
       </CubeTag>
     )

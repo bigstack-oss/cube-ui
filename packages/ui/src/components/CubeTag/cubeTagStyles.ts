@@ -18,10 +18,10 @@ const compoundsCreator = (
   entries: Omit<Compound, 'color' | 'variant'>[],
 ): Compound[] => entries.map((entry) => ({ color, variant, ...entry }))
 
-const defaultCompounds: Compound[] = [
+const color1Compounds: Compound[] = [
   // Filled - Base
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     disabled: false,
     className: twMerge(
@@ -30,7 +30,7 @@ const defaultCompounds: Compound[] = [
     ),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     disabled: true,
     className: twMerge(
@@ -40,7 +40,7 @@ const defaultCompounds: Compound[] = [
   },
   // Filled - Close button
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     hasCloseButton: true,
     disabled: false,
@@ -49,7 +49,7 @@ const defaultCompounds: Compound[] = [
     ),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     hasCloseButton: true,
     disabled: true,
@@ -57,14 +57,14 @@ const defaultCompounds: Compound[] = [
   },
   // Filled - Icon
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     hasIcon: true,
     disabled: false,
     className: twMerge('[&>svg]:text-functional-text-light'),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     hasIcon: true,
     disabled: true,
@@ -72,7 +72,7 @@ const defaultCompounds: Compound[] = [
   },
   // Stroke - Base
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     disabled: false,
     className: twMerge(
@@ -82,7 +82,7 @@ const defaultCompounds: Compound[] = [
     ),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     disabled: true,
     className: twMerge(
@@ -93,7 +93,7 @@ const defaultCompounds: Compound[] = [
   },
   // Stroke - Close button
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     hasCloseButton: true,
     disabled: false,
@@ -102,7 +102,7 @@ const defaultCompounds: Compound[] = [
     ),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     hasCloseButton: true,
     disabled: true,
@@ -110,14 +110,14 @@ const defaultCompounds: Compound[] = [
   },
   // Stroke - Icon
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     hasIcon: true,
     disabled: false,
     className: twMerge('[&>svg]:text-functional-text-light'),
   },
   {
-    color: 'default',
+    color: 'color-1',
     variant: 'stroke',
     hasIcon: true,
     disabled: true,
@@ -125,8 +125,8 @@ const defaultCompounds: Compound[] = [
   },
 ]
 
-const primaryBlueCompounds: Compound[] = [
-  ...compoundsCreator('primary-blue', 'filled', [
+const color2Compounds: Compound[] = [
+  ...compoundsCreator('color-2', 'filled', [
     {
       disabled: false,
       className: twMerge(
@@ -161,7 +161,7 @@ const primaryBlueCompounds: Compound[] = [
       className: twMerge('[&>svg]:text-functional-disable-text'),
     },
   ]),
-  ...compoundsCreator('primary-blue', 'stroke', [
+  ...compoundsCreator('color-2', 'stroke', [
     {
       disabled: false,
       className: twMerge(
@@ -203,8 +203,8 @@ const primaryBlueCompounds: Compound[] = [
   ]),
 ]
 
-const blueCompounds: Compound[] = [
-  ...compoundsCreator('blue', 'filled', [
+const color3Compounds: Compound[] = [
+  ...compoundsCreator('color-3', 'filled', [
     {
       disabled: false,
       className: twMerge(
@@ -239,7 +239,7 @@ const blueCompounds: Compound[] = [
       className: twMerge('[&>svg]:text-functional-disable-text'),
     },
   ]),
-  ...compoundsCreator('blue', 'stroke', [
+  ...compoundsCreator('color-3', 'stroke', [
     {
       disabled: false,
       className: twMerge(
@@ -281,8 +281,8 @@ const blueCompounds: Compound[] = [
   ]),
 ]
 
-const cyanCompounds: Compound[] = [
-  ...compoundsCreator('cyan', 'filled', [
+const color4Compounds: Compound[] = [
+  ...compoundsCreator('color-4', 'filled', [
     {
       disabled: false,
       className: twMerge(
@@ -317,7 +317,7 @@ const cyanCompounds: Compound[] = [
       className: twMerge('[&>svg]:text-functional-disable-text'),
     },
   ]),
-  ...compoundsCreator('cyan', 'stroke', [
+  ...compoundsCreator('color-4', 'stroke', [
     {
       disabled: false,
       className: twMerge(
@@ -359,8 +359,8 @@ const cyanCompounds: Compound[] = [
   ]),
 ]
 
-const darkCompounds: Compound[] = [
-  ...compoundsCreator('dark', 'filled', [
+const color5Compounds: Compound[] = [
+  ...compoundsCreator('color-5', 'filled', [
     {
       disabled: false,
       className: twMerge('bg-dark-500 hover:bg-dark-400', 'text-scene-white'),
@@ -392,7 +392,7 @@ const darkCompounds: Compound[] = [
       className: twMerge('[&>svg]:text-scene-white'),
     },
   ]),
-  ...compoundsCreator('dark', 'stroke', [
+  ...compoundsCreator('color-5', 'stroke', [
     {
       disabled: false,
       className: twMerge(
@@ -456,11 +456,11 @@ export const tag = cva(
       },
     },
     compoundVariants: [
-      ...defaultCompounds,
-      ...primaryBlueCompounds,
-      ...blueCompounds,
-      ...cyanCompounds,
-      ...darkCompounds,
+      ...color1Compounds,
+      ...color2Compounds,
+      ...color3Compounds,
+      ...color4Compounds,
+      ...color5Compounds,
     ],
   },
 )
