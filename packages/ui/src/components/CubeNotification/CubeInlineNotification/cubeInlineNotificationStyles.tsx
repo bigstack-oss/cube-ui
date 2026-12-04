@@ -6,6 +6,7 @@ export const inlineNotification = cva(
   [
     'flex min-h-[44px] w-full gap-3 rounded-[5px] border px-4 py-[14px]',
     'primary-body4 text-functional-text-light',
+    'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
   ],
   {
     variants: {

@@ -36,7 +36,10 @@ describe('CubeInlineNotification', () => {
         </CubeInlineNotification>,
       )
 
-      expect(container.firstChild).toHaveClass(borderClass)
+      expect(container.firstChild).toHaveClass(
+        borderClass,
+        'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+      )
       expect(container.querySelectorAll('svg')).toHaveLength(iconCount)
     },
   )

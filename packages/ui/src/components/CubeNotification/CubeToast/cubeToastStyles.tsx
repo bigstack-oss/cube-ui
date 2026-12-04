@@ -6,6 +6,7 @@ export const toast = cva(
   [
     'flex w-[352px] shrink-0 flex-col gap-[10px] rounded-[5px] border p-5',
     'primary-body4 text-functional-text-light',
+    'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
   ],
   {
     variants: {

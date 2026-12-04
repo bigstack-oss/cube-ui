@@ -13,19 +13,18 @@ describe('CubeNagging', () => {
   })
 
   it.each([
-    ['error', 'border-status-negative', 'text-status-negative'],
-    ['warning', 'border-status-warning', 'text-status-warning'],
-  ] as const)(
-    'styles the %s type border and icon',
-    (type, borderClass, iconClass) => {
-      const { container } = render(
-        <CubeNagging type={type} variant="sidebar" title="Nagging Title" />,
-      )
+    ['error', 'text-status-negative'],
+    ['warning', 'text-status-warning'],
+  ] as const)('styles the %s type icon, with no border', (type, iconClass) => {
+    const { container } = render(
+      <CubeNagging type={type} variant="sidebar" title="Nagging Title" />,
+    )
 
-      expect(container.firstChild).toHaveClass(borderClass)
-      expect(container.querySelector('svg')).toHaveClass(iconClass)
-    },
-  )
+    expect((container.firstChild as HTMLElement).className).not.toMatch(
+      /(^|\s)border(-|\s|$)/,
+    )
+    expect(container.querySelector('svg')).toHaveClass(iconClass)
+  })
 
   it('renders a single description as text', () => {
     render(
