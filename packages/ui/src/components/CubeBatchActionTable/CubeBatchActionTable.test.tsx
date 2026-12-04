@@ -74,10 +74,8 @@ describe('CubeBatchActionTable', () => {
     const [first, second] = getRowCheckboxes()
     expect(first).not.toBeChecked()
     expect(second).toBeChecked()
-    expect(getBodyRows()[1]).toHaveClass('[&>td]:bg-functional-hover-secondary')
-    expect(getBodyRows()[0]).not.toHaveClass(
-      '[&>td]:bg-functional-hover-secondary',
-    )
+    expect(getBodyRows()[1]).toHaveClass('[&>td]:bg-table-row-selected')
+    expect(getBodyRows()[0]).not.toHaveClass('[&>td]:bg-table-row-selected')
   })
 
   it('reports the next checked value of a row', async () => {
@@ -143,7 +141,7 @@ describe('CubeBatchActionTable', () => {
 
     expect(getBodyRows()[0]).toHaveClass(
       'font-bold',
-      '[&>td]:bg-functional-hover-secondary',
+      '[&>td]:bg-table-row-selected',
     )
   })
 

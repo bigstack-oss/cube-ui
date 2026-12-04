@@ -82,7 +82,7 @@ const nodeColumns = (options: NodeColumnOptions = {}) => {
       property="role"
     >
       {(role) => (
-        <CubeTag color="blue" variant="filled">
+        <CubeTag color="color-3" variant="filled">
           {role}
         </CubeTag>
       )}

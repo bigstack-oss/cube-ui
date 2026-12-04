@@ -13,6 +13,16 @@ export const PinnedThemeContext = createContext<CubeThemeName | undefined>(
 )
 
 /**
+ * The product name each theme's brand colors (`primary` / `secondary`) go by.
+ */
+export const brandColorNames: Record<CubeThemeName, string> = {
+  cubeCOS: 'COSMOS',
+  cubeEMP: 'EMPOWER',
+  cubeAIR: 'AIRWAY',
+  cubeCMP: 'COSMOS',
+}
+
+/**
  * Retrieve color value from cubeTheme with the provided bg class name.
  * For example, from `bg-primary-500` to `#4C68F9`.
  */
@@ -26,21 +36,24 @@ export const resolveThemeColor = (
     return undefined
   }
 
-  // - 'bg-primary-500' -> ['primary', '500']
-  // - 'bg-functional-hover-grey-darker' -> ['functional', 'hover', 'grey', 'darker']
-  const [categoryKey, ...propertyKeyParts] = bgClassName
-    .replace('bg-', '')
-    .split('-')
+  // The color group is the longest group name the class starts with, since a
+  // group name may itself contain a hyphen:
+  // - 'bg-primary-500' -> 'primary' + '500'
+  // - 'bg-functional-hover-grey-darker' -> 'functional' + 'hover-grey-darker'
+  // - 'bg-content-switcher-border' -> 'content-switcher' + 'border'
+  const name = bgClassName.slice('bg-'.length)
+  const categoryKey = Object.keys(colors)
+    .filter((key) => name === key || name.startsWith(`${key}-`))
+    .sort((a, b) => b.length - a.length)[0] as keyof typeof colors | undefined
 
-  // ['hover', 'grey', 'darker'] -> 'hover-grey-darker
-  const propertyKey = propertyKeyParts.join('-')
-
-  if (!categoryKey || !propertyKey) {
+  if (!categoryKey) {
     console.warn(`Invalid bgClassName: ${bgClassName}`)
     return undefined
   }
 
-  const category = colors[categoryKey as keyof typeof colors]
+  // 'bg-primary' has no step, so it reads the scale's `DEFAULT`.
+  const propertyKey = name.slice(categoryKey.length + 1) || 'DEFAULT'
+  const category = colors[categoryKey]
   const colorValue = category[propertyKey as keyof typeof category]
 
   if (!colorValue) {
@@ -59,12 +72,17 @@ const readCustomProperty = (
     return getComputedStyle(document.documentElement).getPropertyValue(varName)
   }
 
-  // A probe element inside the theme picks up that theme's values.
+  // A probe element inside the theme picks up that theme's values. It sits in
+  // a CubeCOS layer, so tokens the theme doesn't override come from CubeCOS,
+  // not from the toolbar theme on the document root.
+  const base = document.createElement('div')
+  base.dataset.cubeTheme = 'cubeCOS'
   const probe = document.createElement('div')
   probe.dataset.cubeTheme = theme
-  document.body.appendChild(probe)
+  base.appendChild(probe)
+  document.body.appendChild(base)
   const value = getComputedStyle(probe).getPropertyValue(varName)
-  probe.remove()
+  base.remove()
 
   return value
 }

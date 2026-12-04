@@ -44,7 +44,7 @@ describe('CubeToast', () => {
   })
 
   it.each([
-    ['neutral', 'border-primary'],
+    ['neutral', 'border-notification-neutral-border'],
     ['positive', 'border-status-positive'],
     ['warning', 'border-status-warning'],
     ['error', 'border-status-negative'],
@@ -53,7 +53,10 @@ describe('CubeToast', () => {
       <CubeToast {...baseToast} type={type} onToastClose={vi.fn()} />,
     )
 
-    expect(container.firstChild).toHaveClass(borderClass)
+    expect(container.firstChild).toHaveClass(
+      borderClass,
+      'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+    )
   })
 
   it('renders the link', () => {

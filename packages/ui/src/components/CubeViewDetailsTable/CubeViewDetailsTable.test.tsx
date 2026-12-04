@@ -82,7 +82,7 @@ describe('CubeViewDetailsTable', () => {
 
     const [parent, sub, , collapsedSub] = getBodyRows()
     expect(getExpandButtons()[0]).toHaveAttribute('aria-expanded', 'true')
-    expect(parent).toHaveClass('[&>td]:bg-functional-hover-secondary')
+    expect(parent).toHaveClass('[&>td]:bg-table-row-selected')
     expect(sub).toHaveTextContent('License Detail')
     expect(sub).toHaveTextContent('Quantity1')
     expect(sub).toHaveClass('[&>td]:bg-scene-background')

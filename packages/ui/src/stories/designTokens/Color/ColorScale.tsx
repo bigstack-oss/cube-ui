@@ -45,7 +45,7 @@ export const ColorScale = (props: ColorScaleProps) => {
               className={classNames(
                 'primary-body6 flex h-12 items-center justify-between px-4',
                 bgClassName,
-                shouldShowDarkText ? 'text-dark-850' : 'text-grey-0',
+                shouldShowDarkText ? 'text-dark-850' : 'text-scene-white',
               )}
             >
               <span>{property}</span>

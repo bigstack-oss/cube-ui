@@ -7,7 +7,7 @@ export type DotSpanProps = {
 const dotSpan = cva('ml-2.5 size-1 shrink-0 rounded-full', {
   variants: {
     disabled: {
-      false: ['bg-cosmos-secondary'],
+      false: ['bg-secondary'],
       true: ['bg-secondary-150'],
     },
   },

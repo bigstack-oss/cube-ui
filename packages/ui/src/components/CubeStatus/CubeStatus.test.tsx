@@ -13,6 +13,15 @@ describe('CubeStatus', () => {
     expect(screen.getByText(text)).toBeInTheDocument()
   })
 
+  it('colors the neutral status with the status-label token', () => {
+    render(<CubeStatus status="neutral" />)
+
+    expect(screen.getByText('Neutral')).toHaveClass(
+      'border-status-label-neutral',
+      'text-status-label-neutral',
+    )
+  })
+
   it('formats an unrecognized status into display text', () => {
     render(<CubeStatus status="anything-else" />)
 

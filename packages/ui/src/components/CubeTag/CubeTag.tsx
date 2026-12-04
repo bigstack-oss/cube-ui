@@ -9,7 +9,7 @@ export const CubeTag = (props: CubeTagProps) => {
   const {
     className,
     children,
-    color = 'default',
+    color = 'color-1',
     variant,
     disabled = false,
     isLoading = false,

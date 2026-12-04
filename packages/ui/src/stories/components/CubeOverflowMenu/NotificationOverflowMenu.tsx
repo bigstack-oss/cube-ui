@@ -24,7 +24,7 @@ export const NotificationOverflowMenu = () => {
         type="custom-leading-element"
         title="Option Title 2"
         element={
-          <MonochromeCheckmarkCircleFill className="icon-md text-cosmos-primary" />
+          <MonochromeCheckmarkCircleFill className="icon-md text-primary" />
         }
         onClick={onItemClick}
       />

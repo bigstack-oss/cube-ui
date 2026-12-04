@@ -16,7 +16,7 @@ export const tab = cva(
       {
         isActive: true,
         disabled: false,
-        className: 'border-b-cosmos-primary text-cosmos-primary',
+        className: 'border-b-primary text-primary',
       },
     ],
     defaultVariants: {
@@ -47,7 +47,7 @@ export const innerContainer = cva(
       {
         isActive: true,
         disabled: false,
-        className: 'border-b-cosmos-primary font-semibold',
+        className: 'border-b-primary font-semibold',
       },
     ],
     defaultVariants: {

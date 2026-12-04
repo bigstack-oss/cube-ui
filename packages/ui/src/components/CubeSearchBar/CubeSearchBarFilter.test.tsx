@@ -58,7 +58,11 @@ describe('CubeSearchBarFilter', () => {
     expect(getInput()).toHaveAttribute('type', 'text')
     expect(getInput()).toHaveAttribute('placeholder', 'Search')
     expect(getInput()).toHaveAttribute('autocomplete', 'off')
-    expect(getInput()).toHaveClass('pr-9', 'rounded-[5px]', 'bg-grey-100')
+    expect(getInput()).toHaveClass(
+      'pr-9',
+      'rounded-[5px]',
+      'bg-scene-background',
+    )
     expect(document.querySelectorAll('svg')).toHaveLength(1)
     expect(isMenuOpen()).toBe(false)
   })

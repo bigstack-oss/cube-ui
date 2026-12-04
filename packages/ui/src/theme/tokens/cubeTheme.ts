@@ -4,6 +4,67 @@ import type { FlattenedObjectKeys } from './utils/genericTypes'
 import { cubeAnimationKeyframes } from './utils/animationKeyframes'
 import { cubeAnimations } from './utils/animations'
 
+// Component tokens (themes/componentTokens.css): one component's own color,
+// so a product can change it without touching the shared functional token.
+// Tailwind gets them through `cubeTheme.colors`, but the public color class
+// types below leave them out: they belong to one component and may be removed.
+const cubeComponentColors = {
+  'status-label': {
+    neutral: 'var(--cube-color-status-label-neutral)',
+  },
+  notification: {
+    'neutral-border': 'var(--cube-color-notification-neutral-border)',
+    'neutral-bg': 'var(--cube-color-notification-neutral-bg)',
+  },
+  message: {
+    bg: 'var(--cube-color-message-bg)',
+    'tag-bg': 'var(--cube-color-message-tag-bg)',
+  },
+  toggle: {
+    checked: 'var(--cube-color-toggle-checked)',
+    'checked-hover': 'var(--cube-color-toggle-checked-hover)',
+    'checked-disabled': 'var(--cube-color-toggle-checked-disabled)',
+    'checked-disabled-border':
+      'var(--cube-color-toggle-checked-disabled-border)',
+  },
+  'content-switcher': {
+    border: 'var(--cube-color-content-switcher-border)',
+    hover: 'var(--cube-color-content-switcher-hover)',
+    'selected-md': 'var(--cube-color-content-switcher-selected-md)',
+    'radius-border': 'var(--cube-color-content-switcher-radius-border)',
+  },
+  'date-picker': {
+    trigger: 'var(--cube-color-date-picker-trigger)',
+    'trigger-hover': 'var(--cube-color-date-picker-trigger-hover)',
+    'trigger-disabled': 'var(--cube-color-date-picker-trigger-disabled)',
+    'trigger-selected-bg': 'var(--cube-color-date-picker-trigger-selected-bg)',
+    'trigger-selected-hover-bg':
+      'var(--cube-color-date-picker-trigger-selected-hover-bg)',
+    'trigger-selected-text':
+      'var(--cube-color-date-picker-trigger-selected-text)',
+    'day-hover': 'var(--cube-color-date-picker-day-hover)',
+    'day-accent': 'var(--cube-color-date-picker-day-accent)',
+    'day-selected-hover': 'var(--cube-color-date-picker-day-selected-hover)',
+  },
+  'dropdown-filter': {
+    border: 'var(--cube-color-dropdown-filter-border)',
+    'selected-hover-border':
+      'var(--cube-color-dropdown-filter-selected-hover-border)',
+    'disabled-border': 'var(--cube-color-dropdown-filter-disabled-border)',
+    'selected-bg': 'var(--cube-color-dropdown-filter-selected-bg)',
+    'selected-hover-bg': 'var(--cube-color-dropdown-filter-selected-hover-bg)',
+    'selected-text': 'var(--cube-color-dropdown-filter-selected-text)',
+    'search-bg': 'var(--cube-color-dropdown-filter-search-bg)',
+  },
+  'search-bar': {
+    'item-hover': 'var(--cube-color-search-bar-item-hover)',
+  },
+  table: {
+    'row-selected': 'var(--cube-color-table-row-selected)',
+    'row-selected-hover': 'var(--cube-color-table-row-selected-hover)',
+  },
+}
+
 export const cubeTheme = {
   screens: {
     'height-sm': {
@@ -24,7 +85,7 @@ export const cubeTheme = {
     // `themes/*.css`) so a consuming product can swap colors at runtime
     // without a rebuild. Only `cubeCOS` sets all of them; other
     // themes only need to override the tokens that actually differ (e.g.
-    // primary/secondary/cosmos) - anything unset falls back to `cubeCOS`'s
+    // primary/secondary) - anything unset falls back to `cubeCOS`'s
     // value via normal CSS cascade.
     primary: {
       DEFAULT: 'var(--cube-color-primary-DEFAULT)',
@@ -140,14 +201,12 @@ export const cubeTheme = {
       800: 'var(--cube-color-red-800)',
       850: 'var(--cube-color-red-850)',
     },
-    cosmos: {
-      primary: 'var(--cube-color-primary-DEFAULT)',
-      secondary: 'var(--cube-color-secondary-DEFAULT)',
-    },
     scene: {
       gradient: 'var(--cube-color-scene-gradient)',
       background: 'var(--cube-color-scene-background)',
+      white: 'var(--cube-color-scene-white)',
     },
+    ...cubeComponentColors,
     functional: {
       title: 'var(--cube-color-functional-title)',
       text: 'var(--cube-color-functional-text)',
@@ -227,42 +286,37 @@ export const cubeTheme = {
   },
 } satisfies Partial<CustomThemeConfig>
 
-export type BorderColorClass = `border-${FlattenedObjectKeys<
+type CubeColors = Omit<
   typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+  keyof typeof cubeComponentColors
+>
 
-export type BackgroundColorClass = `bg-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+/**
+ * Color scales with a `DEFAULT` step, e.g. `primary`. Tailwind names that step
+ * without a suffix (`bg-primary`), so the class types below add it explicitly.
+ */
+type DefaultColorKey = {
+  [Key in keyof CubeColors]: CubeColors[Key] extends { DEFAULT: string }
+    ? Key
+    : never
+}[keyof CubeColors]
 
-export type FillColorClass = `fill-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+type ColorKey =
+  | FlattenedObjectKeys<
+      CubeColors,
+      // Separator
+      '-',
+      // Excluded keys
+      'DEFAULT'
+    >
+  | DefaultColorKey
 
-export type StrokeColorClass = `stroke-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+export type BorderColorClass = `border-${ColorKey}`
 
-export type TextColorClass = `text-${FlattenedObjectKeys<
-  typeof cubeTheme.colors,
-  // Separator
-  '-',
-  // Excluded keys
-  'DEFAULT'
->}`
+export type BackgroundColorClass = `bg-${ColorKey}`
+
+export type FillColorClass = `fill-${ColorKey}`
+
+export type StrokeColorClass = `stroke-${ColorKey}`
+
+export type TextColorClass = `text-${ColorKey}`

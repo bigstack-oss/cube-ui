@@ -56,8 +56,23 @@ describe('CubeToggle', () => {
     )
 
     const toggle = screen.getByRole('switch', { name: 'Enable notifications' })
-    expect(toggle).toHaveClass('bg-status-positive')
+    expect(toggle).toHaveClass('bg-toggle-checked')
     expect(toggle).toHaveAttribute('aria-checked', 'true')
+  })
+
+  it('draws an 18px knob with a 1px gap and a soft shadow', () => {
+    render(
+      <CubeToggle checked={false} label="Wi-Fi" onCheckedChange={vi.fn()} />,
+    )
+
+    const toggle = screen.getByRole('switch', { name: 'Wi-Fi' })
+    // The 20px track has a 1px border, so an 18px knob leaves 1px on every side.
+    expect(toggle).toHaveClass('h-[20px]', 'w-9', 'border')
+    expect(toggle.firstElementChild).toHaveClass(
+      'size-[18px]',
+      'translate-x-0',
+      'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+    )
   })
 
   it('calls onCheckedChange with the toggled value when clicked', async () => {

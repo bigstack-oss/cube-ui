@@ -336,7 +336,7 @@ export const Gallery: Story = {
               getDetailItems={getLicenseDetailItems}
               beforeExpandButton={() => (
                 <span className="inline-flex size-4 items-center justify-center">
-                  <span className="size-[4.5px] rounded-full bg-cosmos-secondary" />
+                  <span className="size-[4.5px] rounded-full bg-secondary" />
                 </span>
               )}
             />

@@ -48,7 +48,7 @@ describe('CubeStackCard', () => {
 
     expect(container.firstChild).toHaveClass(
       'border-l-[5px]',
-      'border-l-cosmos-secondary',
+      'border-l-secondary',
       'bg-scene-background',
     )
   })

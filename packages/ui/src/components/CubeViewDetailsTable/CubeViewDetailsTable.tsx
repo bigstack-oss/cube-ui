@@ -51,8 +51,8 @@ export const CubeViewDetailsTable = <ParentRow extends CubeTableRow>(
   const computeParentRowClassName = (row: ParentRow): ClassNameValue => {
     if (isExpanded(row.id)) {
       return twMerge(
-        '[&>td]:bg-functional-hover-secondary',
-        '[&>td]:hover:bg-functional-hover-secondary',
+        '[&>td]:bg-table-row-selected',
+        '[&>td]:hover:bg-table-row-selected',
       )
     }
     return undefined

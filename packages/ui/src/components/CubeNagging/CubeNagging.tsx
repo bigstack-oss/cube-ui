@@ -169,7 +169,7 @@ export const CubeNagging = (props: CubeNaggingProps) => {
 
   return (
     <div
-      className={twMerge(nagging({ type }), className)}
+      className={twMerge(nagging(), className)}
       data-testid={testId || undefined}
     >
       <div className="flex items-center justify-between">

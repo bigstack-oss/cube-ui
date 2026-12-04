@@ -39,14 +39,16 @@ describe('CubeMessage', () => {
     expect(screen.getByText('Time: 2026/10/15 09:00:00')).toBeInTheDocument()
   })
 
-  it('renders the tag as a primary CubeIconText', () => {
+  it('renders the tag with the message tag background and white icon text', () => {
     render(
       <CubeMessage title="%Variable%" tag="Tag">
         Message content
       </CubeMessage>,
     )
 
-    expect(screen.getByText('Tag')).toHaveClass('bg-cosmos-primary')
+    const tag = screen.getByText('Tag')
+    expect(tag).toHaveClass('bg-message-tag-bg', 'text-scene-white')
+    expect(tag).not.toHaveClass('bg-primary')
   })
 
   it('renders no tag when tag is omitted', () => {

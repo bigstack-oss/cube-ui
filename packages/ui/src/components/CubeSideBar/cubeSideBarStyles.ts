@@ -1,10 +1,12 @@
 import { cva } from 'class-variance-authority'
 
 export const sideBar = cva(
-  'flex min-h-svh w-[200px] shrink-0 flex-col bg-grey-0',
+  'flex min-h-svh w-[200px] shrink-0 flex-col bg-scene-white',
 )
 
-export const block = cva('w-[200px] border-functional-border-divider bg-grey-0')
+export const block = cva(
+  'w-[200px] border-functional-border-divider bg-scene-white',
+)
 
 export const divider = cva('h-px w-full bg-functional-border-divider')
 

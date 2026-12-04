@@ -5,7 +5,7 @@ export const track = cva(
   {
     variants: {
       checked: {
-        true: 'bg-status-positive',
+        true: 'bg-toggle-checked',
         false: 'bg-functional-disable-text',
       },
       disabled: {
@@ -18,7 +18,7 @@ export const track = cva(
       {
         checked: true,
         disabled: false,
-        className: 'hover:bg-green-400',
+        className: 'hover:bg-toggle-checked-hover',
       },
       {
         checked: false,
@@ -29,7 +29,8 @@ export const track = cva(
       {
         checked: true,
         disabled: true,
-        className: 'border-green-200 bg-green-100',
+        className:
+          'border-toggle-checked-disabled-border bg-toggle-checked-disabled',
       },
       {
         checked: false,
@@ -41,12 +42,12 @@ export const track = cva(
 )
 
 export const thumb = cva(
-  'size-[17px] rounded-full bg-grey-0 shadow-md transition-transform',
+  'size-[18px] rounded-full bg-scene-white shadow-[0_0_2px_0_rgba(0,0,0,0.2)] transition-transform',
   {
     variants: {
       checked: {
         true: 'translate-x-4',
-        false: 'translate-x-px',
+        false: 'translate-x-0',
       },
     },
   },

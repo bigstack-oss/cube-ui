@@ -32,7 +32,7 @@ export const modal = cva(
     'fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2',
     'max-h-[calc(100dvh-80px)] min-h-[204px] max-w-[min(1080px,_100dvw)]',
     'flex flex-col outline-none',
-    'rounded-[5px] border border-functional-border-divider bg-grey-0',
+    'rounded-[5px] border border-functional-border-divider bg-scene-white',
     'transition-[opacity,visibility]',
   ],
   {

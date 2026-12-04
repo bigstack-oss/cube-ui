@@ -23,7 +23,7 @@ describe('CubeInlineNotification', () => {
   })
 
   it.each([
-    ['neutral', 'border-primary', 0],
+    ['neutral', 'border-notification-neutral-border', 0],
     ['positive', 'border-status-positive', 1],
     ['warning', 'border-status-warning', 1],
     ['error', 'border-status-negative', 1],
@@ -36,7 +36,10 @@ describe('CubeInlineNotification', () => {
         </CubeInlineNotification>,
       )
 
-      expect(container.firstChild).toHaveClass(borderClass)
+      expect(container.firstChild).toHaveClass(
+        borderClass,
+        'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+      )
       expect(container.querySelectorAll('svg')).toHaveLength(iconCount)
     },
   )

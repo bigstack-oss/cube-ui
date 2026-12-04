@@ -19,7 +19,7 @@ const ThemeSwitcher = (props: { to: CubeThemeName }) => {
 }
 
 describe('CubeThemeProvider', () => {
-  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR'])(
+  it.each<CubeThemeName>(['cubeEMP', 'cubeAIR', 'cubeCMP'])(
     'sets data-cube-theme on the document root and keeps it in sync (%s)',
     async (to) => {
       const user = userEvent.setup()

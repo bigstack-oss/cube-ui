@@ -77,7 +77,7 @@ export const CubeModal = (props: CubeModalProps) => {
           <div className="flex items-center justify-between border-b border-functional-border-divider px-7 py-4 pr-5">
             <div
               id={titleId}
-              className="primary-h4 truncate text-cosmos-primary"
+              className="primary-h4 truncate text-primary"
               data-testid={testIdOf(testId, 'title')}
             >
               {title}

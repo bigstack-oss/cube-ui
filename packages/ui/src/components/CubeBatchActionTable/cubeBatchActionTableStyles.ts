@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const batchActionTableRow = cva(undefined, {
   variants: {
     isChecked: {
-      true: '[&>td]:bg-functional-hover-secondary [&>td]:hover:bg-[#ECF1FF]',
+      true: '[&>td]:bg-table-row-selected [&>td]:hover:bg-table-row-selected-hover',
     },
     isDisabled: {
       true: [

@@ -47,7 +47,7 @@ const colorTokens = [
   'functional-text',
   'functional-text-light',
   'dark-700',
-  'grey-0',
+  'scene-white',
   'primary-200',
 ] as const
 
@@ -77,7 +77,7 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
       label: tokens['functional-text'],
       axis: tokens['functional-text-light'],
       tooltipBackground: tokens['dark-700'],
-      tooltipBody: tokens['grey-0'],
+      tooltipBody: tokens['scene-white'],
       tooltipTitle: tokens['primary-200'],
     }),
     [tokens],

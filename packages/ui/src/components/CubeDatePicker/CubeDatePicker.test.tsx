@@ -91,7 +91,10 @@ describe('CubeDatePicker', () => {
 
     expect(getTrigger()).toHaveTextContent('Time')
     expect(getTrigger()).toHaveAttribute('type', 'button')
-    expect(getTrigger()).toHaveClass('border-blue-700', 'text-blue-700')
+    expect(getTrigger()).toHaveClass(
+      'border-date-picker-trigger',
+      'text-date-picker-trigger',
+    )
     expect(getTrigger().querySelector('svg')).toHaveClass('icon-md')
     expect(isMenuOpen()).toBe(false)
   })
@@ -104,7 +107,10 @@ describe('CubeDatePicker', () => {
     )
 
     expect(getTrigger()).toHaveTextContent('2025/04/15 - 2025/05/31')
-    expect(getTrigger()).toHaveClass('bg-secondary-50', 'text-blue-850')
+    expect(getTrigger()).toHaveClass(
+      'bg-date-picker-trigger-selected-bg',
+      'text-date-picker-trigger-selected-text',
+    )
   })
 
   it('opens on the current month with today highlighted', async () => {
@@ -116,7 +122,10 @@ describe('CubeDatePicker', () => {
     expect(isMenuOpen()).toBe(true)
     expect(getMonthTitle()).toHaveTextContent('November 2026')
     expect(getMenu()).toHaveTextContent('SMTWTFS')
-    expect(getDay(25)).toHaveClass('font-semibold', 'text-blue-700')
+    expect(getDay(25)).toHaveClass(
+      'font-semibold',
+      'text-date-picker-day-accent',
+    )
     expect(getDay(24)).toHaveClass('text-functional-title')
     expect(getInputs().map((i) => i.placeholder)).toEqual([
       'Choose Start',
@@ -295,7 +304,10 @@ describe('CubeDatePicker', () => {
 
     await user.click(getTrigger())
 
-    expect(getDay(26)).toHaveClass('text-blue-700', 'font-semibold')
+    expect(getDay(26)).toHaveClass(
+      'text-date-picker-day-accent',
+      'font-semibold',
+    )
     expect(getDay(25)).toHaveClass('text-functional-title')
   })
 

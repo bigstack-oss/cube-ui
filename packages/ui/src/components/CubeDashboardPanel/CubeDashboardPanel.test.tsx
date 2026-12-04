@@ -37,7 +37,7 @@ describe('CubeDashboardPanel', () => {
     )
 
     expect(screen.getByText('Table').parentElement).toHaveClass(
-      'bg-grey-0',
+      'bg-scene-white',
       'p-4',
     )
   })
@@ -197,7 +197,7 @@ describe('CubeDashboardPanel', () => {
       </CubeDashboardPanel>,
     )
 
-    expect(container.firstChild).toHaveClass('p-6', 'bg-grey-0')
+    expect(container.firstChild).toHaveClass('p-6', 'bg-scene-white')
     expect(container.firstChild).not.toHaveClass('p-4')
   })
 

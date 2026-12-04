@@ -114,7 +114,7 @@ export const Gallery: Story = {
                   {Array.from({ length: 6 }, (_, index) => (
                     <CubeTag
                       key={index}
-                      color="blue"
+                      color="color-3"
                       variant="stroke"
                       showCloseButton
                       onClose={() => {}}

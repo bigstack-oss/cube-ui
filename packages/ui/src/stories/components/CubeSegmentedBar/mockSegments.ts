@@ -48,7 +48,7 @@ export const roleSummarySegments: Segment[] = [
 
 export const healthHistorySegments: Segment[] = [
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 21,
   },
   {
@@ -56,7 +56,7 @@ export const healthHistorySegments: Segment[] = [
     colCount: 1,
   },
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 3,
   },
   {
@@ -64,14 +64,14 @@ export const healthHistorySegments: Segment[] = [
     colCount: 4,
   },
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 1,
   },
 ]
 
 export const healthHistorySegmentsWithHoverContent: Segment[] = [
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 21,
     hoverContent: {
       title: 'OK',
@@ -88,7 +88,7 @@ export const healthHistorySegmentsWithHoverContent: Segment[] = [
     },
   },
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 3,
     hoverContent: {
       title: 'Title A',
@@ -106,7 +106,7 @@ export const healthHistorySegmentsWithHoverContent: Segment[] = [
     },
   },
   {
-    color: 'fill-cosmos-secondary',
+    color: 'fill-secondary',
     colCount: 1,
     hoverContent: {
       title: 'Title C',

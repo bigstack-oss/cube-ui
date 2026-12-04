@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const input = cva(
   [
     'primary-body2 w-full truncate rounded-[6px] py-[9px] outline-none',
-    'bg-grey-0',
+    'bg-scene-white',
     'text-functional-text placeholder:text-functional-border-darker',
     'border border-functional-border-divider',
     'hover:border-functional-hover-primary focus:border-functional-hover-primary',

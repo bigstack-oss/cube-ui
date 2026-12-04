@@ -52,7 +52,7 @@ export const InfoBox = (props: InfoBoxProps) => {
           <div className="primary-body2 shrink-0 font-semibold">{title}</div>
           <div className="primary-body4 shrink-0">{subtext}</div>
         </div>
-        <p className="primary-body3 text-grey-0">{message}</p>
+        <p className="primary-body3 text-scene-white">{message}</p>
       </div>
     )
   }

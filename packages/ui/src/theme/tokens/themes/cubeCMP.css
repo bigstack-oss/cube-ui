@@ -1,0 +1,155 @@
+/**
+ * CubeCMP - palette from the CMP Design System in Figma ("CMP Design System 2026").
+ *
+ * Only overrides the tokens that differ from CubeCOS; everything else
+ * inherits CubeCOS's value via normal CSS cascade. See `index.css` in this
+ * folder for how theme files compose.
+ */
+
+[data-cube-theme='cubeCMP'] {
+  --cube-color-primary-DEFAULT: #16bdce;
+  --cube-color-primary-0: #e7fafc;
+  --cube-color-primary-50: #d2f4f7;
+  --cube-color-primary-100: #bdeef3;
+  --cube-color-primary-150: #a8e8ee;
+  --cube-color-primary-200: #93e2ea;
+  --cube-color-primary-300: #6ad5e0;
+  --cube-color-primary-400: #40c9d7;
+  --cube-color-primary-500: #16bdce;
+  --cube-color-primary-600: #1297a5;
+  --cube-color-primary-700: #0d717c;
+  --cube-color-primary-800: #094c52;
+  --cube-color-primary-850: #07393e;
+
+  --cube-color-secondary-DEFAULT: #ff9259;
+  --cube-color-secondary-0: #fff6f2;
+  --cube-color-secondary-50: #ffece3;
+  --cube-color-secondary-100: #ffe2d3;
+  --cube-color-secondary-150: #ffd8c4;
+  --cube-color-secondary-200: #ffceb5;
+  --cube-color-secondary-300: #ffba96;
+  --cube-color-secondary-400: #ffa678;
+  --cube-color-secondary-500: #ff9259;
+  --cube-color-secondary-600: #f28247;
+  --cube-color-secondary-700: #e57235;
+  --cube-color-secondary-800: #d96224;
+  --cube-color-secondary-850: #d25a1b;
+
+  --cube-color-grey-0: #f5f5f5;
+  --cube-color-grey-50: #ececec;
+  --cube-color-grey-100: #e2e2e2;
+  --cube-color-grey-150: #d8d8d8;
+  --cube-color-grey-200: #cecece;
+  --cube-color-grey-300: #bababa;
+  --cube-color-grey-400: #a6a6a6;
+  --cube-color-grey-500: #929292;
+  --cube-color-grey-600: #7e7e7e;
+  --cube-color-grey-700: #6a6a6a;
+  --cube-color-grey-800: #565656;
+  --cube-color-grey-850: #4c4c4c;
+
+  --cube-color-blue-0: #f2f7fe;
+  --cube-color-blue-50: #e2edfd;
+  --cube-color-blue-100: #d3e2fc;
+  --cube-color-blue-150: #c3d8fa;
+  --cube-color-blue-200: #b4cef9;
+  --cube-color-blue-300: #94b9f7;
+  --cube-color-blue-400: #75a5f4;
+  --cube-color-blue-500: #5690f2;
+  --cube-color-blue-600: #4780df;
+  --cube-color-blue-700: #386fcc;
+  --cube-color-blue-800: #295fba;
+  --cube-color-blue-850: #2257b0;
+
+  --cube-color-scene-background: #f7f7f7;
+
+  --cube-color-functional-title: #433f3d;
+  --cube-color-functional-text: #565656;
+  --cube-color-functional-text-light: #929292;
+  --cube-color-functional-hover-primary: #3cd0df;
+  --cube-color-functional-hover-secondary: #ffd8c4;
+  --cube-color-functional-hover-grey: #f7f7f7;
+  --cube-color-functional-hover-grey-darker: #e2e2e2;
+  --cube-color-functional-border-divider: #ececec;
+  --cube-color-functional-border-darker: #e2e2e2; /* Figma has no variable for this swatch; value sampled from its fill (same as grey-100). TBC with design. */
+  --cube-color-functional-disable: #f0f1f3;
+  --cube-color-functional-disable-text: #e9e9e9;
+  --cube-color-functional-disable-light: #f7f7f7;
+  --cube-color-functional-skeleton: #ededed;
+
+  --cube-color-status-neutral: #5690f2;
+
+  --cube-color-chart-1: #40c9d7; /* Figma swatch label says #57E2E2; this is the variable (fill) value. TBC with design. */
+  --cube-color-chart-2: #ffa678; /* Figma swatch label says #FF9259; this is the variable (fill) value. TBC with design. */
+  --cube-color-chart-3: #5690f2;
+
+  /* Component tokens (see componentTokens.css). */
+
+  /* CubeStatus type="neutral": border and text. */
+  --cube-color-status-label-neutral: var(--cube-color-status-neutral);
+
+  /* CubeInlineNotification / CubeToast type="neutral". */
+  --cube-color-notification-neutral-border: var(--cube-color-status-neutral);
+  --cube-color-notification-neutral-bg: var(--cube-color-blue-0);
+
+  /* CubeMessage: the box, and its tag. */
+  --cube-color-message-bg: var(--cube-color-primary-0);
+  --cube-color-message-tag-bg: var(--cube-color-secondary-DEFAULT);
+
+  /* CubeToggle when on. */
+  --cube-color-toggle-checked: var(--cube-color-primary-DEFAULT);
+  --cube-color-toggle-checked-hover: var(--cube-color-functional-hover-primary);
+  --cube-color-toggle-checked-disabled: var(--cube-color-primary-50);
+  --cube-color-toggle-checked-disabled-border: var(--cube-color-primary-150);
+
+  /* CubeContentSwitcher (default and radius variants). */
+  --cube-color-content-switcher-border: var(--cube-color-primary-300);
+  --cube-color-content-switcher-hover: var(--cube-color-primary-0);
+  --cube-color-content-switcher-selected-md: var(--cube-color-primary-300);
+  --cube-color-content-switcher-radius-border: var(--cube-color-secondary-300);
+
+  /* CubeDatePicker: the trigger, then the calendar days. */
+  --cube-color-date-picker-trigger: var(--cube-color-secondary-DEFAULT);
+  /* Hover is one step lighter than the trigger (secondary-DEFAULT = 500). */
+  --cube-color-date-picker-trigger-hover: var(--cube-color-secondary-400);
+  --cube-color-date-picker-trigger-disabled: var(--cube-color-secondary-150);
+  --cube-color-date-picker-trigger-selected-bg: var(--cube-color-secondary-0);
+  --cube-color-date-picker-trigger-selected-hover-bg: var(
+    --cube-color-secondary-50
+  );
+  --cube-color-date-picker-trigger-selected-text: var(
+    --cube-color-secondary-DEFAULT
+  );
+  --cube-color-date-picker-day-hover: var(--cube-color-secondary-0);
+  --cube-color-date-picker-day-accent: var(--cube-color-secondary-700);
+  --cube-color-date-picker-day-selected-hover: var(
+    --cube-color-secondary-DEFAULT
+  );
+
+  /* CubeDropdown variant="withFilter", and its search box. */
+  --cube-color-dropdown-filter-border: var(--cube-color-secondary-DEFAULT);
+  --cube-color-dropdown-filter-selected-hover-border: var(
+    --cube-color-secondary-600
+  );
+  --cube-color-dropdown-filter-disabled-border: var(--cube-color-secondary-100);
+  --cube-color-dropdown-filter-selected-bg: var(--cube-color-secondary-0);
+  --cube-color-dropdown-filter-selected-hover-bg: var(--cube-color-secondary-0);
+  --cube-color-dropdown-filter-selected-text: var(--cube-color-secondary-600);
+  --cube-color-dropdown-filter-search-bg: var(--cube-color-scene-background);
+
+  /* CubeSearchBar: suggestion and category rows. */
+  --cube-color-search-bar-item-hover: var(--cube-color-functional-hover-grey);
+
+  /* Selected table rows (CubeBatchActionTable, CubeViewDetailsTable). */
+  --cube-color-table-row-selected: var(--cube-color-secondary-50);
+  --cube-color-table-row-selected-hover: var(
+    --cube-color-functional-hover-secondary
+  );
+
+  --cube-color-scene-gradient: linear-gradient(
+    90deg,
+    #16bdce 4%,
+    #c2ab3b 49%,
+    #ff9259 94%
+  );
+}

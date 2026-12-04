@@ -76,7 +76,7 @@ const meta: Meta<CubeTagStoryArgs> = {
     color: {
       description: 'The color of the tag.',
       table: { type: { summary: formatUnionType(cubeTagColors) } },
-      defaultValue: { summary: 'default' },
+      defaultValue: { summary: 'color-1' },
       control: 'select',
       options: cubeTagColors,
     },
@@ -137,7 +137,7 @@ export const Playground: Story = {
   ],
   args: {
     children: 'Tag label',
-    color: 'default',
+    color: 'color-1',
     variant: 'filled',
     disabled: false,
     isLoading: false,

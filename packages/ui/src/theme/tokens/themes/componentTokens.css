@@ -1,0 +1,91 @@
+/**
+ * Component tokens - colors one component needs to change on its own.
+ *
+ * A component token is only added when a product's design changes one
+ * component without changing the shared (functional) token it normally uses.
+ * Its default points at that functional token with `var()`, so every theme
+ * that doesn't customize it keeps following its own functional color. A theme
+ * that customizes it overrides only the component token in its own file.
+ *
+ * Declared on `:root` and on every `[data-cube-theme]` element (not only on
+ * CubeCOS's), so the `var()` is re-resolved wherever a theme is applied, even
+ * on a nested theme. A theme override has the same specificity and is
+ * imported later in `index.css`, so it wins.
+ *
+ * Name: `--cube-color-<component>-<variant>-<state>`.
+ *
+ * To customize one: override it in that theme's file. To add one: add its
+ * default here, map it in `cubeTheme.ts`, use it in the component, and
+ * override it in the theme that needs it. Other themes need no change.
+ *
+ * Review these tokens when:
+ * - no theme overrides one: the exception is gone, so remove it (a test
+ *   enforces this);
+ * - every theme overrides one the same way: the default is wrong, so change
+ *   it or make it a functional token;
+ * - one theme overrides many: that product's palette is drifting, so check
+ *   its functional tokens with design instead of adding more exceptions.
+ */
+
+:root,
+[data-cube-theme] {
+  /* CubeStatus type="neutral": border and text. */
+  --cube-color-status-label-neutral: var(--cube-color-primary-DEFAULT);
+
+  /* CubeInlineNotification / CubeToast type="neutral". */
+  --cube-color-notification-neutral-border: var(--cube-color-primary-DEFAULT);
+  --cube-color-notification-neutral-bg: var(--cube-color-primary-0);
+
+  /* CubeMessage: the box, and its tag. */
+  --cube-color-message-bg: var(--cube-color-secondary-50);
+  --cube-color-message-tag-bg: var(--cube-color-primary-DEFAULT);
+
+  /* CubeToggle when on. */
+  --cube-color-toggle-checked: var(--cube-color-status-positive);
+  --cube-color-toggle-checked-hover: var(--cube-color-green-400);
+  --cube-color-toggle-checked-disabled: var(--cube-color-green-100);
+  --cube-color-toggle-checked-disabled-border: var(--cube-color-green-200);
+
+  /* CubeContentSwitcher (default and radius variants). */
+  --cube-color-content-switcher-border: var(--cube-color-primary-200);
+  --cube-color-content-switcher-hover: var(
+    --cube-color-functional-hover-secondary
+  );
+  --cube-color-content-switcher-selected-md: var(--cube-color-primary-200);
+  --cube-color-content-switcher-radius-border: var(--cube-color-secondary-200);
+
+  /* CubeDatePicker: the trigger, then the calendar days. */
+  --cube-color-date-picker-trigger: var(--cube-color-blue-700);
+  --cube-color-date-picker-trigger-hover: var(--cube-color-blue-600);
+  --cube-color-date-picker-trigger-disabled: var(--cube-color-blue-200);
+  --cube-color-date-picker-trigger-selected-bg: var(--cube-color-secondary-50);
+  --cube-color-date-picker-trigger-selected-hover-bg: var(
+    --cube-color-secondary-100
+  );
+  --cube-color-date-picker-trigger-selected-text: var(--cube-color-blue-850);
+  --cube-color-date-picker-day-hover: var(--cube-color-blue-0);
+  --cube-color-date-picker-day-accent: var(--cube-color-blue-700);
+  --cube-color-date-picker-day-selected-hover: var(--cube-color-blue-800);
+
+  /* CubeDropdown variant="withFilter", and its search box. */
+  --cube-color-dropdown-filter-border: var(--cube-color-blue-700);
+  --cube-color-dropdown-filter-selected-hover-border: var(
+    --cube-color-blue-800
+  );
+  --cube-color-dropdown-filter-disabled-border: var(--cube-color-blue-200);
+  --cube-color-dropdown-filter-selected-bg: var(--cube-color-secondary-50);
+  --cube-color-dropdown-filter-selected-hover-bg: var(
+    --cube-color-secondary-100
+  );
+  --cube-color-dropdown-filter-selected-text: var(--cube-color-blue-850);
+  --cube-color-dropdown-filter-search-bg: var(--cube-color-secondary-0);
+
+  /* CubeSearchBar: suggestion and category rows. */
+  --cube-color-search-bar-item-hover: var(
+    --cube-color-functional-hover-secondary
+  );
+
+  /* Selected table rows (CubeBatchActionTable, CubeViewDetailsTable). */
+  --cube-color-table-row-selected: var(--cube-color-functional-hover-secondary);
+  --cube-color-table-row-selected-hover: #ecf1ff; /* Kept from the hard-coded hover color; no CubeCOS token has it. */
+}

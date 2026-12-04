@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const tableInput = cva(
   [
     'primary-body3 h-full min-w-[35px] max-w-[320px] grow truncate rounded-[6px] px-3 py-2 outline-none',
-    'bg-grey-0',
+    'bg-scene-white',
     'text-functional-text placeholder:text-functional-border-darker',
     'border border-functional-border-divider',
     'hover:border-functional-hover-primary focus:border-functional-hover-primary',

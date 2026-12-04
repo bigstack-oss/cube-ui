@@ -27,30 +27,32 @@ export const trigger = cva(
         isSelected: false,
         disabled: false,
         class:
-          'border-blue-700 bg-grey-0 text-blue-700 hover:border-blue-600 hover:text-blue-600',
+          'border-date-picker-trigger bg-scene-white text-date-picker-trigger hover:border-date-picker-trigger-hover hover:text-date-picker-trigger-hover',
       },
       {
         isSelected: false,
         disabled: true,
-        class: 'border-blue-200 text-functional-disable-text',
+        class:
+          'border-date-picker-trigger-disabled text-functional-disable-text',
       },
       {
         isSelected: true,
         disabled: false,
         class:
-          'border-blue-700 bg-secondary-50 text-blue-850 hover:bg-secondary-100',
+          'border-date-picker-trigger bg-date-picker-trigger-selected-bg text-date-picker-trigger-selected-text hover:bg-date-picker-trigger-selected-hover-bg',
       },
       {
         isSelected: true,
         isOpen: true,
         disabled: false,
         class:
-          'border-blue-700 bg-secondary-100 text-blue-850 hover:bg-secondary-100',
+          'border-date-picker-trigger bg-date-picker-trigger-selected-hover-bg text-date-picker-trigger-selected-text hover:bg-date-picker-trigger-selected-hover-bg',
       },
       {
         isSelected: true,
         disabled: true,
-        class: 'border-blue-200 bg-secondary-0 text-functional-disable-text',
+        class:
+          'border-date-picker-trigger-disabled bg-secondary-0 text-functional-disable-text',
       },
     ],
   },
@@ -96,17 +98,18 @@ export const dayButton = cva(
   {
     variants: {
       status: {
-        unselected: 'rounded-[5px] text-functional-title hover:bg-blue-0',
+        unselected:
+          'rounded-[5px] text-functional-title hover:bg-date-picker-day-hover',
         'unselected-today':
-          'rounded-[5px] font-semibold text-blue-700 hover:bg-blue-0',
+          'rounded-[5px] font-semibold text-date-picker-day-accent hover:bg-date-picker-day-hover',
         'selected-single':
-          'rounded-[5px] bg-secondary-100 font-semibold text-blue-700 hover:bg-blue-800 hover:text-white',
+          'rounded-[5px] bg-secondary-100 font-semibold text-date-picker-day-accent hover:bg-date-picker-day-selected-hover hover:text-white',
         'selected-range-start':
-          'rounded-l-[5px] bg-secondary-100 font-semibold text-blue-700 hover:bg-blue-800 hover:text-white',
+          'rounded-l-[5px] bg-secondary-100 font-semibold text-date-picker-day-accent hover:bg-date-picker-day-selected-hover hover:text-white',
         'selected-range-between':
-          'bg-secondary-100 font-semibold text-blue-700 hover:bg-blue-800 hover:text-white',
+          'bg-secondary-100 font-semibold text-date-picker-day-accent hover:bg-date-picker-day-selected-hover hover:text-white',
         'selected-range-end':
-          'rounded-r-[5px] bg-secondary-100 font-semibold text-blue-700 hover:bg-blue-800 hover:text-white',
+          'rounded-r-[5px] bg-secondary-100 font-semibold text-date-picker-day-accent hover:bg-date-picker-day-selected-hover hover:text-white',
       } satisfies Record<CubeDatePickerDateStatus, ClassValue>,
       disabled: {
         true: 'text-functional-disable-text hover:bg-white',

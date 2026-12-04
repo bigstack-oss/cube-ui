@@ -38,6 +38,7 @@ const preview: Preview = {
         title: 'Theme',
         items: [
           { value: 'cubeCOS', title: 'CubeCOS' },
+          { value: 'cubeCMP', title: 'CubeCMP' },
           { value: 'cubeEMP', title: 'CubeEMP' },
           { value: 'cubeAIR', title: 'CubeAIR' },
         ],

@@ -14,11 +14,12 @@ export const CubeContentSwitcher = (props: CubeContentSwitcherProps) => {
 
   const testId = testIdProp || undefined
 
+  // Check the defaulted `variant`: a caller may leave it out.
   const getSize = () => {
-    if (props.variant === 'default') {
-      return props.size ?? 'md'
+    if (variant !== 'default') {
+      return undefined
     }
-    return undefined
+    return ('size' in props ? props.size : undefined) ?? 'md'
   }
 
   const size = getSize()
