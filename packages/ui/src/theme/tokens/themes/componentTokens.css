@@ -39,7 +39,6 @@
   /* CubeMessage: the box, and its tag. */
   --cube-color-message-bg: var(--cube-color-secondary-50);
   --cube-color-message-tag-bg: var(--cube-color-primary-DEFAULT);
-  --cube-color-message-tag-text: var(--cube-color-scene-white);
 
   /* CubeToggle when on. */
   --cube-color-toggle-checked: var(--cube-color-status-positive);

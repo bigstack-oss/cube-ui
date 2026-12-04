@@ -125,6 +125,22 @@ describe('component tokens', () => {
     },
   )
 
+  // A hovered trigger must still read as enabled, so its color can't be the
+  // disabled one.
+  it.each<CubeThemeName>(['cubeCOS', 'cubeEMP', 'cubeAIR', 'cubeCMP'])(
+    '%s gives the date picker trigger a hover color unlike its disabled color',
+    (theme) => {
+      const tokens = new Map([
+        ...componentTokens,
+        ...tokensOf(readTheme(theme)),
+      ])
+
+      expect(tokens.get('cube-color-date-picker-trigger-hover')).not.toBe(
+        tokens.get('cube-color-date-picker-trigger-disabled'),
+      )
+    },
+  )
+
   // Any theme, CubeCOS included, may customize a component token in its own
   // file. A token no theme customizes is an exception that no longer exists:
   // remove it and let the component use the functional token again.

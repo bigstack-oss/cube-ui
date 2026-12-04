@@ -67,6 +67,22 @@ describe('CubeContentSwitcher', () => {
     expect(getItem('Item 1')).toHaveClass(bgClass)
   })
 
+  // `variant` defaults to 'default'; JS callers (or a cast) may leave it out.
+  it('fills the active item when variant is left out', () => {
+    render(
+      <CubeContentSwitcher
+        {...({} as Omit<CubeContentSwitcherProps, 'children'>)}
+      >
+        <CubeContentSwitcher.Item isActive>Item 1</CubeContentSwitcher.Item>
+      </CubeContentSwitcher>,
+    )
+
+    expect(getItem('Item 1')).toHaveClass(
+      'bg-content-switcher-selected-md',
+      'h-8',
+    )
+  })
+
   it('uses the md size by default', () => {
     renderSwitcher({ variant: 'default' })
 

@@ -95,7 +95,6 @@
   /* CubeMessage: the box, and its tag. */
   --cube-color-message-bg: var(--cube-color-primary-0);
   --cube-color-message-tag-bg: var(--cube-color-secondary-DEFAULT);
-  --cube-color-message-tag-text: var(--cube-color-grey-0);
 
   /* CubeToggle when on. */
   --cube-color-toggle-checked: var(--cube-color-primary-DEFAULT);
@@ -111,7 +110,8 @@
 
   /* CubeDatePicker: the trigger, then the calendar days. */
   --cube-color-date-picker-trigger: var(--cube-color-secondary-DEFAULT);
-  --cube-color-date-picker-trigger-hover: var(--cube-color-secondary-150);
+  /* Hover is one step lighter than the trigger (secondary-DEFAULT = 500). */
+  --cube-color-date-picker-trigger-hover: var(--cube-color-secondary-400);
   --cube-color-date-picker-trigger-disabled: var(--cube-color-secondary-150);
   --cube-color-date-picker-trigger-selected-bg: var(--cube-color-secondary-0);
   --cube-color-date-picker-trigger-selected-hover-bg: var(

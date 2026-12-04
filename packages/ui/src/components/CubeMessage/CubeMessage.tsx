@@ -51,7 +51,7 @@ export const CubeMessage = (props: CubeMessageProps) => {
     return (
       <CubeIconText
         type="primary"
-        className="bg-message-tag-bg text-message-tag-text"
+        className="bg-message-tag-bg"
         data-testid={testIdOf(testId, 'tag')}
       >
         {tag}
