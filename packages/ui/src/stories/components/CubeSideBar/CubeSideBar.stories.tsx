@@ -8,6 +8,7 @@ import {
 } from '@storybook/addon-docs/blocks'
 import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
+import { freezeDate } from '@internals/utils/timeZone/freezeDate'
 import { CubeSideBar } from '@components/CubeSideBar/CubeSideBar'
 import type { CubeSideBarProps } from '@components/CubeSideBar/cubeSideBarTypes'
 import { SideBarRow } from './SideBarRow'
@@ -30,6 +31,9 @@ const meta: Meta<CubeSideBarProps> = {
   title: 'Organisms/SideBar',
   component: CubeSideBar as ComponentType<CubeSideBarProps>,
   tags: ['autodocs'],
+  // The data center time is a live clock. A fixed time keeps the visual tests
+  // (Chromatic) stable and the same from build to build.
+  beforeEach: () => freezeDate('2026-01-01T09:00:00Z'),
   parameters: {
     controls: { expanded: true },
     docs: {
