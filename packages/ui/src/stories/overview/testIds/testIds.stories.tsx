@@ -480,6 +480,25 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     ],
   },
   {
+    component: 'CubePieChart',
+    target:
+      'the chart and its legend (the slices are drawn on a canvas, so a test cannot read them)',
+    parts: [
+      {
+        suffix: 'item',
+        element: 'each legend item, with data-key (its id)',
+      },
+      {
+        suffix: 'value',
+        element: "each legend item's share, with data-key (its id)",
+      },
+      {
+        suffix: 'empty',
+        element: 'the "No Data" state, which replaces the chart',
+      },
+    ],
+  },
+  {
     component: 'CubeHyperlink',
     target: 'the link itself (it also takes data-key)',
     parts: [],
