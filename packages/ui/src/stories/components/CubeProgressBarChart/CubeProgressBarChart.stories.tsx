@@ -25,7 +25,7 @@ const CubeProgressBarChartDocs = () => {
 }
 
 const meta: Meta<CubeProgressBarChartProps> = {
-  title: 'Molecules/Chart/Progress Bar Chart',
+  title: 'Organisms/Chart/Progress Bar Chart',
   component: CubeProgressBarChart,
   tags: ['autodocs'],
   parameters: {
