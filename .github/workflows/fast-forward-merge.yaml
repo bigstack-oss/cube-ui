@@ -1,7 +1,11 @@
 name: Fast Forward Merge
 
+# `pull_request`, not `pull_request_target`: GitHub blocks
+# `pull_request_target` on public repositories by default. A PR from a branch
+# in this repository still gets the write token below; a PR from a fork gets a
+# read-only token, so the job skips it (`if` below) instead of failing.
 on:
-  pull_request_target:
+  pull_request:
     types:
       - labeled
 
@@ -18,12 +22,17 @@ jobs:
     # default `bash -e` shell stops before `git push`) if the PR isn't
     # actually fast-forwardable, which is a stronger guarantee than the
     # cached `mergeable` flag anyway.
-    if: ${{ github.event.label.name == 'done' }}
+    if: >-
+      ${{ github.event.label.name == 'done' &&
+      github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     steps:
       - name: Check Out PR Target Branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
         with:
+          # `pull_request` checks out the PR's merge commit by default; merge
+          # onto the target branch itself so the push stays a fast-forward.
+          ref: ${{ github.event.pull_request.base.ref }}
           fetch-depth: 0
       - name: Merge
         env:
