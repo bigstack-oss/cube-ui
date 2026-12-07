@@ -1,5 +1,111 @@
 # @bigstack-oss/cube-ui
 
+## 0.4.0
+
+### Minor Changes
+
+- 288c78a: Add component tokens: a color one component uses on its own, so a product can change that component without changing every component that shares the same token (`themes/componentTokens.css`, named `--cube-color-<component>-<variant>-<state>`). Each token defaults to the color the component used before, so CubeCOS, CubeEMP and CubeAIR look the same; CubeCMP overrides them to match its design review. They are not part of the public color class types (`BorderColorClass`, `FillColorClass`, ...), since they belong to one component and may be removed.
+  - `status-label`: `CubeStatus` neutral.
+  - `notification`: `CubeInlineNotification` and `CubeToast` neutral border and background.
+  - `message`: `CubeMessage` box and tag.
+  - `toggle`: `CubeToggle` checked, checked hover, and checked disabled.
+  - `content-switcher`: `CubeContentSwitcher` border, hover, md selected, and radius border.
+  - `date-picker`: `CubeDatePicker` trigger and day colors.
+  - `dropdown-filter`: `CubeDropdown` `withFilter` trigger and the search input in its menu.
+  - `search-bar`: `CubeSearchBar` item hover.
+  - `table`: selected row and selected row hover in `CubeBatchActionTable` and `CubeViewDetailsTable`.
+
+  `CubeSearchBar`'s filter input now uses `bg-scene-background` with a transparent border. Both resolve to the same color as before in every theme except CubeCMP.
+
+- 39248b4: Visual updates from the CMP design review, applied to every theme:
+  - `CubeToggle`: the knob is 18px with a 1px gap to the track on every side, and its shadow is `0 0 2px rgba(0,0,0,0.2)`.
+  - `CubeNagging`: no border.
+  - `CubeInlineNotification` and `CubeToast`: add a `0 0 2px rgba(0,0,0,0.2)` shadow.
+
+- 13c8e35: Add the CubeCMP color palette (`CubeThemeProvider theme="cubeCMP"`), from the CMP Design System 2026 in Figma
+- 435191c: An icon-only `CubeButton` now requires an accessible name in its type: `aria-label`, or `aria-labelledby` pointing at visible text. Without one it has no name for screen readers, or for `getByRole('button', { name })` in tests.
+
+  **Breaking for apps that render an icon-only button without one:** add an `aria-label`. For the same reason, `CubeHeaderFunctionBarItem.hoverMessage` is now required: it names the item's icon-only button, and an item without it had no name.
+
+- 96c3ba4: `CubeModal` now manages keyboard focus. When it opens, focus moves to its first control (or to the dialog when it has none); Tab and Shift+Tab cycle through its controls and no longer reach the page behind it; when it closes, focus returns to the control that opened it, if that is still on the page. The dialog now declares `aria-modal="true"`, which `CubeModal` held back until focus was managed. Focus that sits in a portal of another component, such as a dropdown menu opened inside the modal, is left alone. Apps that moved focus themselves when opening a modal should check that it still lands where they expect.
+- 99c131e: Add monochrome icons `MonochromeAiServices`, `MonochromeAlert`, `MonochromeAutoScaling`, `MonochromeBilling`, `MonochromeCloudProvider`, `MonochromePolicies` and `MonochromeDialogUpdate`, and update the `MonochromeKubernetes` artwork. All use `currentColor`, so they follow the text color.
+
+  Rename `MonochromeRequests` to `MonochromeDialog` (same artwork). Replace `MonochromeRequests` with `MonochromeDialog` in your code.
+
+- f9dc1fd: **Breaking:** `CubeTag` colors are numbered instead of named, because what each color looks like depends on the product theme. Rename `color` values: `default` → `color-1` (also the new default), `primary-blue` → `color-2`, `blue` → `color-3`, `cyan` → `color-4`, `dark` → `color-5`. The colors themselves don't change.
+- 09dad5f: **Breaking:** remove the `cosmos` color group. `*-cosmos-primary` and `*-cosmos-secondary` were aliases of the brand colors under a CubeCOS-only name; use `*-primary` and `*-secondary` instead (for example `bg-cosmos-primary` → `bg-primary`, `fill-cosmos-secondary` → `fill-secondary`). The colors are the same in every theme. The color class types (`FillColorClass`, `StrokeColorClass`, `BackgroundColorClass`, `BorderColorClass`, `TextColorClass`) now accept these names.
+- 94d18f0: Add `data-testid` support for UI test automation. `CubeButton`, `CubeInput` and `CubeModal` accept `data-testid` and put it on the element a test acts on; `CubeInput` and `CubeModal` also tag their parts (`<test-id>-help`, `-error`, `-title`, `-body`, `-close`, `-cancel`, `-action`), including the modal content rendered in a portal. Components render no test IDs unless one is set. A new Overview / Test IDs page in Storybook documents the rule.
+
+  A closed `CubeModal` is now also hidden with `visibility: hidden` once it has faded out, so UI tests can tell an open modal from a closed one and its buttons can no longer be reached by the keyboard. `CubeInput` now shows its help message when `errorMessage` is `true` or an empty string, instead of an empty footer. An empty `data-testid` renders no attribute. The `CubeTestIdProps` type is exported for wrapper components.
+
+- 2fdde7a: Add `data-testid` support to the details tables, the step process and the log console:
+  - `CubeDetailsTable`: on the `<table>`, with `-header`, `-row` (with `data-key`, the title unless `CubeDetailsTable.Row` passes one) and `-value`.
+  - `CubeViewDetailsTable`: everything `CubeBasicTable` tags, plus `-expand` on each row's expand button and `-detail` on each detail item (with `data-key`, its title unless the item passes one: `CubeViewDetailsTableDetailItem` accepts `data-key`).
+  - `CubeStepProcess`: on the process, with `-item` and `data-key` set to the step number unless `CubeStepProcess.Item` passes one.
+  - `CubeLogConsole`: on the console, with `-title`, `-copy` and `-log`.
+
+- c783803: Add `data-testid` support to the feedback and status components:
+  - `CubeInlineNotification`: on the notification, with `-title` and `-close`.
+  - `CubeToastProvider`: on the list of toasts; each toast gets `<test-id>-item` with `data-key` (its `id`) and `<test-id>-item-close`.
+  - `CubeTag`: on the tag, with `-close`; it also accepts `data-key`.
+  - `CubeStatus`: on the status, which then carries `data-status`, its untranslated value.
+  - `CubeTooltip`: on the visible tooltip only, while it is shown.
+
+- 42e824a: Add `data-testid` support to more components for UI test automation:
+  - `CubeTextarea`: on the `<textarea>`; its error message gets `<test-id>-error`.
+  - `CubePasswordInput`: the show / hide icon gets `<test-id>-toggle`.
+  - `CubeCheckbox` and `CubeRadioButton`: on the visible label, because the `<input>` inside it is hidden (the test ID used to reach the hidden input, which a test cannot click). **Behavior change:** a test that selected the input through its `data-testid` now gets the label; click or `check()` the label, and read the state from the input inside it (`label.locator('input')`).
+  - `CubeToggle`: on the switch button.
+
+- ed77593: Add `data-testid` support to `CubeHeader`: on the header, with `-quick-access` (each link, with `data-key`), `-action` (each function button, with `data-key`) and `-language` (the language dropdown, with its `-trigger`, `-menu` and `-option` parts; options are keyed by their `value`). A `data-key` defaults to the item's `hoverMessage`; `CubeHeaderQuickAccess` and `CubeHeaderFunctionBarItem` accept `data-key` to override it.
+- bc900e5: Add `data-testid` support to the table input, the file upload and the date picker:
+  - `CubeTableInput`: on the `<input>`; the error icon gets `<test-id>-error` and its tooltip `<test-id>-tooltip`.
+  - `CubeUpload`: on the wrapper, with `-button`, `-input` (the hidden file input, which Playwright's `setInputFiles` can fill), `-file`, `-progress` and `-error`, and `-file-cancel`, `-progress-abort` and `-error-close` for their buttons.
+  - `CubeDatePicker`: on the trigger button; the calendar, rendered in a portal, gets `-menu`, `-start`, `-end`, `-prev`, `-next`, `-month`, `-reset`, `-apply`, and `-day` for each day with `data-key` set to its date (`YYYY-MM-DD`).
+
+- 7f40793: Add `data-testid` support to the menu components, including the parts they render in a portal:
+  - `CubeDropdown`: a wrapper, `-trigger`, `-menu`, `-option`, `-all`, `-search`, `-clear` and `-empty`.
+  - `CubeOverflowMenu`: `-trigger` (unless the trigger has its own test ID), `-menu` and `-item`.
+  - `CubeSearchBarFilter` and `CubeSearchBarGlobal`: on the `<input>`, with `-clear`, `-menu`, `-option`, and for the global search `-option-clear` and the category picker's `-category-*` parts.
+
+  Repeated items (options, menu items, suggestions, categories) also carry `data-key`, their text unless the consumer passes one (`CubeDropdown.Item`, `CubeOverflowMenu.Item`, `CubeSearchBarFilter.Item`, `CubeSearchBarGlobal.Item` and `CubeCheckbox` accept `data-key`). The new `CubeTestKeyProps` type is exported.
+
+- fbaa5fb: Add `data-testid` support to the components that frame a page, so a UI test can move around an app:
+  - `CubeSideBar`: on the bar, with `-logo`, `-username`, `-data-center`, `-version`, `-option` and `-link`. Options and links carry `data-key` (their label or text, unless they pass one: `CubeSideBarComboboxOptionProps` and `CubeSideBarBottomLinkProps` accept `data-key`).
+  - `CubeBreadcrumb`: on the trail, with `-item` and `data-key` on each item (`CubeBreadcrumb.Item` accepts `data-key`).
+  - `CubeBackButton`: on the header, with `-back`, `-title`, `-details` and `-link`.
+  - `CubeHyperlink`: `data-testid` and `data-key` on the link it renders.
+
+- c46884c: Add `data-testid` support to the navigation components:
+  - `CubeTabs`: on the tab bar; each tab gets `<test-id>-tab` with `data-key`.
+  - `CubeContentSwitcher`: on the switcher; each item gets `<test-id>-item` with `data-key`.
+  - `CubePagination`: on the pager, with `-first`, `-prev`, `-page` (keyed by page number), `-next`, `-last`, `-go-to`, `-view` (the items-per-page dropdown and its parts) and `-total`.
+
+  `CubeTabs.Tab` and `CubeContentSwitcher.Item` accept `data-key`.
+
+- 7bee9f3: Add `data-testid` support to the tables:
+  - `CubeBasicTable`: on the `<table>`; rows get `<test-id>-row` with `data-key` (the row `id`, or what the new `getRowTestKey` prop returns), sub rows `-sub-row`, cells `-cell` and headers `-header` with `data-column`, sort arrows `-sort`, and the empty row `-empty`.
+  - `CubeBatchActionTable`: the same, plus `-select` on each row checkbox and `-all` on the header checkbox.
+
+  `CubeBasicTable.Column` accepts `data-column` for a column without a `property`.
+
+- 46e3acc: Add `data-testid` to the remaining components a test reads or operates, so UI tests in Playwright and Selenium do not depend on labels, styles or the display language. It follows the rules of the earlier test-ID changes: the ID goes on the element a test acts on, parts derive `<test-id>-<part>`, and a component renders no test IDs unless one is set.
+  - Feedback and read-outs: `CubeMessage`, `CubeNagging`, `CubeInformation`, `CubeIconText`, `CubeStatusReaction` (also `data-status`), `CubeStackCard`, `CubeLoadingSpinner`, `CubeProgressBar`, `CubeResourceUsageBar`, `CubeProgressBarChart`.
+  - Panels: `CubeGeneralPanel` (and its title bar), `CubeDashboardPanel` (and `CubeDashboardPanel.Item`), `CubeCollapsiblePanelLayout` with its left and right panels.
+  - Charts: `CubePercentagePieChart`, `CubeCountSegmentedChart` (each count keyed by its name), `CubeSegmentedBar`, `CubeColumnChart` (its bars are drawn on a canvas, so only the chart and its empty state are tagged).
+  - New parts in the shared vocabulary: `-label`, `-time`, `-tag`, `-subtext`, `-used`, `-over-threshold` and `-bar`.
+
+  `CubeSkeleton`, `CubeIcon`, `CubeStroke`, the dividers and the colour dots stay untagged: no test acts on or reads them. The Overview / Test IDs page lists every part.
+
+- 22ae629: Add the `scene-white` color token (`bg-scene-white`, `text-scene-white`), always `#ffffff`. Components now use it for white surfaces and white text instead of `grey-0`, so a theme whose `grey-0` is not white (CubeCMP: `#f5f5f5`) still shows white panels, inputs, and modals.
+
+### Patch Changes
+
+- 28ad28f: Improve accessibility of `CubeModal` and `CubeInput`. `CubeModal` is now a dialog named by its title (`role="dialog"`, `aria-labelledby`), so assistive technology announces it and `getByRole('dialog', { name })` finds it. `CubeInput` marks the input invalid when it shows an error, and uses its help or error message as the input's accessible description, keeping any `aria-describedby` the consumer passes.
+- cba9ba0: Update the scene gradient (`background-scene-gradient`, `bg-image-scene-gradient`) to the design values:
+  - CubeEMP: `#955bff 6%`, `#bf0fff 30%`, `#d19f66 70%`, `#b8e70f 94%` (was a primary-to-secondary placeholder).
+  - CubeCMP: `#16bdce 4%`, `#c2ab3b 49%`, `#ff9259 94%` (was inherited from CubeCOS).
+
 ## 0.3.0
 
 ### Minor Changes
