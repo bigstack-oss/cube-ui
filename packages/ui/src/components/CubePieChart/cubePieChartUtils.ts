@@ -51,6 +51,10 @@ export const getChartData = <T extends CubePieChartBaseData>(
       {
         data: items.map((item) => item.value || 0),
         backgroundColor: items.map((item) => item.color),
+        // Keep the hovered slice in its own color; Chart.js would brighten it.
+        hoverBackgroundColor: items.map(
+          (_, index) => colors.slices[index % colors.slices.length]!,
+        ),
       },
     ],
     items,

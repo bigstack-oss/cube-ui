@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { axe } from 'jest-axe'
 import type { ActiveElement, Chart, ChartOptions, Plugin } from 'chart.js'
 import i18n from '@i18n/i18n'
@@ -144,6 +144,28 @@ describe('CubeColumnChart', () => {
 
     expect(onEmptyHover).toHaveBeenCalled()
     expect(emptyCanvas.style.cursor).toBe('')
+    expect(getBar().data.datasets[0]!.backgroundColor).toEqual([
+      '#647dff',
+      '#647dff',
+      '#647dff',
+    ])
+  })
+
+  it('restores the bars when the pointer leaves the chart', () => {
+    const onEmptyHover = vi.fn()
+    render(
+      <CubeColumnChart
+        data={items}
+        yAxisTitle="Occurrences"
+        onEmptyHover={onEmptyHover}
+      />,
+    )
+    hover(1)
+
+    // Chart.js doesn't call onHover when the pointer leaves the canvas.
+    fireEvent.mouseLeave(screen.getByTestId('bar-chart').parentElement!)
+
+    expect(onEmptyHover).toHaveBeenCalled()
     expect(getBar().data.datasets[0]!.backgroundColor).toEqual([
       '#647dff',
       '#647dff',

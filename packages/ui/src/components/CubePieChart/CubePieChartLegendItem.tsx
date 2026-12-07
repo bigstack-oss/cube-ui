@@ -16,6 +16,10 @@ import { formatPercent } from './cubePieChartUtils'
 export type CubePieChartLegendItemProps<T extends CubePieChartBaseData> =
   CubeTestIdProps & {
     item: CubePieChartData<T>
+    /**
+     * The slice color, never dimmed: the item's own opacity dims it.
+     */
+    dotColor: string
     isBlur: boolean
     /**
      * With it, the item is a button.
@@ -30,6 +34,7 @@ export const CubePieChartLegendItem = <T extends CubePieChartBaseData>(
 ) => {
   const {
     item,
+    dotColor,
     isBlur,
     onClick,
     onHover,
@@ -42,7 +47,7 @@ export const CubePieChartLegendItem = <T extends CubePieChartBaseData>(
       <div className={legendName()}>
         <div
           className={legendDot()}
-          style={{ backgroundColor: item.color }}
+          style={{ backgroundColor: dotColor }}
           aria-hidden
         />
         <p className={legendLabel()}>{item.label}</p>

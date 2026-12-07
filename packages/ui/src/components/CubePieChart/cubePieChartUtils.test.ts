@@ -53,6 +53,12 @@ describe('getChartData', () => {
       '#647dff',
       'rgba(87, 226, 226, 0.3)',
     ])
+    // The hovered slice keeps its own color, never Chart.js's brightened one.
+    expect(data.datasets[0]!.hoverBackgroundColor).toEqual([
+      '#57e2e2',
+      '#647dff',
+      '#57e2e2',
+    ])
   })
 })
 

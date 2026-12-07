@@ -23,6 +23,11 @@ type UseCubeColumnChart<T extends CubeColumnChartBaseData> = {
   chartOptions: ChartOptions<'bar'>
   targetData: T | undefined
   chartData: CubeColumnChartReturnData<T> | undefined
+  /**
+   * Clears the hover. Chart.js doesn't call `onHover` when the pointer leaves
+   * the canvas, so the chart calls this on `mouseleave`.
+   */
+  onEmptyHover: () => void
 }
 
 export const useCubeColumnChart = <T extends CubeColumnChartBaseData>(
@@ -105,5 +110,6 @@ export const useCubeColumnChart = <T extends CubeColumnChartBaseData>(
     chartOptions,
     targetData,
     chartData,
+    onEmptyHover,
   }
 }

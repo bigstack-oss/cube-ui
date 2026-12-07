@@ -61,7 +61,7 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
     tooltipCallbackFn,
     onBarClick: onBarClickProp,
     onBarHover,
-    onEmptyHover,
+    onEmptyHover: onEmptyHoverProp,
     'data-testid': testId,
   } = props
 
@@ -83,15 +83,16 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
     [tokens],
   )
 
-  const { hoveredDataIndexRef, chartOptions, chartData } = useCubeColumnChart({
-    dataSet: data,
-    yAxisTitle,
-    colors,
-    tooltipCallbackFn,
-    onBarClick: onBarClickProp,
-    onBarHover,
-    onEmptyHover,
-  })
+  const { hoveredDataIndexRef, chartOptions, chartData, onEmptyHover } =
+    useCubeColumnChart({
+      dataSet: data,
+      yAxisTitle,
+      colors,
+      tooltipCallbackFn,
+      onBarClick: onBarClickProp,
+      onBarHover,
+      onEmptyHover: onEmptyHoverProp,
+    })
 
   if (isLoading) return <CubeColumnChartSkeleton />
 
@@ -133,7 +134,13 @@ export const CubeColumnChart = <T extends CubeColumnChartBaseData>(
   }
 
   return (
-    <div ref={setElement} className={chart()} data-testid={testId || undefined}>
+    <div
+      ref={setElement}
+      className={chart()}
+      data-testid={testId || undefined}
+      // Chart.js doesn't call onHover when the pointer leaves the canvas.
+      onMouseLeave={onEmptyHover}
+    >
       <Bar
         data={chartData}
         options={chartOptions}

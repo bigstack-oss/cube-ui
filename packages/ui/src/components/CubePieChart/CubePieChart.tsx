@@ -127,14 +127,16 @@ export const CubePieChart = <T extends CubePieChartBaseData>(
       className={chart({ layout })}
       data-testid={testId || undefined}
     >
-      <div className={canvas()}>
+      {/* Chart.js doesn't call onHover when the pointer leaves the canvas. */}
+      <div className={canvas()} onMouseLeave={onEmptyHover}>
         <Pie data={chartData} options={chartOptions} />
       </div>
       <div className={legend()}>
-        {chartData.items.map((item) => (
+        {chartData.items.map((item, index) => (
           <CubePieChartLegendItem
             key={item.id}
             item={item}
+            dotColor={colors.slices[index % colors.slices.length]!}
             isBlur={!!targetData && targetData.id !== item.id}
             onClick={onSliceClickProp ? () => onSliceClick(item) : undefined}
             onHover={() => onSliceHover(item)}

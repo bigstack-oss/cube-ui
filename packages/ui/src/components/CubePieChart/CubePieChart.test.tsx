@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import type { ActiveElement, Chart, ChartOptions, TooltipItem } from 'chart.js'
@@ -163,6 +163,46 @@ describe('CubePieChart', () => {
       '#647dff',
       '#58cfff',
     ])
+  })
+
+  it('restores the slices when the pointer leaves the canvas', () => {
+    const onEmptyHover = vi.fn()
+    render(<CubePieChart data={items} onEmptyHover={onEmptyHover} />)
+    hover(1)
+
+    // Chart.js doesn't call onHover when the pointer leaves the canvas.
+    fireEvent.mouseLeave(screen.getByTestId('pie-chart').parentElement!)
+
+    expect(onEmptyHover).toHaveBeenCalled()
+    expect(getPie().data.datasets[0]!.backgroundColor).toEqual([
+      '#57e2e2',
+      '#647dff',
+      '#58cfff',
+    ])
+    expect(document.querySelectorAll('.opacity-30')).toHaveLength(0)
+  })
+
+  it('keeps each slice in its own color on hover', () => {
+    render(<CubePieChart data={items} />)
+    hover(0)
+
+    expect(getPie().data.datasets[0]!.hoverBackgroundColor).toEqual([
+      '#57e2e2',
+      '#647dff',
+      '#58cfff',
+    ])
+  })
+
+  it('keeps the legend dots in the slice colors; only the item opacity dims', () => {
+    render(<CubePieChart data={items} />)
+    hover(0)
+
+    const dot = screen.getByText('Event B')
+      .previousElementSibling as HTMLElement
+    expect(dot.style.backgroundColor).toBe('rgb(100, 125, 255)')
+    expect(screen.getByText('Event B').closest('div.grid')).toHaveClass(
+      'opacity-30',
+    )
   })
 
   it('dims the other slices on legend hover', async () => {
