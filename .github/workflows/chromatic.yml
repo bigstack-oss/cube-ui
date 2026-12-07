@@ -1,10 +1,13 @@
 name: Chromatic
 
+# Build only after a merge, not on pull requests. The fast-forward merge
+# pushes with the default GITHUB_TOKEN, which doesn't fire `push`, so that
+# workflow dispatches this one on main. To check a branch before merging, run
+# this workflow by hand on it.
 on:
   push:
     branches:
       - main
-  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -12,13 +15,12 @@ permissions:
 
 concurrency:
   group: chromatic-${{ github.ref }}
-  cancel-in-progress: true
+  # Every merge to main sets a baseline; queue builds instead of cancelling.
+  cancel-in-progress: false
 
 jobs:
   chromatic:
     name: Publish Storybook
-    # Pull requests from forks can't read secrets, so skip them.
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
