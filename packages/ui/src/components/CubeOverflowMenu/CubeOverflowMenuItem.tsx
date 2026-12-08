@@ -2,13 +2,30 @@ import { useContext } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
-import { CubeOverflowMenuItemLeadingContent } from './CubeOverflowMenuItemLeadingContent'
-import { CubeOverflowMenuItemTrailingContent } from './CubeOverflowMenuItemTrailingContent'
-import { itemContainer } from './cubeOverflowMenuStyles'
+import {
+  getDefaultCloseOnClick,
+  getItemSlots,
+} from './cubeOverflowMenuItemSlots'
+import {
+  itemContainer,
+  itemLeading,
+  itemSubText,
+  itemText,
+  itemTitle,
+  itemTrailing,
+} from './cubeOverflowMenuStyles'
 import type { CubeOverflowMenuItemProps } from './cubeOverflowMenuTypes'
 
 export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
-  const { type, title, boldTitle, subText } = props
+  const {
+    type,
+    title,
+    isSelected = false,
+    boldTitle = false,
+    subText,
+    disabled = false,
+    closeOnClick = getDefaultCloseOnClick(type),
+  } = props
 
   const { closeMenu, testId } = useContext(CubeOverflowMenuContext)
 
@@ -16,54 +33,46 @@ export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
   // The title identifies the item unless the consumer passes its own key.
   const testKey = itemTestId ? (props['data-key'] ?? title) : undefined
 
-  const getIsDisabled = (): boolean => {
-    return 'disabled' in props && !!props.disabled
-  }
+  const hasOnClickProp = 'onClick' in props
+
+  const { leading, trailing } = getItemSlots(props)
 
   const onClick = () => {
-    if (getIsDisabled()) {
+    if (disabled || !hasOnClickProp) {
       return
     }
 
-    if ('onClick' in props) {
-      props.onClick?.()
+    props.onClick?.()
 
-      if (type !== 'check-mark' && type !== 'toggle') {
-        closeMenu()
-      }
+    if (closeOnClick) {
+      closeMenu()
     }
   }
 
   return (
     <div
-      className={twMerge(
-        itemContainer({
-          hasOnClickProp: 'onClick' in props,
-          withSubtext: !!subText,
-          disabled: getIsDisabled(),
-        }),
-      )}
+      className={itemContainer({ hasOnClickProp, disabled })}
       data-testid={itemTestId}
       data-key={testKey}
       onClick={onClick}
     >
-      <CubeOverflowMenuItemLeadingContent {...props} />
-      <div className="flex grow flex-col gap-y-0.5 overflow-hidden">
+      {leading != null && leading !== false && (
+        <div className={itemLeading()}>{leading}</div>
+      )}
+      <div className={itemText()}>
         <div
           className={twMerge(
-            'primary-body2 truncate text-functional-title group-[.group]:text-functional-disable-text',
-            boldTitle && 'font-semibold',
+            itemTitle(),
+            (isSelected || boldTitle) && 'font-semibold',
           )}
         >
           {title}
         </div>
-        {subText && (
-          <div className="primary-body5 truncate text-functional-text-light group-[.group]:text-functional-disable-text">
-            {subText}
-          </div>
-        )}
+        {subText && <div className={itemSubText()}>{subText}</div>}
       </div>
-      <CubeOverflowMenuItemTrailingContent {...props} />
+      {trailing != null && trailing !== false && (
+        <div className={itemTrailing()}>{trailing}</div>
+      )}
     </div>
   )
 }

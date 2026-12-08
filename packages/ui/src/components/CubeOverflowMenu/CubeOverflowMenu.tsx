@@ -13,12 +13,13 @@ import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
 import { CubeOverflowMenuDivider } from './CubeOverflowMenuDivider'
 import { CubeOverflowMenuItem } from './CubeOverflowMenuItem'
+import { CubeOverflowMenuSkeleton } from './CubeOverflowMenuSkeleton'
 import { CubeOverflowMenuTitle } from './CubeOverflowMenuTitle'
-import { menu } from './cubeOverflowMenuStyles'
+import { menu, menuFooter, menuList } from './cubeOverflowMenuStyles'
 import type { CubeOverflowMenuProps } from './cubeOverflowMenuTypes'
 
 export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
-  const { triggerElement, children, 'data-testid': testIdProp } = props
+  const { triggerElement, children, footer, 'data-testid': testIdProp } = props
 
   const testId = testIdProp || undefined
 
@@ -83,7 +84,10 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
           style={resolvedStyles?.floatingStyle}
           data-testid={testIdOf(testId, 'menu')}
         >
-          {children}
+          <div className={menuList()}>{children}</div>
+          {footer != null && footer !== false && (
+            <div className={menuFooter()}>{footer}</div>
+          )}
         </div>,
         document.body,
       )}
@@ -94,3 +98,4 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
 CubeOverflowMenu.Item = CubeOverflowMenuItem
 CubeOverflowMenu.Divider = CubeOverflowMenuDivider
 CubeOverflowMenu.Title = CubeOverflowMenuTitle
+CubeOverflowMenu.Skeleton = CubeOverflowMenuSkeleton

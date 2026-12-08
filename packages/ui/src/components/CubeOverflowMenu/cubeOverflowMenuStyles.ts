@@ -1,15 +1,27 @@
 import { cva } from 'class-variance-authority'
 
 export const menu = cva([
-  'z-10',
-  'rounded-[5px] border border-functional-border-divider bg-scene-white py-2',
+  'z-10 flex max-h-[442px] flex-col overflow-hidden',
+  'rounded-[5px] border border-functional-border-divider bg-scene-white',
   'shadow-[0px_0px_2px_0px_rgba(0,_0,_0,_0.20)]',
 ])
+
+/**
+ * The menu content, which scrolls once the menu reaches its maximum height.
+ */
+export const menuList = cva('min-h-0 overflow-y-auto py-2')
+
+/**
+ * Pinned below the list, so it stays visible while the list scrolls.
+ */
+export const menuFooter = cva(
+  'shrink-0 border-t border-functional-border-divider py-2',
+)
 
 export const itemContainer = cva(
   [
     'flex items-center gap-x-1',
-    'min-w-40 max-w-[360px] px-[22px] py-2',
+    'min-w-40 max-w-[360px] px-6',
     'bg-transparent transition-colors',
   ],
   {
@@ -18,14 +30,36 @@ export const itemContainer = cva(
         true: 'cursor-pointer',
         false: 'cursor-default',
       },
-      withSubtext: {
-        true: 'h-[53px]',
-        false: 'h-[36ox]',
-      },
       disabled: {
         true: 'group cursor-default',
         false: 'hover:bg-functional-hover-grey',
       },
     },
   },
+)
+
+export const skeletonItem = cva([
+  'flex items-center gap-x-1',
+  'min-w-40 max-w-[360px] px-6',
+])
+
+const slot = [
+  'flex shrink-0 items-center self-stretch',
+  'text-functional-text group-[.group]:text-functional-disable-text',
+]
+
+export const itemLeading = cva([...slot, 'pr-[11px]'])
+
+export const itemTrailing = cva([...slot, 'pl-2.5'])
+
+export const itemText = cva(
+  'flex grow flex-col justify-center gap-y-0.5 overflow-hidden py-[7px]',
+)
+
+export const itemTitle = cva(
+  'primary-body3 truncate text-functional-title group-[.group]:text-functional-disable-text',
+)
+
+export const itemSubText = cva(
+  'primary-body5 truncate text-functional-text-light group-[.group]:text-functional-disable-text',
 )
