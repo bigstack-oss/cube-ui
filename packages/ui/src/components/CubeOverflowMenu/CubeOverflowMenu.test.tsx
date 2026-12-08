@@ -2,11 +2,10 @@ import { createRef, useContext, type ReactNode } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
-import { MonochromeHome01, MonochromePower } from '@icons'
+import { MonochromePower } from '@icons'
 import { CubeToggle } from '../CubeToggle/CubeToggle'
 import { CubeOverflowMenu } from './CubeOverflowMenu'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
-import type { CubeOverflowMenuItemType } from './cubeOverflowMenuTypes'
 
 // The menu is always portaled into document.body; `useFloating` hides it with
 // `visibility: hidden` while closed.
@@ -25,7 +24,7 @@ const renderMenu = (
 
 describe('CubeOverflowMenu', () => {
   it('renders the trigger with the menu closed', () => {
-    renderMenu(<CubeOverflowMenu.Item type="plain" title="Rename" />)
+    renderMenu(<CubeOverflowMenu.Item title="Rename" />)
 
     expect(
       screen.getByRole('button', { name: 'Open menu' }),
@@ -35,7 +34,7 @@ describe('CubeOverflowMenu', () => {
 
   it('toggles the menu when the trigger is clicked', async () => {
     const user = userEvent.setup()
-    renderMenu(<CubeOverflowMenu.Item type="plain" title="Rename" />)
+    renderMenu(<CubeOverflowMenu.Item title="Rename" />)
 
     const trigger = screen.getByRole('button', { name: 'Open menu' })
 
@@ -51,7 +50,7 @@ describe('CubeOverflowMenu', () => {
     const onClick = vi.fn()
     const ref = createRef<HTMLButtonElement>()
     renderMenu(
-      <CubeOverflowMenu.Item type="plain" title="Rename" />,
+      <CubeOverflowMenu.Item title="Rename" />,
       <button ref={ref} onClick={onClick}>
         Open menu
       </button>,
@@ -68,7 +67,7 @@ describe('CubeOverflowMenu', () => {
     render(
       <>
         <CubeOverflowMenu triggerElement={<button>Open menu</button>}>
-          <CubeOverflowMenu.Item type="plain" title="Rename" />
+          <CubeOverflowMenu.Item title="Rename" />
         </CubeOverflowMenu>
         <p>Outside</p>
       </>,
@@ -81,198 +80,13 @@ describe('CubeOverflowMenu', () => {
     expect(isMenuOpen()).toBe(false)
   })
 
-  it('calls an item onClick and closes the menu', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-    renderMenu(
-      <CubeOverflowMenu.Item type="plain" title="Rename" onClick={onClick} />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('Rename'))
-
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(isMenuOpen()).toBe(false)
-  })
-
-  it('keeps the menu open after clicking a check-mark item', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="check-mark"
-        title="Admin"
-        isChecked={false}
-        onClick={onClick}
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('Admin'))
-
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(isMenuOpen()).toBe(true)
-  })
-
-  it('switches a toggle item and keeps the menu open', async () => {
-    const user = userEvent.setup()
-    const onCheckedChange = vi.fn()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="toggle"
-        title="Notifications"
-        checked={false}
-        onCheckedChange={onCheckedChange}
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByRole('switch', { name: 'Notifications' }))
-
-    expect(onCheckedChange).toHaveBeenCalledWith(true)
-    expect(isMenuOpen()).toBe(true)
-  })
-
-  it('does not call onClick on a disabled item', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="plain"
-        title="Delete"
-        disabled
-        onClick={onClick}
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('Delete'))
-
-    expect(onClick).not.toHaveBeenCalled()
-    expect(isMenuOpen()).toBe(true)
-  })
-
-  it('disables the toggle of a disabled toggle item', async () => {
-    const user = userEvent.setup()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="toggle"
-        title="Notifications"
-        checked
-        disabled
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-
-    expect(screen.getByRole('switch', { name: 'Notifications' })).toBeDisabled()
-  })
-
-  it('renders the title, bold title and subtext', () => {
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="plain"
-        title="Rename"
-        boldTitle
-        subText="Change the name"
-      />,
-    )
-
-    expect(screen.getByText('Rename')).toHaveClass('font-semibold')
-    expect(screen.getByText('Change the name')).toBeInTheDocument()
-  })
-
-  it('shows the check mark only when checked', () => {
-    renderMenu(
-      <>
-        <CubeOverflowMenu.Item type="check-mark" title="On" isChecked />
-        <CubeOverflowMenu.Item
-          type="check-mark"
-          title="Off"
-          isChecked={false}
-        />
-      </>,
-    )
-
-    const marks = getMenu().querySelectorAll('svg')
-    expect(marks[0]).not.toHaveClass('invisible')
-    expect(marks[1]).toHaveClass('invisible')
-  })
-
-  const typedItems: [CubeOverflowMenuItemType, ReactNode][] = [
-    ['plain', <CubeOverflowMenu.Item key="i" type="plain" title="Item" />],
-    [
-      'menu-icon',
-      <CubeOverflowMenu.Item
-        key="i"
-        type="menu-icon"
-        title="Item"
-        MenuIcon={MonochromeHome01}
-      />,
-    ],
-    [
-      'check-mark',
-      <CubeOverflowMenu.Item
-        key="i"
-        type="check-mark"
-        title="Item"
-        isChecked
-      />,
-    ],
-    [
-      'toggle',
-      <CubeOverflowMenu.Item key="i" type="toggle" title="Item" checked />,
-    ],
-    [
-      'trailing-icon',
-      <CubeOverflowMenu.Item
-        key="i"
-        type="trailing-icon"
-        title="Item"
-        TrailingIcon={MonochromePower}
-      />,
-    ],
-    [
-      'custom-leading-element',
-      <CubeOverflowMenu.Item
-        key="i"
-        type="custom-leading-element"
-        title="Item"
-        element={<span data-testid="custom">!</span>}
-      />,
-    ],
-  ]
-
-  it.each(typedItems)('renders a %s item', async (type, item) => {
-    const user = userEvent.setup()
-    renderMenu(item)
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-
-    expect(screen.getByText('Item')).toBeInTheDocument()
-
-    const svgCount = getMenu().querySelectorAll('svg').length
-    const expected: Record<CubeOverflowMenuItemType, () => void> = {
-      plain: () => expect(svgCount).toBe(0),
-      'menu-icon': () => expect(svgCount).toBe(1),
-      'check-mark': () => expect(svgCount).toBe(1),
-      toggle: () =>
-        expect(
-          screen.getByRole('switch', { name: 'Item' }),
-        ).toBeInTheDocument(),
-      'trailing-icon': () => expect(svgCount).toBe(1),
-      'custom-leading-element': () =>
-        expect(screen.getByTestId('custom')).toBeInTheDocument(),
-    }
-    expected[type]()
-  })
-
   it('renders the menu title and divider', () => {
     renderMenu(
       <>
         <CubeOverflowMenu.Title>Catalog</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Item type="plain" title="One" />
+        <CubeOverflowMenu.Item title="One" />
         <CubeOverflowMenu.Divider />
-        <CubeOverflowMenu.Item type="plain" title="Two" />
+        <CubeOverflowMenu.Item title="Two" />
       </>,
     )
 
@@ -285,8 +99,18 @@ describe('CubeOverflowMenu', () => {
     renderMenu(
       <>
         <CubeOverflowMenu.Title>Catalog</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Item type="plain" title="Rename" onClick={vi.fn()} />
-        <CubeOverflowMenu.Item type="toggle" title="Notify" checked />
+        <CubeOverflowMenu.Item
+          title="Rename"
+          isSelected
+          leading={<CubeOverflowMenu.CheckMark checked />}
+          onClick={vi.fn()}
+        />
+        <CubeOverflowMenu.Item
+          title="Notify"
+          trailing={
+            <CubeToggle checked aria-label="Notify" onCheckedChange={vi.fn()} />
+          }
+        />
       </>,
     )
 
@@ -300,18 +124,70 @@ describe('CubeOverflowMenu', () => {
   })
 })
 
-describe('CubeOverflowMenu leading and trailing', () => {
-  it('renders any leading and trailing content around the title', async () => {
+describe('CubeOverflowMenu.Item', () => {
+  it('renders the title and subtext', () => {
+    renderMenu(<CubeOverflowMenu.Item title="Rename" subText="Change it" />)
+
+    expect(screen.getByText('Rename')).toBeInTheDocument()
+    expect(screen.getByText('Change it')).toBeInTheDocument()
+  })
+
+  it('bolds the title of a selected item', () => {
+    renderMenu(
+      <>
+        <CubeOverflowMenu.Item title="On" isSelected />
+        <CubeOverflowMenu.Item title="Off" />
+      </>,
+    )
+
+    expect(screen.getByText('On')).toHaveClass('font-semibold')
+    expect(screen.getByText('Off')).not.toHaveClass('font-semibold')
+  })
+
+  it('calls onClick and closes the menu', async () => {
     const user = userEvent.setup()
+    const onClick = vi.fn()
+    renderMenu(<CubeOverflowMenu.Item title="Rename" onClick={onClick} />)
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    await user.click(screen.getByText('Rename'))
+
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(isMenuOpen()).toBe(false)
+  })
+
+  it('keeps the menu open when an item without onClick is clicked', async () => {
+    const user = userEvent.setup()
+    renderMenu(<CubeOverflowMenu.Item title="Notify" />)
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    await user.click(screen.getByText('Notify'))
+
+    expect(isMenuOpen()).toBe(true)
+  })
+
+  it('ignores clicks on a disabled item', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    renderMenu(
+      <CubeOverflowMenu.Item title="Delete" disabled onClick={onClick} />,
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    await user.click(screen.getByText('Delete'))
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(isMenuOpen()).toBe(true)
+  })
+
+  it('renders leading and trailing content around the title', () => {
     renderMenu(
       <CubeOverflowMenu.Item
         title="Rename"
-        subText="Change the name"
         leading={<span data-testid="lead">L</span>}
         trailing={<span data-testid="trail">T</span>}
       />,
     )
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
 
     const lead = screen.getByTestId('lead')
     const title = screen.getByText('Rename')
@@ -323,6 +199,24 @@ describe('CubeOverflowMenu leading and trailing', () => {
     expect(
       title.compareDocumentPosition(trail) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
+  })
+
+  it('lays out several trailing elements in a row', () => {
+    renderMenu(
+      <CubeOverflowMenu.Item
+        title="Power"
+        trailing={
+          <>
+            <span data-testid="icon">I</span>
+            <span data-testid="extra">E</span>
+          </>
+        }
+      />,
+    )
+
+    const slot = screen.getByTestId('icon').parentElement!
+    expect(slot).toContainElement(screen.getByTestId('extra'))
+    expect(slot).toHaveClass('flex', 'gap-x-3.5')
   })
 
   it('renders no slot wrappers without leading or trailing content', () => {
@@ -350,61 +244,12 @@ describe('CubeOverflowMenu leading and trailing', () => {
     }
   })
 
-  it('closes the menu after a click by default', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-    renderMenu(<CubeOverflowMenu.Item title="Rename" onClick={onClick} />)
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('Rename'))
-
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(isMenuOpen()).toBe(false)
-  })
-
-  it('keeps the menu open with closeOnClick={false}', async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        title="CUBE"
-        closeOnClick={false}
-        onClick={onClick}
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('CUBE'))
-
-    expect(onClick).toHaveBeenCalledOnce()
-    expect(isMenuOpen()).toBe(true)
-  })
-
-  it('lets closeOnClick override the default of a type', async () => {
-    const user = userEvent.setup()
-    renderMenu(
-      <CubeOverflowMenu.Item
-        type="check-mark"
-        title="Admin"
-        isChecked={false}
-        closeOnClick
-        onClick={vi.fn()}
-      />,
-    )
-
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByText('Admin'))
-
-    expect(isMenuOpen()).toBe(false)
-  })
-
-  it('works with a toggle as trailing content', async () => {
+  it('switches a trailing toggle and keeps the menu open', async () => {
     const user = userEvent.setup()
     const onCheckedChange = vi.fn()
     renderMenu(
       <CubeOverflowMenu.Item
         title="Notify"
-        closeOnClick={false}
         trailing={
           <CubeToggle
             checked={false}
@@ -412,7 +257,6 @@ describe('CubeOverflowMenu leading and trailing', () => {
             onCheckedChange={onCheckedChange}
           />
         }
-        onClick={vi.fn()}
       />,
     )
 
@@ -422,17 +266,42 @@ describe('CubeOverflowMenu leading and trailing', () => {
     expect(onCheckedChange).toHaveBeenCalledWith(true)
     expect(isMenuOpen()).toBe(true)
   })
+})
 
-  it('bolds the title of a selected item', () => {
+describe('CubeOverflowMenu.CheckMark', () => {
+  it('shows the check mark only when checked, keeping its space', () => {
     renderMenu(
       <>
-        <CubeOverflowMenu.Item title="On" isSelected />
-        <CubeOverflowMenu.Item title="Off" />
+        <CubeOverflowMenu.Item
+          title="On"
+          leading={<CubeOverflowMenu.CheckMark checked />}
+        />
+        <CubeOverflowMenu.Item
+          title="Off"
+          leading={<CubeOverflowMenu.CheckMark checked={false} />}
+        />
       </>,
     )
 
-    expect(screen.getByText('On')).toHaveClass('font-semibold')
-    expect(screen.getByText('Off')).not.toHaveClass('font-semibold')
+    const [on, off] = [...getMenu().querySelectorAll('svg')]
+    expect(on).not.toHaveClass('invisible')
+    expect(off).toHaveClass('invisible')
+    // Hidden, not removed, so the titles still line up.
+    expect(off).toHaveClass('icon-md')
+  })
+
+  it('is hidden from assistive technology', () => {
+    renderMenu(
+      <CubeOverflowMenu.Item
+        title="On"
+        leading={<CubeOverflowMenu.CheckMark checked />}
+      />,
+    )
+
+    expect(getMenu().querySelector('svg')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    )
   })
 })
 
@@ -607,9 +476,8 @@ describe('CubeOverflowMenu test IDs', () => {
         }
       >
         <CubeOverflowMenu.Title>Network</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Item type="plain" title="Edit" onClick={vi.fn()} />
+        <CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />
         <CubeOverflowMenu.Item
-          type="plain"
           title="Delete"
           data-key="delete"
           onClick={props.onDelete ?? vi.fn()}
@@ -684,7 +552,7 @@ describe('CubeOverflowMenu empty trigger test ID', () => {
           </button>
         }
       >
-        <CubeOverflowMenu.Item type="plain" title="Edit" onClick={vi.fn()} />
+        <CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />
       </CubeOverflowMenu>,
     )
 

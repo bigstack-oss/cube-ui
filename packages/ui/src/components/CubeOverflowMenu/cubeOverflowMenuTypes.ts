@@ -3,20 +3,6 @@ import type {
   CubeTestIdProps,
   CubeTestKeyProps,
 } from '@shared-types/test-id-types'
-import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
-import type { CubeToggleProps } from '../CubeToggle/CubeToggle'
-
-export const cubeOverflowMenuItemTypes = [
-  'plain',
-  'menu-icon',
-  'check-mark',
-  'toggle',
-  'trailing-icon',
-  'custom-leading-element',
-] as const
-
-export type CubeOverflowMenuItemType =
-  (typeof cubeOverflowMenuItemTypes)[number]
 
 export type CubeOverflowMenuTriggerProps = {
   ref?: Ref<HTMLElement>
@@ -40,91 +26,46 @@ export type CubeOverflowMenuProps = {
   footer?: ReactNode
 } & CubeTestIdProps
 
-type ClickableItemProps = {
-  /**
-   * @default false
-   */
-  disabled?: boolean
-  onClick?: () => void
-  /**
-   * Whether a click closes the menu.
-   * @default false for `check-mark` and `toggle` items, true otherwise
-   */
-  closeOnClick?: boolean
-}
-
-/**
- * An item without a `type`: any content before and after the title, such as a
- * status icon, an action icon or a `CubeToggle`.
- */
-export type ItemWithSlots = {
-  type?: undefined
-  /**
-   * Shown before the title. It inherits the item's text color, so an icon
-   * using `currentColor` greys out with a disabled item.
-   */
-  leading?: ReactNode
-  /**
-   * Shown after the title, aligned to the item's end. It inherits the item's
-   * text color like `leading`. A `CubeToggle` here needs its own `disabled`
-   * and `aria-label`.
-   */
-  trailing?: ReactNode
-} & ClickableItemProps
-
-export type PlainItem = {
-  type: 'plain'
-} & ClickableItemProps
-
-export type ItemWithMenuIcon = {
-  type: 'menu-icon'
-  MenuIcon: SvgComponent
-} & ClickableItemProps
-
-export type ItemWithCheckMark = {
-  type: 'check-mark'
-  isChecked: boolean
-} & ClickableItemProps
-
-export type ItemWithToggle = {
-  type: 'toggle'
-} & Pick<CubeToggleProps, 'checked'> &
-  Partial<Pick<CubeToggleProps, 'onCheckedChange'>> &
-  ClickableItemProps
-
-export type ItemWithTrailingIcon = {
-  type: 'trailing-icon'
-  TrailingIcon: SvgComponent
-} & ClickableItemProps
-
-export type ItemWithCustomLeadingElement = {
-  type: 'custom-leading-element'
-  element: ReactNode
-} & ClickableItemProps
-
 export type CubeOverflowMenuItemProps = {
   title: string
+  subText?: string
   /**
    * Marks the item as selected, which renders its title in semibold.
    * @default false
    */
   isSelected?: boolean
   /**
-   * Renders the title in semibold, like `isSelected`.
+   * Greys the item out and ignores clicks.
    * @default false
    */
-  boldTitle?: boolean
-  subText?: string
-} & (
-  | ItemWithSlots
-  | PlainItem
-  | ItemWithMenuIcon
-  | ItemWithCheckMark
-  | ItemWithToggle
-  | ItemWithTrailingIcon
-  | ItemWithCustomLeadingElement
-) &
-  CubeTestKeyProps
+  disabled?: boolean
+  /**
+   * Called when the item is clicked; the menu then closes. An item without
+   * `onClick` keeps the menu open, so a control inside it (such as a
+   * `CubeToggle`) can be used again.
+   */
+  onClick?: () => void
+  /**
+   * Shown before the title, such as `CubeOverflowMenu.CheckMark` or an icon.
+   * It inherits the item's text color, so an icon using `currentColor` greys
+   * out with a disabled item.
+   */
+  leading?: ReactNode
+  /**
+   * Shown after the title, such as an action icon or a `CubeToggle` (which
+   * needs its own `disabled` and `aria-label`). Several elements, in a
+   * fragment, sit in a row.
+   */
+  trailing?: ReactNode
+} & CubeTestKeyProps
+
+export type CubeOverflowMenuCheckMarkProps = {
+  /**
+   * Shows the check mark. Unchecked, it stays invisible but keeps its space,
+   * so the titles line up.
+   */
+  checked: boolean
+}
 
 export type CubeOverflowMenuTitleProps = {
   children: string

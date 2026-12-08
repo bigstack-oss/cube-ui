@@ -26,7 +26,7 @@ export const itemContainer = cva(
   ],
   {
     variants: {
-      hasOnClickProp: {
+      isClickable: {
         true: 'cursor-pointer',
         false: 'cursor-default',
       },
@@ -44,7 +44,7 @@ export const skeletonItem = cva([
 ])
 
 const slot = [
-  'flex shrink-0 items-center self-stretch',
+  'flex shrink-0 items-center gap-x-3.5 self-stretch',
   'text-functional-text group-[.group]:text-functional-disable-text',
 ]
 

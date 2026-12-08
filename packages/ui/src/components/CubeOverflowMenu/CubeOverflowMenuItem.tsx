@@ -3,10 +3,6 @@ import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
 import {
-  getDefaultCloseOnClick,
-  getItemSlots,
-} from './cubeOverflowMenuItemSlots'
-import {
   itemContainer,
   itemLeading,
   itemSubText,
@@ -18,54 +14,46 @@ import type { CubeOverflowMenuItemProps } from './cubeOverflowMenuTypes'
 
 export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
   const {
-    type,
     title,
-    isSelected = false,
-    boldTitle = false,
     subText,
+    isSelected = false,
     disabled = false,
-    closeOnClick = getDefaultCloseOnClick(type),
+    onClick,
+    leading,
+    trailing,
+    'data-key': dataKey,
   } = props
 
   const { closeMenu, testId } = useContext(CubeOverflowMenuContext)
 
   const itemTestId = testIdOf(testId, 'item')
   // The title identifies the item unless the consumer passes its own key.
-  const testKey = itemTestId ? (props['data-key'] ?? title) : undefined
+  const testKey = itemTestId ? (dataKey ?? title) : undefined
 
-  const hasOnClickProp = 'onClick' in props
+  const isClickable = !!onClick
 
-  const { leading, trailing } = getItemSlots(props)
-
-  const onClick = () => {
-    if (disabled || !hasOnClickProp) {
+  const onItemClick = () => {
+    // Without onClick, the menu stays open (for example, for a toggle).
+    if (disabled || !onClick) {
       return
     }
 
-    props.onClick?.()
-
-    if (closeOnClick) {
-      closeMenu()
-    }
+    onClick()
+    closeMenu()
   }
 
   return (
     <div
-      className={itemContainer({ hasOnClickProp, disabled })}
+      className={itemContainer({ isClickable, disabled })}
       data-testid={itemTestId}
       data-key={testKey}
-      onClick={onClick}
+      onClick={onItemClick}
     >
       {leading != null && leading !== false && (
         <div className={itemLeading()}>{leading}</div>
       )}
       <div className={itemText()}>
-        <div
-          className={twMerge(
-            itemTitle(),
-            (isSelected || boldTitle) && 'font-semibold',
-          )}
-        >
+        <div className={twMerge(itemTitle(), isSelected && 'font-semibold')}>
           {title}
         </div>
         {subText && <div className={itemSubText()}>{subText}</div>}

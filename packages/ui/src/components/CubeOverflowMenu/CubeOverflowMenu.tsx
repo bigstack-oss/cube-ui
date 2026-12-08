@@ -11,6 +11,7 @@ import { useFloating } from '@internals/utils/floating/useFloating'
 import { testIdOf } from '@utils/testId'
 import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
+import { CubeOverflowMenuCheckMark } from './CubeOverflowMenuCheckMark'
 import { CubeOverflowMenuDivider } from './CubeOverflowMenuDivider'
 import { CubeOverflowMenuItem } from './CubeOverflowMenuItem'
 import { CubeOverflowMenuSkeleton } from './CubeOverflowMenuSkeleton'
@@ -99,3 +100,4 @@ CubeOverflowMenu.Item = CubeOverflowMenuItem
 CubeOverflowMenu.Divider = CubeOverflowMenuDivider
 CubeOverflowMenu.Title = CubeOverflowMenuTitle
 CubeOverflowMenu.Skeleton = CubeOverflowMenuSkeleton
+CubeOverflowMenu.CheckMark = CubeOverflowMenuCheckMark

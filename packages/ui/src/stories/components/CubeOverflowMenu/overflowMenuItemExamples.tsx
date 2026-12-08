@@ -1,15 +1,7 @@
-import { twMerge } from 'tailwind-merge'
-import {
-  MonochromeCheckmarkBold,
-  MonochromeHome01,
-  MonochromePower,
-  MonochromeWarningAltFilled,
-} from '@icons'
+import { MonochromePower, MonochromeWarningAltFilled } from '@icons'
+import { CubeOverflowMenu } from '@components/CubeOverflowMenu/CubeOverflowMenu'
 import { CubeToggle } from '@components/CubeToggle/CubeToggle'
-import type {
-  CubeOverflowMenuItemProps,
-  CubeOverflowMenuItemType,
-} from '@components/CubeOverflowMenu/cubeOverflowMenuTypes'
+import type { CubeOverflowMenuItemProps } from '@components/CubeOverflowMenu/cubeOverflowMenuTypes'
 
 const noop = () => {}
 
@@ -73,16 +65,10 @@ export const slotExamples: ItemExample[] = [
  */
 export const slotContentExamples: ItemExample[] = [
   {
-    title: 'Status icon (leading)',
+    title: 'Check mark (leading)',
     renderItem: (state) => ({
       ...common(state),
-      closeOnClick: false,
-      // Hidden, not removed, so titles line up whether checked or not.
-      leading: (
-        <MonochromeCheckmarkBold
-          className={twMerge('icon-md', !state.isSelected && 'invisible')}
-        />
-      ),
+      leading: <CubeOverflowMenu.CheckMark checked={state.isSelected} />,
     }),
   },
   {
@@ -105,7 +91,8 @@ export const slotContentExamples: ItemExample[] = [
     title: 'Toggle (trailing)',
     renderItem: (state) => ({
       ...common(state),
-      closeOnClick: false,
+      // No onClick: the toggle handles the click and the menu stays open.
+      onClick: undefined,
       trailing: (
         <CubeToggle
           checked={state.isSelected || state.disabled}
@@ -116,55 +103,27 @@ export const slotContentExamples: ItemExample[] = [
       ),
     }),
   },
+  {
+    title: 'Icon & toggle (trailing)',
+    renderItem: (state) => ({
+      ...common(state),
+      onClick: undefined,
+      trailing: (
+        <>
+          <MonochromePower className="icon-md" />
+          <CubeToggle
+            checked={state.isSelected || state.disabled}
+            disabled={state.disabled}
+            aria-label="Option Title"
+            onCheckedChange={noop}
+          />
+        </>
+      ),
+    }),
+  },
 ]
 
 export const subTextExample: ItemExample = {
   title: 'w/Subtext',
   renderItem: (state) => ({ ...common(state), subText: 'Subtext' }),
-}
-
-export const typeTitles: Record<CubeOverflowMenuItemType, string> = {
-  plain: 'Plain',
-  'menu-icon': 'Menu Icon',
-  'check-mark': 'Check Mark',
-  toggle: 'Toggle',
-  'trailing-icon': 'Trailing Icon',
-  'custom-leading-element': 'Custom Leading Element',
-}
-
-/**
- * One item of each `type` preset.
- */
-export const buildTypeItem = (
-  type: CubeOverflowMenuItemType,
-  state: OverflowMenuItemState,
-): CubeOverflowMenuItemProps => {
-  const props = { ...common(state), subText: 'Subtext' }
-
-  switch (type) {
-    case 'menu-icon':
-      return { ...props, type, MenuIcon: MonochromeHome01 }
-    case 'check-mark':
-      return { ...props, type, isChecked: state.isSelected }
-    case 'toggle':
-      return {
-        ...props,
-        type,
-        checked: state.isSelected || state.disabled,
-        onCheckedChange: noop,
-      }
-    case 'trailing-icon':
-      return { ...props, type, TrailingIcon: MonochromePower }
-    case 'custom-leading-element':
-      return {
-        ...props,
-        type,
-        element: (
-          <MonochromeWarningAltFilled className="icon-md text-status-warning" />
-        ),
-      }
-    case 'plain':
-    default:
-      return { ...props, type: 'plain' }
-  }
 }

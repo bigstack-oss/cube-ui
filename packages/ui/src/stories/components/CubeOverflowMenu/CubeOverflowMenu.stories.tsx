@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { twMerge } from 'tailwind-merge'
-import { useArgs, useState } from 'storybook/preview-api'
+import { useState } from 'storybook/preview-api'
 import {
   Controls,
   Description,
@@ -11,8 +11,6 @@ import {
 } from '@storybook/addon-docs/blocks'
 import {
   MonochromeArrowRight,
-  MonochromeCheckmarkBold,
-  MonochromeHome01,
   MonochromePower,
   MonochromeWarningAltFilled,
 } from '@icons'
@@ -20,52 +18,37 @@ import { CaptionText } from '@internals/components/CaptionText'
 import { SubHeading } from '@internals/components/SubHeading'
 import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
-import { formatUnionType } from '@internals/utils/formatType'
 import { CubeOverflowMenu } from '@components/CubeOverflowMenu/CubeOverflowMenu'
-import {
-  cubeOverflowMenuItemTypes,
-  type CubeOverflowMenuItemProps,
-  type CubeOverflowMenuItemType,
-  type CubeOverflowMenuProps,
-  type CubeOverflowMenuSkeletonProps,
+import type {
+  CubeOverflowMenuProps,
+  CubeOverflowMenuSkeletonProps,
 } from '@components/CubeOverflowMenu/cubeOverflowMenuTypes'
-import type { SvgComponent } from '@components/CubeIcon/cubeIconTypes'
 import { CubeToggle } from '@components/CubeToggle/CubeToggle'
-import { ActionOverflowMenu } from './ActionOverflowMenu'
-import { CheckMarkOverflowMenu } from './CheckMarkOverflowMenu'
-import { MultipleOverflowMenu } from './MultipleOverflowMenu'
+import { CloudProviderOverflowMenu } from './CloudProviderOverflowMenu'
 import { NotificationOverflowMenu } from './NotificationOverflowMenu'
 import { OverflowMenuFrame } from './OverflowMenuFrame'
 import { OverflowMenuItemRow } from './OverflowMenuItemRow'
 import {
-  buildTypeItem,
   slotContentExamples,
   slotExamples,
   subTextExample,
-  typeTitles,
 } from './overflowMenuItemExamples'
 import { OverflowMenuTrigger } from './OverflowMenuTrigger'
-import { SingleOverflowMenu } from './SingleOverflowMenu'
+import { ProjectOverflowMenu } from './ProjectOverflowMenu'
+import { SettingsOverflowMenu } from './SettingsOverflowMenu'
+import { UserOverflowMenu } from './UserOverflowMenu'
 
 const rootArgs = ['triggerElement', 'children', 'footer']
 const itemArgs = [
   'title',
   'subText',
   'isSelected',
-  'leading',
-  'trailing',
   'disabled',
   'onClick',
-  'closeOnClick',
-  'type',
-  'boldTitle',
-  'MenuIcon',
-  'isChecked',
-  'checked',
-  'onCheckedChange',
-  'TrailingIcon',
-  'element',
+  'leading',
+  'trailing',
 ]
+const checkMarkArgs = ['checked']
 const skeletonArgs = ['hasSubText', 'hasLeading', 'hasTrailing']
 
 const CubeOverflowMenuDocs = () => {
@@ -78,6 +61,8 @@ const CubeOverflowMenuDocs = () => {
       <Controls include={rootArgs} />
       <Subheading>CubeOverflowMenu.Item</Subheading>
       <Controls include={itemArgs} />
+      <Subheading>CubeOverflowMenu.CheckMark</Subheading>
+      <Controls include={checkMarkArgs} />
       <Subheading>CubeOverflowMenu.Skeleton</Subheading>
       <Controls include={skeletonArgs} />
     </>
@@ -90,16 +75,21 @@ type FooterOption = (typeof footerOptions)[number]
 const leadingOptions = ['none', 'check mark', 'warning icon'] as const
 type LeadingOption = (typeof leadingOptions)[number]
 
-const trailingOptions = ['none', 'action icon', 'toggle'] as const
+const trailingOptions = [
+  'none',
+  'action icon',
+  'toggle',
+  'action icon & toggle',
+] as const
 type TrailingOption = (typeof trailingOptions)[number]
 
 // Args follow the compound hierarchy: `CubeOverflowMenu`'s props, then
-// `CubeOverflowMenu.Item`'s. `CubeOverflowMenu.Title`'s only prop is
+// `CubeOverflowMenu.Item`'s, `CubeOverflowMenu.CheckMark`'s and
+// `CubeOverflowMenu.Skeleton`'s. `CubeOverflowMenu.Title`'s only prop is
 // `children`, a name the root already owns, and `CubeOverflowMenu.Divider`
-// has no props, so neither has a group. Item props that only apply to some
-// item types are listed with the type they belong to in their description.
-// `footer`, `leading` and `trailing` take a ReactNode, so their controls pick
-// a stand-in that `render` turns into an element.
+// has no props, so neither has a group. `footer`, `leading` and `trailing`
+// take a ReactNode, so their controls pick a stand-in that `render` turns into
+// an element.
 type CubeOverflowMenuStoryArgs = {
   // CubeOverflowMenu
   triggerElement: CubeOverflowMenuProps['triggerElement']
@@ -109,19 +99,12 @@ type CubeOverflowMenuStoryArgs = {
   title: string
   subText?: string
   isSelected?: boolean
-  leading?: LeadingOption
-  trailing?: TrailingOption
   disabled?: boolean
   onClick?: () => void
-  closeOnClick?: boolean
-  type?: CubeOverflowMenuItemType
-  boldTitle?: boolean
-  MenuIcon?: SvgComponent
-  isChecked?: boolean
-  checked?: boolean
-  onCheckedChange?: (checked: boolean) => void
-  TrailingIcon?: SvgComponent
-  element?: ReactNode
+  leading?: LeadingOption
+  trailing?: TrailingOption
+  // CubeOverflowMenu.CheckMark
+  checked: boolean
   // CubeOverflowMenu.Skeleton
   hasSubText?: boolean
   hasLeading?: boolean
@@ -137,7 +120,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     docs: {
       description: {
         component:
-          'Overflow menus open a floating list of actions or options from a trigger element, grouped with titles and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: a status icon, an action icon, a `CubeToggle` or anything else. The `type` presets still fill these for you. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
+          'Overflow menus open a floating list of actions or options from a trigger element, grouped with titles and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. Clicking an item with `onClick` runs it and closes the menu; an item without `onClick` keeps the menu open, so a toggle in it can be switched again. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
       },
       page: CubeOverflowMenuDocs,
     },
@@ -151,7 +134,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     },
     children: {
       description:
-        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Title` and `CubeOverflowMenu.Divider` elements. It scrolls once the menu is 442px tall.',
+        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Title`, `CubeOverflowMenu.Divider` and `CubeOverflowMenu.Skeleton` elements. It scrolls once the menu is 442px tall.',
       table: { type: { summary: 'ReactNode' } },
       control: { disable: true },
     },
@@ -179,20 +162,6 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
       defaultValue: { summary: 'false' },
       control: 'boolean',
     },
-    leading: {
-      description:
-        "Items without a `type`: any content before the title, such as a status icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item.",
-      table: { type: { summary: 'ReactNode' } },
-      control: 'select',
-      options: leadingOptions,
-    },
-    trailing: {
-      description:
-        'Items without a `type`: any content after the title, such as an action icon or a `CubeToggle` (which needs its own `disabled` and `aria-label`).',
-      table: { type: { summary: 'ReactNode' } },
-      control: 'select',
-      options: trailingOptions,
-    },
     disabled: {
       description: 'Greys the item out and ignores clicks.',
       table: { type: { summary: 'boolean' } },
@@ -201,64 +170,29 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     },
     onClick: {
       description:
-        'Called when the item is clicked. The menu then closes unless `closeOnClick` is false.',
+        'Called when the item is clicked; the menu then closes. Without it, clicking the item keeps the menu open, so a control in it (such as a `CubeToggle`) can be used again.',
       table: { type: { summary: '() => void' } },
       control: { disable: true },
     },
-    closeOnClick: {
+    leading: {
       description:
-        'Whether a click closes the menu. Set it to false for a choice or a switch the user may change again.',
-      table: { type: { summary: 'boolean' } },
-      defaultValue: {
-        summary: 'false for check-mark and toggle items, true otherwise',
-      },
-      control: 'boolean',
-    },
-    type: {
-      description:
-        'A preset that fills the content around the title instead of `leading` / `trailing`, and decides which of the type-specific props below apply. Leave it unset to use `leading` / `trailing`.',
-      table: { type: { summary: formatUnionType(cubeOverflowMenuItemTypes) } },
+        "Content before the title, such as `CubeOverflowMenu.CheckMark` or an icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item.",
+      table: { type: { summary: 'ReactNode' } },
       control: 'select',
-      options: ['none', ...cubeOverflowMenuItemTypes],
-      mapping: { none: undefined },
+      options: leadingOptions,
     },
-    boldTitle: {
-      description: 'Renders the title in semibold, like `isSelected`.',
-      table: { type: { summary: 'boolean' } },
-      defaultValue: { summary: 'false' },
-      control: 'boolean',
-    },
-    MenuIcon: {
+    trailing: {
       description:
-        '`menu-icon` only: the icon shown in a tile before the title.',
-      table: { type: { summary: 'SvgComponent' } },
-      control: { disable: true },
-    },
-    isChecked: {
-      description: '`check-mark` only: whether the check mark is shown.',
-      table: { type: { summary: 'boolean' } },
-      control: 'boolean',
+        'Content after the title, such as an action icon or a `CubeToggle` (which needs its own `disabled` and `aria-label`). Several elements, in a fragment, sit in a row.',
+      table: { type: { summary: 'ReactNode' } },
+      control: 'select',
+      options: trailingOptions,
     },
     checked: {
-      description: '`toggle` only: whether the trailing toggle is on.',
+      description:
+        'Shows the check mark. Unchecked, it stays invisible but keeps its space, so the titles line up.',
       table: { type: { summary: 'boolean' } },
       control: 'boolean',
-    },
-    onCheckedChange: {
-      description: '`toggle` only: called with the next value when toggled.',
-      table: { type: { summary: '(checked: boolean) => void' } },
-      control: { disable: true },
-    },
-    TrailingIcon: {
-      description: '`trailing-icon` only: the icon shown after the title.',
-      table: { type: { summary: 'SvgComponent' } },
-      control: { disable: true },
-    },
-    element: {
-      description:
-        '`custom-leading-element` only: any element shown before the title.',
-      table: { type: { summary: 'ReactNode' } },
-      control: { disable: true },
     },
     hasSubText: {
       description: 'Adds a bar for the subtext.',
@@ -285,102 +219,6 @@ export default meta
 
 type Story = StoryObj<CubeOverflowMenuStoryArgs>
 
-const renderLeading = (option: LeadingOption | undefined, checked: boolean) => {
-  switch (option) {
-    case 'check mark':
-      return (
-        <MonochromeCheckmarkBold
-          className={checked ? 'icon-md' : 'icon-md invisible'}
-        />
-      )
-    case 'warning icon':
-      return (
-        <MonochromeWarningAltFilled className="icon-md text-status-warning" />
-      )
-    default:
-      return undefined
-  }
-}
-
-const buildItemProps = (
-  args: CubeOverflowMenuStoryArgs,
-  onToggle: (checked: boolean) => void,
-  onCheck: () => void,
-): CubeOverflowMenuItemProps => {
-  const {
-    title,
-    isSelected,
-    boldTitle,
-    subText,
-    disabled,
-    onClick,
-    closeOnClick,
-  } = args
-  const common = {
-    title,
-    isSelected,
-    boldTitle,
-    subText,
-    disabled,
-    onClick,
-    closeOnClick,
-  }
-
-  switch (args.type) {
-    case undefined:
-      return {
-        ...common,
-        leading: renderLeading(args.leading, !!isSelected),
-        trailing:
-          args.trailing === 'action icon' ? (
-            <MonochromePower className="icon-md" />
-          ) : args.trailing === 'toggle' ? (
-            <CubeToggle
-              checked={!!args.checked}
-              disabled={disabled}
-              aria-label={title}
-              onCheckedChange={onToggle}
-            />
-          ) : undefined,
-      }
-    case 'menu-icon':
-      return {
-        ...common,
-        type: 'menu-icon',
-        MenuIcon: args.MenuIcon ?? MonochromeHome01,
-      }
-    case 'check-mark':
-      return {
-        ...common,
-        type: 'check-mark',
-        isChecked: !!args.isChecked,
-        onClick: onCheck,
-      }
-    case 'toggle':
-      return {
-        ...common,
-        type: 'toggle',
-        checked: !!args.checked,
-        onCheckedChange: onToggle,
-      }
-    case 'trailing-icon':
-      return {
-        ...common,
-        type: 'trailing-icon',
-        TrailingIcon: args.TrailingIcon ?? MonochromePower,
-      }
-    case 'custom-leading-element':
-      return {
-        ...common,
-        type: 'custom-leading-element',
-        element: args.element,
-      }
-    case 'plain':
-    default:
-      return { ...common, type: 'plain' }
-  }
-}
-
 export const Playground: Story = {
   tags: ['!dev'],
   decorators: [
@@ -396,34 +234,50 @@ export const Playground: Story = {
     title: 'Option Title 1',
     subText: 'Subtext',
     isSelected: true,
-    leading: 'check mark',
-    trailing: 'action icon',
     disabled: false,
     onClick: () => {},
-    boldTitle: false,
+    leading: 'check mark',
+    trailing: 'action icon',
+    checked: true,
     hasSubText: true,
     hasLeading: true,
     hasTrailing: false,
-    MenuIcon: MonochromeHome01,
-    isChecked: true,
-    checked: true,
-    TrailingIcon: MonochromePower,
-    element: (
-      <MonochromeWarningAltFilled className="icon-md text-status-warning" />
-    ),
   },
-  // `CubeOverflowMenu.Item` args apply to the first item and
-  // `CubeOverflowMenu.Skeleton` args to the last one; the rest is static
-  // context. Toggle / check-mark changes write back to the Controls.
+  // `CubeOverflowMenu.Item` and `CubeOverflowMenu.CheckMark` args apply to the
+  // first item, `CubeOverflowMenu.Skeleton` args to the last row; the rest is
+  // static context.
   render: function Render(args) {
-    const [, updateArgs] = useArgs()
+    const [isToggleOn, setIsToggleOn] = useState(true)
     const [selected, setSelected] = useState(2)
 
-    const itemProps = buildItemProps(
-      args,
-      (checked) => updateArgs({ checked }),
-      () => updateArgs({ isChecked: !args.isChecked }),
+    const toggle = (
+      <CubeToggle
+        checked={isToggleOn}
+        disabled={args.disabled}
+        aria-label={args.title}
+        onCheckedChange={setIsToggleOn}
+      />
     )
+
+    const leading = {
+      none: undefined,
+      'check mark': <CubeOverflowMenu.CheckMark checked={args.checked} />,
+      'warning icon': (
+        <MonochromeWarningAltFilled className="icon-md text-status-warning" />
+      ),
+    }[args.leading ?? 'none']
+
+    const trailing = {
+      none: undefined,
+      'action icon': <MonochromePower className="icon-md" />,
+      toggle,
+      'action icon & toggle': (
+        <>
+          <MonochromePower className="icon-md" />
+          {toggle}
+        </>
+      ),
+    }[args.trailing ?? 'none']
 
     return (
       <CubeOverflowMenu
@@ -439,15 +293,24 @@ export const Playground: Story = {
         }
       >
         <CubeOverflowMenu.Title>Catalog Title</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Item {...itemProps} />
+        <CubeOverflowMenu.Item
+          title={args.title}
+          subText={args.subText}
+          isSelected={args.isSelected}
+          disabled={args.disabled}
+          leading={leading}
+          trailing={trailing}
+          onClick={args.onClick}
+        />
         <CubeOverflowMenu.Divider />
         {[2, 3].map((value) => (
           <CubeOverflowMenu.Item
             key={value}
             title={`Option Title ${value}`}
             isSelected={selected === value}
-            closeOnClick={false}
-            leading={renderLeading('check mark', selected === value)}
+            leading={
+              <CubeOverflowMenu.CheckMark checked={selected === value} />
+            }
             onClick={() => setSelected(value)}
           />
         ))}
@@ -482,12 +345,12 @@ const skeletonExamples: {
 
 const skeletonRowClassName = 'grid grid-cols-5 items-center gap-x-12'
 
-// Complete menus ported from the old Gallery; each opens from its trigger.
+// Complete menus from the design's usage examples; each opens from its trigger.
 const composedMenus = [
-  { title: 'Single', Menu: SingleOverflowMenu },
-  { title: 'Multiple', Menu: MultipleOverflowMenu },
-  { title: 'Check Mark', Menu: CheckMarkOverflowMenu },
-  { title: 'Action', Menu: ActionOverflowMenu },
+  { title: 'Cloud Provider', Menu: CloudProviderOverflowMenu },
+  { title: 'User', Menu: UserOverflowMenu },
+  { title: 'Project', Menu: ProjectOverflowMenu },
+  { title: 'Settings', Menu: SettingsOverflowMenu },
   { title: 'Notification', Menu: NotificationOverflowMenu },
 ]
 
@@ -542,38 +405,14 @@ export const Gallery: Story = {
             />
           </div>
         </StoryLayout.Section>
-        <StoryLayout.Section title="Types">
-          <div className="flex flex-col gap-y-6">
-            <OverflowMenuItemRow.Header />
-            {cubeOverflowMenuItemTypes.map((type) => (
-              <OverflowMenuItemRow
-                key={type}
-                title={typeTitles[type]}
-                renderItem={(state) => buildTypeItem(type, state)}
-              />
-            ))}
-          </div>
-        </StoryLayout.Section>
         <StoryLayout.Section title="Title & Divider">
           <OverflowMenuFrame>
             <CubeOverflowMenu.Title>Catalog Title 1</CubeOverflowMenu.Title>
-            <CubeOverflowMenu.Item
-              type="plain"
-              title="Option Title 1"
-              subText="Subtext"
-            />
-            <CubeOverflowMenu.Item
-              type="plain"
-              title="Option Title 2"
-              subText="Subtext"
-            />
+            <CubeOverflowMenu.Item title="Option Title 1" subText="Subtext" />
+            <CubeOverflowMenu.Item title="Option Title 2" subText="Subtext" />
             <CubeOverflowMenu.Divider />
             <CubeOverflowMenu.Title>Catalog Title 2</CubeOverflowMenu.Title>
-            <CubeOverflowMenu.Item
-              type="plain"
-              title="Option Title 3"
-              subText="Subtext"
-            />
+            <CubeOverflowMenu.Item title="Option Title 3" subText="Subtext" />
           </OverflowMenuFrame>
         </StoryLayout.Section>
         <StoryLayout.Section title="Max Height">
