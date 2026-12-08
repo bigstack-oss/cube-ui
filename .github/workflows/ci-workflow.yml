@@ -41,6 +41,9 @@ jobs:
       - name: Run ESLint check
         run: pnpm eslint
 
+      - name: Run i18n check
+        run: pnpm i18n:check --format github
+
   builds:
     name: Build
     runs-on: ubuntu-latest

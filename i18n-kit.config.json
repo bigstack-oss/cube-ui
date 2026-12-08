@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/@bigstack-oss/i18n-kit/templates/config.schema.json",
+  "sets": [
+    {
+      "name": "cube-ui",
+      "en": "packages/ui/src/i18n/resources/en-US.json",
+      "zhTW": "packages/ui/src/i18n/resources/zh-TW.json"
+    }
+  ],
+  "rules": {},
+  "ignore": []
+}

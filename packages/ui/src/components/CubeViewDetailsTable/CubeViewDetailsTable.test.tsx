@@ -229,7 +229,7 @@ describe('CubeViewDetailsTable', () => {
     )
 
     expect(
-      await screen.findByRole('button', { name: '詳細資料' }),
+      await screen.findByRole('button', { name: '詳細資訊' }),
     ).toBeInTheDocument()
   })
 

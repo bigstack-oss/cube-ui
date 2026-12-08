@@ -50,11 +50,7 @@ packages/
     │   └── tailwind.css            ← CSS entry point (Tailwind directives + base styles)
     │
     ├── scripts/
-    │   ├── generate-icons.ts       ← ⚙️ converts SVGs in icons/assets → icons/src (run before build)
-    │   └── syncI18n.ts             ← pulls translation strings from Google Sheets
-    │
-    ├── i18nSheetConfig.json.local          ← 🔒 your local i18n sheet config (git-ignored)
-    ├── i18nSheetConfig.json.local.example  ← template — copy and fill in your sheet ID
+    │   └── generate-icons.ts       ← ⚙️ converts SVGs in icons/assets → icons/src (run before build)
     │
     ├── .storybook/                 ← Storybook configuration
     ├── tsup.config.ts              ← build entry / output format
@@ -221,23 +217,9 @@ t('component.common.loading') // -> 'Loading' / '載入中', following the activ
 
 Keys are flat, dot-separated strings (not nested JSON objects) in the form `component.<name>.<label>`, camelCase, e.g. `component.pagination.goTo`.
 
-### Maintaining the dictionary via Google Sheets
+### Editing translations
 
-Translations are maintained in a shared Google Sheet and synced to `packages/ui/src/i18n/resources/{en-US,zh-TW}.json` with a script:
-
-```bash
-# 1. One-time setup: authenticate and enable the Sheets API
-gcloud auth application-default login \
-  --scopes="https://www.googleapis.com/auth/cloud-platform,https://www.googleapis.com/auth/spreadsheets.readonly"
-
-# 2. Copy the config template and fill in the real sheet id + worksheet title
-cp packages/ui/i18nSheetConfig.json.local.example packages/ui/i18nSheetConfig.json.local
-
-# 3. Sync
-pnpm i18n:sync
-```
-
-The target worksheet should have `key`, `en-US`, and `zh-TW` columns - one row per translation key.
+`packages/ui/src/i18n/resources/en-US.json` and `zh-TW.json` are the source of truth: add or change a string in both files in the same pull request. `pnpm i18n:check` checks `packages/ui/src/i18n/resources/{en-US,zh-TW}.json` with [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit): both files have the same keys and placeholders, and the zh-TW text follows the glossary shared by every Bigstack product. CI runs it on every pull request. Before writing a zh-TW string, `npx i18n-kit lookup "<English text>"` shows the terms to use.
 
 ## Local Development (Linking a Consumer App)
 
