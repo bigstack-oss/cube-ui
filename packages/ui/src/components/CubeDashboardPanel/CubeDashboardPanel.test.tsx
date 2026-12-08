@@ -8,6 +8,12 @@ import { CubeButton } from '../CubeButton/CubeButton'
 import { CubeDashboardPanel } from './CubeDashboardPanel'
 
 describe('CubeDashboardPanel', () => {
+  // The locale tests switch the shared i18n instance; reset it even when one fails.
+  afterEach(async () => {
+    i18n.removeResourceBundle('fr-FR', 'translation')
+    await act(() => i18n.changeLanguage('en-US'))
+  })
+
   it('renders the title and wraps the items in a bordered content box', () => {
     render(
       <CubeDashboardPanel title="Panel Title">
@@ -79,9 +85,6 @@ describe('CubeDashboardPanel', () => {
 
     expect(await screen.findByText('2 個錯誤')).toBeInTheDocument()
     expect(screen.getByText('瀏覽全部')).toBeInTheDocument()
-
-    // The provider switches the shared i18n instance; switch it back.
-    await act(() => i18n.changeLanguage('en-US'))
   })
 
   it('lets the translation place the error count', async () => {
@@ -98,8 +101,6 @@ describe('CubeDashboardPanel', () => {
     )
 
     expect(await screen.findByText('erreurs : 2')).toBeInTheDocument()
-
-    await act(() => i18n.changeLanguage('en-US'))
   })
 
   it('shows the time, or a skeleton while it loads', () => {

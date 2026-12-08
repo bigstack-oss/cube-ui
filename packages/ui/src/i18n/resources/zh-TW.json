@@ -68,7 +68,7 @@
   "component.status.reaction.neutral": "中性",
   "component.status.reaction.success": "成功",
   "component.status.reaction.available": "可用",
-  "component.status.reaction.done": "完成",
+  "component.status.reaction.done": "已完成",
   "component.status.reaction.error": "錯誤",
   "component.status.reaction.duplicate": "重複",
   "component.status.reaction.failed": "已失敗",
