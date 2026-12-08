@@ -336,7 +336,8 @@ addCubeUiTranslations('fr-FR', {
             request.
           </CaptionText>
           <CaptionText>
-            <strong>Workflow:</strong> before writing a zh-TW string, run{' '}
+            <strong>Workflow:</strong> before writing a zh-TW string, run this
+            from the repo root:{' '}
             <InlineCode>
               npx i18n-kit lookup &quot;&lt;English text&gt;&quot;
             </InlineCode>{' '}

@@ -73,7 +73,7 @@ export const CubeDashboardPanelHeader = (
           >
             <MonochromeWarningAltFilled className="icon-md" />
             <span className="primary-body3">
-              {errorCount} {t('component.panel.error', { count: errorCount })}
+              {t('component.panel.error', { count: errorCount })}
             </span>
           </div>
         )}

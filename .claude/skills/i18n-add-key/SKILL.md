@@ -10,7 +10,7 @@ The locale JSON files in `i18n-kit.config.json` are the source of truth. Follow 
 ## 1. Look up before you write
 
 ```sh
-npx i18n-kit lookup "<the English text>"
+npx i18n-kit lookup "<the English text>"   # from the repo root, where i18n-kit.config.json is
 ```
 
 - **Glossary terms**: use exactly the zh-TW term shown. Never use a variant listed under `not:`.
@@ -25,7 +25,8 @@ for step 4.
 
 - Web app: `page.context.label`, for example `instances.deleteModal.title`.
 - UI library: `component.name.label`, for example `component.datePicker.reset`.
-- camelCase segments, no spaces. Plurals: `key_one` and `key_other`, with `{{count}}`.
+- camelCase segments, no spaces. Plurals: `key_one` and `key_other`, with `{{count}}`; if the file
+  already uses another plural style, keep it.
 - Reuse an existing key only when the meaning in that place is the same, not just the English.
 
 ## 3. Write both languages in the same change
@@ -35,11 +36,15 @@ for step 4.
 - Traditional Chinese (Taiwan) only. One half-width space between Chinese and Latin text or numbers:
   `3 個虛擬機`, `浮動 IP`.
 - Full-width punctuation in Chinese sentences (，。：？), none at the end of buttons and labels.
+- Status labels: a past-participle status starts with 已 (Failed `已失敗`, Stopped `已停止`,
+  Finished `已完成`), so it differs from a base-form status in the same set (Fail `失敗`). Success is
+  `成功`; ongoing states end in 中 (`啟動中`). Only for status labels: in a sentence,
+  "Failed to create the instance" is `建立虛擬機失敗`.
 
 ## 4. Check, then report
 
 ```sh
-npx i18n-kit check
+npx i18n-kit check   # from the repo root
 ```
 
 Fix every **error**. For a warning you keep, say why in the PR. In the PR description add:

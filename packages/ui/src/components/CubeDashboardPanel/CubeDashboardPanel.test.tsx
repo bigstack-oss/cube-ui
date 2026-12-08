@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { addCubeUiTranslations } from '@i18n/addCubeUiTranslations'
 import { CubeUiLocaleProvider } from '@i18n/CubeUiLocaleProvider'
 import i18n from '@i18n/i18n'
 import { CubeButton } from '../CubeButton/CubeButton'
@@ -80,6 +81,24 @@ describe('CubeDashboardPanel', () => {
     expect(screen.getByText('瀏覽全部')).toBeInTheDocument()
 
     // The provider switches the shared i18n instance; switch it back.
+    await act(() => i18n.changeLanguage('en-US'))
+  })
+
+  it('lets the translation place the error count', async () => {
+    addCubeUiTranslations('fr-FR', {
+      'component.panel.error': 'erreur : {{count}}',
+      'component.panel.error_other': 'erreurs : {{count}}',
+    })
+    render(
+      <CubeUiLocaleProvider locale="fr-FR">
+        <CubeDashboardPanel title="Panel Title" errorCount={2}>
+          Content Text
+        </CubeDashboardPanel>
+      </CubeUiLocaleProvider>,
+    )
+
+    expect(await screen.findByText('erreurs : 2')).toBeInTheDocument()
+
     await act(() => i18n.changeLanguage('en-US'))
   })
 

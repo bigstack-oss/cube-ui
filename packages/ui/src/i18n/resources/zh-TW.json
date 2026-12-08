@@ -28,8 +28,8 @@
   "component.modal.cancel": "取消",
   "component.modal.close": "關閉",
   "component.panel.viewAll": "瀏覽全部",
-  "component.panel.error": "個錯誤",
-  "component.panel.error_other": "個錯誤",
+  "component.panel.error": "{{count}} 個錯誤",
+  "component.panel.error_other": "{{count}} 個錯誤",
   "component.pagination.amount.short": "數量：",
   "component.pagination.amount.long": "數量：",
   "component.pagination.goTo": "前往",
@@ -71,6 +71,6 @@
   "component.status.reaction.done": "完成",
   "component.status.reaction.error": "錯誤",
   "component.status.reaction.duplicate": "重複",
-  "component.status.reaction.failed": "失敗",
+  "component.status.reaction.failed": "已失敗",
   "component.upload.closeError": "關閉錯誤"
 }

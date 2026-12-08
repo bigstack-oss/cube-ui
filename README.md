@@ -219,7 +219,7 @@ Keys are flat, dot-separated strings (not nested JSON objects) in the form `comp
 
 ### Editing translations
 
-`packages/ui/src/i18n/resources/en-US.json` and `zh-TW.json` are the source of truth: add or change a string in both files in the same pull request. `pnpm i18n:check` checks `packages/ui/src/i18n/resources/{en-US,zh-TW}.json` with [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit): both files have the same keys and placeholders, and the zh-TW text follows the glossary shared by every Bigstack product. CI runs it on every pull request. Before writing a zh-TW string, `npx i18n-kit lookup "<English text>"` shows the terms to use.
+`packages/ui/src/i18n/resources/en-US.json` and `zh-TW.json` are the source of truth: add or change a string in both files in the same pull request. `pnpm i18n:check` checks `packages/ui/src/i18n/resources/{en-US,zh-TW}.json` with [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit): both files have the same keys and placeholders, and the zh-TW text follows the glossary shared by every Bigstack product. CI runs it on every pull request. Before writing a zh-TW string, run `npx i18n-kit lookup "<English text>"` from the repo root to see the terms to use.
 
 ## Local Development (Linking a Consumer App)
 
