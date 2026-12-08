@@ -76,7 +76,7 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
 
   const renderLabel = () => {
     if (!label) return null
-    return <p className={twMerge(labelStyle({ size }))}>{label}</p>
+    return <p className={twMerge(labelStyle())}>{label}</p>
   }
 
   if (isLoading) {
@@ -111,7 +111,7 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
         testId,
       }}
     >
-      <div data-testid={testId}>
+      <div className="flex flex-col gap-1" data-testid={testId}>
         {renderLabel()}
         {triggerNode}
         {menuNode}

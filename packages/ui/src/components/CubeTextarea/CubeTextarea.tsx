@@ -66,7 +66,7 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
   }
 
   return (
-    <div className="flex flex-col gap-[6px]">
+    <div className="flex flex-col gap-1">
       <div className="flex items-center justify-between">
         <label
           htmlFor={textareaId}
@@ -79,50 +79,52 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
           {maxLength.toLocaleString('en-US')}
         </div>
       </div>
-      <textarea
-        {...restProps}
-        data-testid={restProps['data-testid'] || undefined}
-        id={textareaId}
-        disabled={disabled}
-        ref={(element) => {
-          /**
-           * Assign the textarea element to the external `ref` passed to `CubeTextarea` (if any),
-           * allowing parent components to access the textarea's reference.
-           */
-          assignRefValue(ref, element)
-          /**
-           * Assign the textarea element to the internal `localRef`,
-           * which is used for local operations such as calculating visible rows.
-           */
-          assignRefValue(localRef, element)
-        }}
-        value={valueProps}
-        onChange={handleChange}
-        onFocus={() => setIsFocused(true)}
-        onBlur={() => setIsFocused(false)}
-        className={twMerge(
-          textarea({ isError: !!errorMessage, disabled }),
-          className,
+      <div className="flex flex-col gap-1.5">
+        <textarea
+          {...restProps}
+          data-testid={restProps['data-testid'] || undefined}
+          id={textareaId}
+          disabled={disabled}
+          ref={(element) => {
+            /**
+             * Assign the textarea element to the external `ref` passed to `CubeTextarea` (if any),
+             * allowing parent components to access the textarea's reference.
+             */
+            assignRefValue(ref, element)
+            /**
+             * Assign the textarea element to the internal `localRef`,
+             * which is used for local operations such as calculating visible rows.
+             */
+            assignRefValue(localRef, element)
+          }}
+          value={valueProps}
+          onChange={handleChange}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
+          className={twMerge(
+            textarea({ isError: !!errorMessage, disabled }),
+            className,
+          )}
+          style={
+            isFocused
+              ? undefined
+              : {
+                  overflow: 'hidden',
+                  display: '-webkit-box',
+                  WebkitBoxOrient: 'vertical',
+                  WebkitLineClamp: visibleRowsCount,
+                }
+          }
+        />
+        {errorMessage && (
+          <p
+            className="primary-body4 text-status-negative"
+            data-testid={testIdOf(restProps['data-testid'], 'error')}
+          >
+            {errorMessage}
+          </p>
         )}
-        style={
-          isFocused
-            ? undefined
-            : {
-                overflow: 'hidden',
-                display: '-webkit-box',
-                WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: visibleRowsCount,
-              }
-        }
-      />
-      {errorMessage && (
-        <p
-          className="primary-body4 text-status-negative"
-          data-testid={testIdOf(restProps['data-testid'], 'error')}
-        >
-          {errorMessage}
-        </p>
-      )}
+      </div>
     </div>
   )
 }

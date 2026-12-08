@@ -3,26 +3,12 @@ import { cva } from 'class-variance-authority'
 // ====================================
 // Dropdown Label Style
 // ====================================
-export const label = cva('primary-body3 font-semibold text-functional-title', {
-  variants: {
-    size: {
-      md: 'mb-2',
-      sm: 'mb-1.5',
-    },
-  },
-})
+export const label = cva('primary-body3 font-semibold text-functional-title')
 
 // ====================================
 // Dropdown Skeleton Style
 // ====================================
-export const skeletonContainer = cva('w-full', {
-  variants: {
-    size: {
-      md: 'space-y-[8px]',
-      sm: 'space-y-[6px]',
-    },
-  },
-})
+export const skeletonContainer = cva('flex w-full flex-col gap-1')
 
 export const skeletonInput = cva('w-full', {
   variants: {

@@ -92,6 +92,35 @@ describe('CubeTextarea', () => {
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 
+  it('keeps 4px between the label and the textarea, and 6px above the error', () => {
+    render(
+      <CubeTextarea
+        id="bio"
+        label="Bio"
+        maxLength={100}
+        errorMessage="Bio is required"
+      />,
+    )
+
+    const labelRow = screen.getByText('Bio').parentElement
+    const field = screen.getByRole('textbox')
+    expect(labelRow?.parentElement).toHaveClass('gap-1')
+    expect(field.parentElement).toHaveClass('gap-1.5')
+    expect(field.parentElement).toContainElement(
+      screen.getByText('Bio is required'),
+    )
+  })
+
+  it('keeps 4px between the label and textarea skeletons while loading', () => {
+    const { container } = render(
+      <CubeTextarea id="bio" label="Bio" maxLength={100} isLoading />,
+    )
+
+    expect(
+      container.querySelector('.cube-skeleton')?.parentElement,
+    ).toHaveClass('gap-1')
+  })
+
   it('forwards the ref to the underlying textarea element', () => {
     const ref = createRef<HTMLTextAreaElement>()
     render(<CubeTextarea id="bio" label="Bio" maxLength={100} ref={ref} />)

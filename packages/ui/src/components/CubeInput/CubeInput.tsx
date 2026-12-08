@@ -143,13 +143,15 @@ export const CubeInput = Object.assign(
     }
 
     return (
-      <div className="min-w-[202px] space-y-[6px]">
+      <div className="flex min-w-[202px] flex-col gap-1">
         {renderLabel()}
-        <div className="relative flex items-center">
-          {renderInput()}
-          {renderIcon()}
+        <div className="flex flex-col gap-1.5">
+          <div className="relative flex items-center">
+            {renderInput()}
+            {renderIcon()}
+          </div>
+          {renderFooter()}
         </div>
-        {renderFooter()}
       </div>
     )
   }),

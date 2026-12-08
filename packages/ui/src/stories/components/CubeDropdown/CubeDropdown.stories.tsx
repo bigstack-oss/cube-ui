@@ -368,10 +368,10 @@ export const Gallery: Story = {
             <CaptionText>
               `md` is the default; `sm` is for compact contexts. `sm` makes the
               trigger shorter (34px vs 38px) with tighter padding, narrows the
-              allowed width (80–240px vs 116–360px), shrinks the label gap (6px
-              vs 8px), and uses smaller menu items (12px text vs 13px, checkbox
-              labels included) with a lower menu max height (390px vs 442px).
-              The trigger text stays 13px in both sizes.
+              allowed width (80–240px vs 116–360px), and uses smaller menu items
+              (12px text vs 13px, checkbox labels included) with a lower menu
+              max height (390px vs 442px). The trigger text stays 13px and the
+              label gap 4px in both sizes.
             </CaptionText>
           </div>
         </StoryLayout.Section>

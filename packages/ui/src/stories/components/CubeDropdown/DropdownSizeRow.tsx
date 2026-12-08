@@ -8,8 +8,8 @@ export type DropdownSizeRowProps = {
 
 /**
  * One Sizes row: a labelled multi-select with a filter and a selection, so the
- * label gap, trigger height / padding, selected count and clear button all
- * show at the given size.
+ * trigger height / padding, selected count and clear button all show at the
+ * given size.
  */
 export const DropdownSizeRow = (props: DropdownSizeRowProps) => {
   const { size } = props

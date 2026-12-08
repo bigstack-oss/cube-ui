@@ -17,7 +17,7 @@ export const CubeDropdownSkeleton = (props: CubeDropdownSkeletonProps) => {
   }
 
   return (
-    <div className={twMerge(skeletonContainer({ size }), className)}>
+    <div className={twMerge(skeletonContainer(), className)}>
       {renderLabelSkeleton()}
       <CubeSkeleton className={twMerge(skeletonInput({ size }))} />
     </div>

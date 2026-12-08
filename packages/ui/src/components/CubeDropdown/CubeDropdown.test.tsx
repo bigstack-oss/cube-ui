@@ -246,6 +246,27 @@ describe('CubeDropdown', () => {
     expect(container.querySelectorAll('.cube-skeleton')).toHaveLength(2)
   })
 
+  it.each(cubeDropdownSizes)(
+    'keeps 4px between the label and the trigger at %s size',
+    (size) => {
+      render(<RadioHarness size={size} label="Fruit" />)
+
+      expect(screen.getByText('Fruit').parentElement).toHaveClass('gap-1')
+    },
+  )
+
+  it.each(cubeDropdownSizes)(
+    'keeps 4px between the label and input skeletons at %s size',
+    (size) => {
+      const { container } = render(
+        <RadioHarness size={size} isLoading label="Fruit" />,
+      )
+
+      const labelSkeleton = container.querySelector('.cube-skeleton')
+      expect(labelSkeleton?.parentElement).toHaveClass('gap-1')
+    },
+  )
+
   it.each(cubeDropdownSizes)('applies the %s trigger size', (size) => {
     render(<RadioHarness size={size} />)
 

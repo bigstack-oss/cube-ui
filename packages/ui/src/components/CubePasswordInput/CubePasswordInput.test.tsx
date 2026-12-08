@@ -51,3 +51,12 @@ describe('CubePasswordInput show / hide test ID', () => {
     },
   )
 })
+
+describe('CubePasswordInput label spacing', () => {
+  it('keeps 4px between the label and the field, like CubeInput', () => {
+    render(<CubePasswordInput label="Password" />)
+
+    const labelRow = screen.getByText('Password').parentElement
+    expect(labelRow?.parentElement).toHaveClass('gap-1')
+  })
+})

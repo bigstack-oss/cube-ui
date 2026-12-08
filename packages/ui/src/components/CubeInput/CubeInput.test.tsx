@@ -55,6 +55,29 @@ describe('CubeInput', () => {
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
 
+  it('keeps 4px between the label and the field, and 6px above the help message', () => {
+    render(<CubeInput label="Email" helpMessage="We'll never share it." />)
+
+    const labelRow = screen.getByText('Email').parentElement
+    const field = screen.getByRole('textbox').parentElement
+    expect(labelRow?.parentElement).toHaveClass('gap-1')
+    expect(field?.parentElement).toHaveClass('gap-1.5')
+    expect(field?.parentElement).toContainElement(
+      screen.getByText("We'll never share it."),
+    )
+  })
+
+  it('keeps 4px between the label and field skeletons while loading', () => {
+    const { container } = render(
+      <CubeInput label="Email" helpMessage="Help" isLoading />,
+    )
+
+    const [labelSkeleton, , footerSkeleton] =
+      container.querySelectorAll('.cube-skeleton')
+    expect(labelSkeleton?.parentElement).toHaveClass('gap-1')
+    expect(footerSkeleton?.parentElement).toHaveClass('gap-1.5')
+  })
+
   it('forwards the ref to the underlying input element', () => {
     const ref = createRef<HTMLInputElement>()
     render(<CubeInput label="Email" ref={ref} />)
