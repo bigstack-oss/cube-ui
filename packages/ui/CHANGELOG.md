@@ -1,5 +1,49 @@
 # @bigstack-oss/cube-ui
 
+## 0.5.0
+
+### Minor Changes
+
+- 51e6b20: Add `CubePieChart`: a pie chart (Chart.js) with a legend that shows each item's share of the total. It follows `CubeColumnChart`: generic `data` (`{ id, label, value }`), theme colors read from `--cube-color-chart-1` … `chart-24`, hover dims the other slices, `onSliceClick` / `onSliceHover` / `onEmptyHover` / `tooltipCallbackFn`, a skeleton, and a "No Data" state. Test IDs: the chart, `-item` and `-value` per legend item (with `data-key`, the item's id), and `-empty`.
+- ade857e: `CubeOverflowMenu`: follow the simplified menu design. **Breaking** for `CubeOverflowMenu.Item`.
+  - `CubeOverflowMenu.Item` takes any `leading` / `trailing` content instead of a `type`. Several elements in a fragment sit in a row.
+  - Clicking an item with `onClick` runs it and closes the menu. An item without `onClick` keeps the menu open, so a `CubeToggle` in it can be switched again.
+  - New `isSelected` renders the title in semibold.
+  - New `CubeOverflowMenu.CheckMark` for `leading`: unchecked, it stays invisible but keeps its space, so titles line up.
+  - New `footer` on `CubeOverflowMenu` stays pinned below the list. The menu is now at most 442px tall, and the list scrolls inside it.
+  - New `CubeOverflowMenu.Skeleton` stands in for one item while it loads (`hasSubText`, `hasLeading`, `hasTrailing`), next to real titles and dividers.
+  - Items match the new design: 24px side padding, a 13px title, and a height set by their content (32px, or 49px with subtext).
+
+  Removed from `CubeOverflowMenu.Item`, with their replacements:
+
+  | Removed                                         | Use instead                                                                                                                       |
+  | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+  | `type="plain"`                                  | no `type`                                                                                                                         |
+  | `type="check-mark"` + `isChecked`               | `leading={<CubeOverflowMenu.CheckMark checked={isChecked} />}`                                                                    |
+  | `type="menu-icon"` + `MenuIcon`                 | `leading={<MenuIcon className="icon-md" />}`                                                                                      |
+  | `type="custom-leading-element"` + `element`     | `leading={element}`                                                                                                               |
+  | `type="trailing-icon"` + `TrailingIcon`         | `trailing={<TrailingIcon className="icon-md" />}`                                                                                 |
+  | `type="toggle"` + `checked` / `onCheckedChange` | `trailing={<CubeToggle checked={checked} aria-label={title} onCheckedChange={onCheckedChange} />}`, without `onClick` on the item |
+  | `boldTitle`                                     | `isSelected`                                                                                                                      |
+  | `CubeOverflowMenuItemType`                      | —                                                                                                                                 |
+
+  A `check-mark` item used to keep the menu open after a click; an item with `onClick` now closes it.
+
+- 408bcf1: `CubeDashboardPanel`: the error count is now part of the translation (`component.panel.error`: `{{count}} error`, zh-TW `{{count}} 個錯誤`), so each locale decides where the number goes. The rendered text is unchanged. If you override `component.panel.error` or `component.panel.error_other` with `addCubeUiTranslations`, include `{{count}}`, or the number disappears.
+
+### Patch Changes
+
+- 7208d46: `CubeColumnChart`: when the pointer leaves the chart, the bars and their labels return to full color and `onEmptyHover` is called. Before, the other bars stayed dimmed until the pointer came back, because Chart.js doesn't call `onHover` on leaving the canvas.
+- 524db8b: `CubeDropdown`: the gap between the label and the dropdown is now 4px at both sizes (was 8px at `md`, 6px at `sm`). The loading skeleton keeps the same gap, so the height doesn't change when loading ends.
+- f25fe65: zh-TW strings now use the terms proposed in the shared Bigstack glossary (Reset and Details are still `proposed` there, so they may change again):
+  - Date picker Reset button: 重置 → 重設.
+  - `component.table.rowDetails`: 詳細資料 → 詳細資訊. This is also the zh-TW accessible name (`aria-label`) of the table's row-details button; update tests that find it by name.
+  - `component.logConsole.copyDetails` tooltip: 點擊複製細節 → 點擊複製詳細資訊.
+  - Status reaction Failed: 失敗 → 已失敗, the same as the host status (status labels in the past participle start with 已).
+  - Status reaction Done: 完成 → 已完成, the same as the host Finished status.
+
+- 524db8b: `CubeInput`, `CubePasswordInput` and `CubeTextarea`: the gap between the label and the field is now 4px (was 6px). The help or error message stays 6px below the field, and the loading skeletons use the same gaps.
+
 ## 0.4.0
 
 ### Minor Changes
