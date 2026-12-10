@@ -1,4 +1,4 @@
-import { throttle } from 'lodash'
+import throttle from 'lodash/throttle.js'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 
 export type UseSegmentedBarWidth = {

@@ -1,5 +1,5 @@
 import dayjs, { type Dayjs } from 'dayjs'
-import { chunk } from 'lodash'
+import chunk from 'lodash/chunk.js'
 import type { CubeDatePickerDateStatus } from './cubeDatePickerTypes'
 
 export const formatDateRange = (

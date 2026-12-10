@@ -1,5 +1,5 @@
 import type { CustomThemeConfig } from 'tailwindcss/types/config'
-import defaultTheme from 'tailwindcss/defaultTheme'
+import defaultTheme from 'tailwindcss/defaultTheme.js'
 import type { FlattenedObjectKeys } from './utils/genericTypes'
 import { cubeAnimationKeyframes } from './utils/animationKeyframes'
 import { cubeAnimations } from './utils/animations'

@@ -1,4 +1,4 @@
-import { range } from 'lodash'
+import range from 'lodash/range.js'
 import { testIdOf } from '@utils/testId'
 import { CubeButton } from '../CubeButton/CubeButton'
 import { CubeSkeleton } from '../CubeSkeleton/CubeSkeleton'

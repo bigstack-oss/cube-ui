@@ -6,7 +6,7 @@ import {
   type MouseEventHandler,
   type ReactElement,
 } from 'react'
-import { isNil } from 'lodash'
+import isNil from 'lodash/isNil.js'
 import { MonochromeInformationCircle } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'

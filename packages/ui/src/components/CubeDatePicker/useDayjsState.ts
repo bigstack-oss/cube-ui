@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import dayjs, { type Dayjs } from 'dayjs'
-import zhTw from 'dayjs/locale/zh-tw'
+import zhTw from 'dayjs/locale/zh-tw.js'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 
 /**

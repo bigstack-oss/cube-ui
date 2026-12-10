@@ -1,4 +1,4 @@
-import { range } from 'lodash'
+import range from 'lodash/range.js'
 import { CubeSkeleton } from '../CubeSkeleton'
 
 export type CubeStepProcessSkeletonProps = {

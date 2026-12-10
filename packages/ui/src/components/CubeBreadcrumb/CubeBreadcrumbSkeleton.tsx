@@ -1,4 +1,4 @@
-import { range } from 'lodash'
+import range from 'lodash/range.js'
 import { CubeSkeleton } from '../CubeSkeleton'
 import { MAX_BREADCRUMB_ITEMS } from './cubeBreadcrumbUtils'
 

@@ -1,4 +1,4 @@
-import { omit } from 'lodash'
+import omit from 'lodash/omit.js'
 import { twMerge } from 'tailwind-merge'
 import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
 import type { CubeButtonProps } from './cubeButtonTypes'

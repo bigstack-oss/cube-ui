@@ -66,6 +66,9 @@ jobs:
       - name: Build UI Library
         run: pnpm build
 
+      - name: Check that the build loads in Node
+        run: pnpm --filter @bigstack-oss/cube-ui test:dist
+
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest

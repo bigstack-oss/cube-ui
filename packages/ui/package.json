@@ -5,7 +5,7 @@
   "version": "0.5.0",
   "description": "Cube UI Library",
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "style": "./dist/index.css",
   "types": "./dist/index.d.ts",
@@ -13,17 +13,17 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.mjs",
-      "require": "./dist/index.js"
+      "require": "./dist/index.cjs"
     },
     "./icons": {
       "types": "./dist/icons.d.ts",
       "import": "./dist/icons.mjs",
-      "require": "./dist/icons.js"
+      "require": "./dist/icons.cjs"
     },
     "./theme": {
       "types": "./dist/theme.d.ts",
       "import": "./dist/theme.mjs",
-      "require": "./dist/theme.js"
+      "require": "./dist/theme.cjs"
     },
     "./styles.css": "./dist/index.css"
   },
@@ -46,7 +46,8 @@
     "tsc": "tsc",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "test:dist": "node scripts/check-dist.ts"
   },
   "dependencies": {
     "@fontsource/inter": "catalog:",
@@ -108,7 +109,7 @@
     "esm"
   ],
   "outExtension": {
-    "cjs": ".js",
+    "cjs": ".cjs",
     "esm": ".mjs"
   },
   "publishConfig": {

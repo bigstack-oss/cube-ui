@@ -1,4 +1,4 @@
-import { upperFirst } from 'lodash'
+import upperFirst from 'lodash/upperFirst.js'
 import { twMerge } from 'tailwind-merge'
 import {
   MonochromeCheckmarkBold,

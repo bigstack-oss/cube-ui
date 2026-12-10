@@ -1,4 +1,4 @@
-import { isArray } from 'lodash'
+import isArray from 'lodash/isArray.js'
 import { twMerge } from 'tailwind-merge'
 import {
   MonochromeWarningAltFilled,

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { range } from 'lodash'
+import range from 'lodash/range.js'
 import { testIdOf } from '@utils/testId'
 import { CubeSegmentedBar } from '../CubeSegmentedBar/CubeSegmentedBar'
 import { CubeSegmentedBarSkeleton } from '../CubeSegmentedBar/CubeSegmentedBarSkeleton'

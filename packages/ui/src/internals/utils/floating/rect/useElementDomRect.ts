@@ -1,4 +1,4 @@
-import { debounce } from 'lodash'
+import debounce from 'lodash/debounce.js'
 import { type RefObject, useCallback, useEffect, useState } from 'react'
 
 const isRectEqual = (

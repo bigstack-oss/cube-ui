@@ -18,7 +18,7 @@ const config: Options = {
   external: ['react', 'react-dom'],
   treeshake: true,
   outExtension({ format }) {
-    return { js: format === 'cjs' ? '.js' : '.mjs' }
+    return { js: format === 'cjs' ? '.cjs' : '.mjs' }
   },
 }
 

@@ -1,4 +1,4 @@
-import { upperFirst } from 'lodash'
+import upperFirst from 'lodash/upperFirst.js'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { CubeTableInput } from '../CubeTableInput/CubeTableInput'
 import { input, inputLabel } from './cubeDatePickerStyles'

@@ -1,4 +1,4 @@
-import { clamp } from 'lodash'
+import clamp from 'lodash/clamp.js'
 import { CubeCollapsiblePanelLayoutContext } from './cubeCollapsiblePanelLayoutContext'
 import { CubeCollapsiblePanelLayoutLeftPanel } from './CubeCollapsiblePanelLayoutLeftPanel'
 import { CubeCollapsiblePanelLayoutRightPanel } from './CubeCollapsiblePanelLayoutRightPanel'

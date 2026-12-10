@@ -1,4 +1,4 @@
-import { clamp } from 'lodash'
+import clamp from 'lodash/clamp.js'
 import type { StrokeColorClass } from '@theme/tokens/cubeTheme'
 
 export const defaultPercentageFormatter = (value: number) => {
