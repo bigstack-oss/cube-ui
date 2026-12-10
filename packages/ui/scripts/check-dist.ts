@@ -2,12 +2,18 @@
 // consumer's test runner, SSR or Node script does. Bundlers resolve imports
 // that Node refuses (for example a subpath without its file extension in a
 // package that has no "exports" map), so only a plain Node load catches them.
-import { readFileSync } from 'node:fs'
+// It also checks that each format points to its own type declarations: in a
+// "type": "module" package, `.d.ts` describes ES modules, so `require` needs
+// `.d.cts` or TypeScript rejects the import in a CommonJS project.
+import { existsSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-type ExportTarget = string | { import?: string; require?: string }
+type FormatTarget = { types: string; default: string }
+type ExportTarget = string | { import?: FormatTarget; require?: FormatTarget }
+
+const expectedTypesExtension = { import: '.d.ts', require: '.d.cts' } as const
 
 const packageRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const { exports } = JSON.parse(
@@ -20,13 +26,20 @@ for (const [subpath, target] of Object.entries(exports)) {
   // String targets are stylesheets, not JavaScript.
   if (typeof target === 'string') continue
 
-  for (const [format, file] of [
+  for (const [format, entry] of [
     ['import', target.import],
     ['require', target.require],
   ] as const) {
-    if (!file) continue
-    const path = join(packageRoot, file)
+    if (!entry) continue
+    const path = join(packageRoot, entry.default)
+    const typesPath = join(packageRoot, entry.types)
     try {
+      if (!entry.types.endsWith(expectedTypesExtension[format])) {
+        throw new Error(
+          `types must be a ${expectedTypesExtension[format]} file, got ${entry.types}`,
+        )
+      }
+      if (!existsSync(typesPath)) throw new Error(`missing ${entry.types}`)
       if (format === 'import') await import(pathToFileURL(path).href)
       else requireCjs(path)
       // CLI status output, not debug logging.
