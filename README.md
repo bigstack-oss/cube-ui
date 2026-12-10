@@ -140,6 +140,8 @@ import { cubePreset } from '@bigstack-oss/cube-ui/theme'
 import '@bigstack-oss/cube-ui/styles.css'
 ```
 
+The stylesheet does not include font files; see [Fonts](#fonts).
+
 See `pnpm --filter @bigstack-oss/cube-ui build && pnpm --filter @bigstack-oss/cube-ui pack --dry-run` to inspect exactly what a published tarball would contain.
 
 ### 4. Publish
@@ -168,6 +170,34 @@ Each suite favors user-facing assertions (roles, labels, fired events) over impl
 Coverage (`vitest.config.ts`) excludes `src/icons/**`, `src/stories/**`, `src/internals/**`, and `src/theme/tokens/**` - generated code, Storybook-only helpers, and declarative design-token/Tailwind-preset definitions aren't meaningful to unit-test the same way component logic is, and including them just dilutes the reported percentage. `src/theme/CubeThemeProvider.tsx` (the actual runtime behavior in the theme module) stays covered.
 
 Every push/PR runs `.github/workflows/ci.yml`, which installs and runs `pnpm test`.
+
+## Fonts
+
+`@bigstack-oss/cube-ui` names its fonts in CSS but does not load them: the app loads the font files, so it decides how (bundled for an air-gapped appliance, self-hosted, or a CDN). Without them, text falls back to the system font. The components use these weights:
+
+| Font         | Weights            | Used by                                               |
+| ------------ | ------------------ | ----------------------------------------------------- |
+| Inter        | 400, 500, 600      | `primary-*` typography                                |
+| Urbanist     | 400, 500, 600, 800 | `secondary-*` typography                              |
+| Noto Sans TC | 400, 500, 600, 800 | Chinese text in both, so it needs the weights of both |
+
+With [Fontsource](https://fontsource.org), which bundles the files with the app, add `@fontsource/inter`, `@fontsource/urbanist` and `@fontsource/noto-sans-tc` to the app's dependencies and import the weights once at the app's entry point (the same list Storybook loads in `packages/ui/.storybook/preview.tsx`):
+
+```ts
+import '@fontsource/inter/400.css'
+import '@fontsource/inter/500.css'
+import '@fontsource/inter/600.css'
+import '@fontsource/urbanist/400.css'
+import '@fontsource/urbanist/500.css'
+import '@fontsource/urbanist/600.css'
+import '@fontsource/urbanist/800.css'
+import '@fontsource/noto-sans-tc/400.css'
+import '@fontsource/noto-sans-tc/500.css'
+import '@fontsource/noto-sans-tc/600.css'
+import '@fontsource/noto-sans-tc/800.css'
+```
+
+When a component starts using another weight, add it here and in `preview.tsx`.
 
 ## Internationalization
 
