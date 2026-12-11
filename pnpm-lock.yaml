@@ -99,8 +99,8 @@ importers:
   .:
     devDependencies:
       '@bigstack-oss/i18n-kit':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.0
+        version: 0.2.0
       '@changesets/cli':
         specifier: ^2.31.0
         version: 2.31.0(@types/node@25.9.1)
@@ -382,8 +382,8 @@ packages:
     resolution: {integrity: sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==}
     engines: {node: '>=18'}
 
-  '@bigstack-oss/i18n-kit@0.1.0':
-    resolution: {integrity: sha512-TMZnUYqlGMoah+4hR4knhJXH7paQWaIurdADLDLxDiMzQsRNC+YoNCScEbj5ZaF/CXRS9lkLcDkmq6UZKLQTJA==}
+  '@bigstack-oss/i18n-kit@0.2.0':
+    resolution: {integrity: sha512-5s9gk7ydJl+X9u6pe/obJ4LUvrOVRn/jm5rT1tLNM5+Vth9bR/oTWZxri/uMo0yxSxdr99R9X4AVJzREqTFt3g==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4590,7 +4590,7 @@ snapshots:
 
   '@bcoe/v8-coverage@1.0.2': {}
 
-  '@bigstack-oss/i18n-kit@0.1.0': {}
+  '@bigstack-oss/i18n-kit@0.2.0': {}
 
   '@bramus/specificity@2.4.2':
     dependencies:

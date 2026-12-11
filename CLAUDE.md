@@ -139,32 +139,44 @@ Every component needs a `Cube<Name>.test.tsx` using `@testing-library/react`, `@
 - the loading-skeleton swap, if the component has `isLoading`
 - one `jest-axe` "has no accessibility violations" test
 
-## i18n
-
 <!-- i18n-kit:agents -->
+
+## i18n
 
 Translations are checked by [`@bigstack-oss/i18n-kit`](https://github.com/bigstack-oss/i18n-kit).
 The locale JSON files listed in `i18n-kit.config.json` are the source of truth. There is no
 Google Sheet to update and no sync script to run.
 
 - Add or change a string in **en-US and zh-TW in the same change**. Never add a key to only one file.
-- Before writing any zh-TW text, run `npx i18n-kit lookup "<English text>"` from the repo root (the
-  folder with `i18n-kit.config.json`, so npx uses the installed version). It prints the glossary
-  terms to use, the words to keep in English, and how the same English is already translated here.
-  Reuse those translations; do not invent a new term.
+- Before writing any zh-TW text, run this from the folder with `i18n-kit.config.json`:
+  `npx --no-install i18n-kit lookup "<English text>"`
+  It runs the version the repo pins; never run a bare `npx i18n-kit`, which fetches an unrelated
+  npm package when none is installed. It prints the glossary terms to use, the words to keep in
+  English, and how the same English is already translated here. Reuse those translations; do not
+  invent a new term.
 - A product term the glossary does not have: use the closest existing translation, then list it under
   **Glossary candidates** in the PR description. Do not edit the glossary from a product repo.
 - Keep brands, services, units and acronyms in English (OpenStack, Ceph, vCPU, GiB, IP, ...).
 - Traditional Chinese (Taiwan) only. Put one half-width space between Chinese and Latin text or numbers.
+- Keep a measure word after a number: `{{count}} errors` → `{{count}} 個錯誤`. If the number is
+  rendered outside the string, the zh-TW is `個錯誤`; explain the `inconsistent-translation` warning.
 - Status labels: a past-participle status starts with 已 (Failed 已失敗, Stopped 已停止, Finished 已完成);
-  Success is 成功; ongoing states end in 中 (啟動中). In sentences, "Failed to create …" is 建立…失敗.
-- Keys follow `component.<name>[.<group>].<label>` (for example `component.datePicker.reset`,
-  `component.status.host.failed`). Plurals use the base key for one and `<key>_other` for the rest
-  (`component.panel.error` / `component.panel.error_other`); keep that style.
+  Success and Succeeded are 成功; ongoing states end in 中 (啟動中). This rule wins over an older
+  失敗 that `lookup` shows; explain the `inconsistent-translation` warning in the PR. In sentences,
+  "Failed to create …" is 建立…失敗.
+- Keys follow `page.context.label`. Plurals use `key_one` / `key_other` with `{{count}}`; if the file
+  already uses another plural style, keep it and explain the `key-naming` warning it causes.
   Keep every `{{placeholder}}` and `<tag>` from en-US in zh-TW.
-- Run `npx i18n-kit check` from the repo root before committing and fix every error. Explain any
-  warning you leave.
-  For a step-by-step guide, use the `i18n-add-key` skill.
+- Before committing, run this from the same folder, fix every error and explain any warning you
+leave: `npx --no-install i18n-kit check`.
+For a step-by-step guide, use the `i18n-add-key` skill.
+<!-- /i18n-kit:agents -->
+
+In this repo, keys follow `component.<name>[.<group>].<label>` (for example
+`component.datePicker.reset`, `component.status.host.failed`), and plurals use the base key for one and
+`<key>_other` for the rest (`component.panel.error` / `component.panel.error_other`); keep that style.
+After an i18n-kit upgrade, run `npx --no-install i18n-kit init` from the root, then
+`pnpm prettier:fix`: init updates the section above, and Prettier reformats it.
 
 ## Migration principles
 
