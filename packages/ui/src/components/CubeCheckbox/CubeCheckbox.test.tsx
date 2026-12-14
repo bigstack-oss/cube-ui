@@ -1,4 +1,4 @@
-import { createRef } from 'react'
+import { createRef, useState } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -55,6 +55,59 @@ describe('CubeCheckbox', () => {
     rerender(
       <CubeCheckbox label="Accept terms" checked={true} onChange={vi.fn()} />,
     )
+
+    expect(checkbox).toBeChecked()
+    expect(checkbox).not.toBePartiallyChecked()
+  })
+
+  it('is still partially checked after its loading skeleton', () => {
+    const { rerender } = render(
+      <CubeCheckbox
+        label="Accept terms"
+        checked={null}
+        onChange={vi.fn()}
+        isLoading
+      />,
+    )
+
+    rerender(
+      <CubeCheckbox label="Accept terms" checked={null} onChange={vi.fn()} />,
+    )
+
+    expect(
+      screen.getByRole('checkbox', { name: 'Accept terms' }),
+    ).toBePartiallyChecked()
+  })
+
+  it('stays partially checked when a click does not change a controlled null', async () => {
+    const user = userEvent.setup()
+    render(
+      <CubeCheckbox label="Accept terms" checked={null} onChange={vi.fn()} />,
+    )
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' })
+    await user.click(checkbox)
+
+    expect(checkbox).not.toBeChecked()
+    expect(checkbox).toBePartiallyChecked()
+  })
+
+  it('is fully checked when a click changes a controlled null to true', async () => {
+    const user = userEvent.setup()
+    const SelectAll = () => {
+      const [checked, setChecked] = useState<boolean | null>(null)
+      return (
+        <CubeCheckbox
+          label="Accept terms"
+          checked={checked}
+          onChange={(event) => setChecked(event.target.checked)}
+        />
+      )
+    }
+    render(<SelectAll />)
+
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' })
+    await user.click(checkbox)
 
     expect(checkbox).toBeChecked()
     expect(checkbox).not.toBePartiallyChecked()

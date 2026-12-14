@@ -48,11 +48,12 @@ export const CubeCheckbox = (props: CubeCheckboxProps) => {
   const isIndeterminate = effectiveChecked === null
 
   // `indeterminate` has no HTML attribute, only a DOM property, so it is set
-  // here. It reports the checkbox as partially checked ("mixed").
+  // here. It reports the checkbox as partially checked ("mixed"). It runs
+  // after every render: the input is remounted after the loading skeleton.
   const inputRef = useRef<HTMLInputElement | null>(null)
   useEffect(() => {
     if (inputRef.current) inputRef.current.indeterminate = isIndeterminate
-  }, [isIndeterminate])
+  })
 
   // Stable, so React does not detach and reattach the ref on every render.
   const setInputRef = useCallback(
@@ -68,6 +69,11 @@ export const CubeCheckbox = (props: CubeCheckboxProps) => {
       setUncontrolledChecked(event.target.checked)
     }
     onControlledCheckedChange?.(event)
+    // A click clears `indeterminate`. If the parent keeps `null`, nothing
+    // re-renders to set it again, so restore it here.
+    if (isControlled && controlledChecked === null) {
+      event.target.indeterminate = true
+    }
   }
 
   const renderIcon = () => {
