@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -42,14 +43,30 @@ describe('CubeCheckbox', () => {
     expect(checkbox).not.toBeChecked()
   })
 
-  it('renders as unchecked, not indeterminate, when checked is null', () => {
-    render(
+  it('is reported as partially checked when checked is null', () => {
+    const { rerender } = render(
       <CubeCheckbox label="Accept terms" checked={null} onChange={vi.fn()} />,
     )
 
-    expect(
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' })
+    expect(checkbox).not.toBeChecked()
+    expect(checkbox).toBePartiallyChecked()
+
+    rerender(
+      <CubeCheckbox label="Accept terms" checked={true} onChange={vi.fn()} />,
+    )
+
+    expect(checkbox).toBeChecked()
+    expect(checkbox).not.toBePartiallyChecked()
+  })
+
+  it('passes its ref to the input', () => {
+    const ref = createRef<HTMLInputElement>()
+    render(<CubeCheckbox label="Accept terms" ref={ref} />)
+
+    expect(ref.current).toBe(
       screen.getByRole('checkbox', { name: 'Accept terms' }),
-    ).not.toBeChecked()
+    )
   })
 
   it('does not call onChange when disabled', async () => {
@@ -74,6 +91,30 @@ describe('CubeCheckbox', () => {
     const { container } = render(<CubeCheckbox label="Accept terms" />)
 
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('CubeCheckbox keyboard', () => {
+  it('keeps its input in the tab order: visually hidden, not display: none', () => {
+    render(<CubeCheckbox label="Accept terms" />)
+
+    // jsdom applies no Tailwind CSS, so a `hidden` input would still pass
+    // the keyboard test below while a real browser skips it on Tab.
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' })
+    expect(checkbox).toHaveClass('sr-only')
+    expect(checkbox).not.toHaveClass('hidden')
+  })
+
+  it('is reached with Tab and toggled with Space', async () => {
+    const user = userEvent.setup()
+    render(<CubeCheckbox label="Accept terms" />)
+
+    await user.tab()
+    const checkbox = screen.getByRole('checkbox', { name: 'Accept terms' })
+    expect(checkbox).toHaveFocus()
+
+    await user.keyboard(' ')
+    expect(checkbox).toBeChecked()
   })
 })
 

@@ -1,4 +1,10 @@
-import { useState, type ChangeEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+} from 'react'
 import { twMerge } from 'tailwind-merge'
 import {
   MonochromeCheckbox as CheckboxUnselected,
@@ -40,6 +46,22 @@ export const CubeCheckbox = (props: CubeCheckboxProps) => {
     : uncontrolledChecked
 
   const isIndeterminate = effectiveChecked === null
+
+  // `indeterminate` has no HTML attribute, only a DOM property, so it is set
+  // here. It reports the checkbox as partially checked ("mixed").
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = isIndeterminate
+  }, [isIndeterminate])
+
+  // Stable, so React does not detach and reattach the ref on every render.
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node
+      if (ref) ref.current = node
+    },
+    [ref],
+  )
 
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (!isControlled) {
@@ -84,12 +106,12 @@ export const CubeCheckbox = (props: CubeCheckboxProps) => {
       <input
         {...restProps}
         id={id}
-        ref={ref}
+        ref={setInputRef}
         type="checkbox"
         checked={effectiveChecked ?? false}
         onChange={handleChange}
         disabled={disabled}
-        className="peer hidden"
+        className="peer sr-only"
       />
       {renderIcon()}
       {label && (

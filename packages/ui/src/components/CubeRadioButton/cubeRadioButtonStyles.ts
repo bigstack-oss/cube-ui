@@ -1,7 +1,8 @@
 import { cva } from 'class-variance-authority'
 
 export const container = cva(
-  'primary-body2 inline-flex w-fit cursor-pointer items-start gap-x-2',
+  // `relative` keeps the visually hidden input inside the label.
+  'primary-body2 relative inline-flex w-fit cursor-pointer items-start gap-x-2',
   {
     variants: {
       disabled: {
@@ -13,7 +14,8 @@ export const container = cva(
 
 export const iconWrap = cva(
   [
-    'shrink-0 p-0.5',
+    'shrink-0 rounded-full p-0.5',
+    'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-functional-hover-primary',
     'text-functional-border-darker transition-colors duration-100 peer-hover:text-functional-hover-primary',
   ],
   {

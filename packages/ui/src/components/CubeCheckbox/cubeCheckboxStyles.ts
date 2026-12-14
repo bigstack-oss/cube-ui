@@ -3,7 +3,8 @@ import type { ClassValue } from 'class-variance-authority/types'
 import type { CubeCheckboxColor } from './cubeCheckboxTypes'
 
 export const container = cva(
-  'inline-flex w-fit cursor-pointer items-start gap-x-2',
+  // `relative` keeps the visually hidden input inside the label.
+  'relative inline-flex w-fit cursor-pointer items-start gap-x-2',
   {
     variants: {
       labelSize: {
@@ -18,7 +19,11 @@ export const container = cva(
   },
 )
 
-export const iconWrap = cva('shrink-0 p-0.5 transition-colors duration-100', {
+// The input is visually hidden, so its keyboard focus is shown on the icon.
+const iconWrapBase =
+  'shrink-0 rounded-sm p-0.5 transition-colors duration-100 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-functional-hover-primary'
+
+export const iconWrap = cva(iconWrapBase, {
   variants: {
     color: {} as Record<CubeCheckboxColor, ClassValue>,
     isSelected: {

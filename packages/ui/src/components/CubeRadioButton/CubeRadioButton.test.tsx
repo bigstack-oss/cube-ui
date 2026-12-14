@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -62,6 +63,50 @@ describe('CubeRadioButton', () => {
     const { container } = render(<CubeRadioButton label="Option A" />)
 
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('CubeRadioButton keyboard', () => {
+  it('keeps its input in the tab order: visually hidden, not display: none', () => {
+    render(<CubeRadioButton label="Option A" />)
+
+    // jsdom applies no Tailwind CSS, so a `hidden` input would still pass
+    // the keyboard tests below while a real browser skips it on Tab.
+    const radio = screen.getByRole('radio', { name: 'Option A' })
+    expect(radio).toHaveClass('sr-only')
+    expect(radio).not.toHaveClass('hidden')
+  })
+
+  it('moves and selects with the arrow keys within a group that shares a name', async () => {
+    const user = userEvent.setup()
+    const PlanGroup = () => {
+      const [plan, setPlan] = useState('a')
+      return (
+        <>
+          <CubeRadioButton
+            label="Option A"
+            name="plan"
+            checked={plan === 'a'}
+            onChange={() => setPlan('a')}
+          />
+          <CubeRadioButton
+            label="Option B"
+            name="plan"
+            checked={plan === 'b'}
+            onChange={() => setPlan('b')}
+          />
+        </>
+      )
+    }
+    render(<PlanGroup />)
+
+    await user.tab()
+    expect(screen.getByRole('radio', { name: 'Option A' })).toHaveFocus()
+
+    await user.keyboard('{ArrowDown}')
+    const optionB = screen.getByRole('radio', { name: 'Option B' })
+    expect(optionB).toHaveFocus()
+    expect(optionB).toBeChecked()
   })
 })
 

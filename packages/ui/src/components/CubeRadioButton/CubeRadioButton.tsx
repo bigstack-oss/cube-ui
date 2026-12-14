@@ -89,7 +89,7 @@ export const CubeRadioButton = (props: CubeRadioButtonProps) => {
         checked={effectiveChecked ?? false}
         onChange={handleChange}
         disabled={disabled}
-        className="peer hidden"
+        className="peer sr-only"
       />
       {renderIcon()}
       <span className={twMerge(labelStyles({ disabled }))}>{label}</span>

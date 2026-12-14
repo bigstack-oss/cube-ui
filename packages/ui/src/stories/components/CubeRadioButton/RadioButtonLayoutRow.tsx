@@ -27,6 +27,7 @@ export const RadioButtonLayoutRow = (props: RadioButtonLayoutRowProps) => {
           <CubeRadioButton
             key={option.value}
             label={option.label}
+            name={`layout-${direction}`}
             value={option.value}
             checked={selectedValue === option.value}
             onChange={handleChange}
