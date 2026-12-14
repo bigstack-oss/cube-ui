@@ -168,15 +168,16 @@ Google Sheet to update and no sync script to run.
   already uses another plural style, keep it and explain the `key-naming` warning it causes.
   Keep every `{{placeholder}}` and `<tag>` from en-US in zh-TW.
 - Before committing, run this from the same folder, fix every error and explain any warning you
-leave: `npx --no-install i18n-kit check`.
-For a step-by-step guide, use the `i18n-add-key` skill.
+  leave: `npx --no-install i18n-kit check`.
+  For a step-by-step guide, use the `i18n-add-key` skill.
+
 <!-- /i18n-kit:agents -->
 
 In this repo, keys follow `component.<name>[.<group>].<label>` (for example
 `component.datePicker.reset`, `component.status.host.failed`), and plurals use the base key for one and
 `<key>_other` for the rest (`component.panel.error` / `component.panel.error_other`); keep that style.
-After an i18n-kit upgrade, run `npx --no-install i18n-kit init` from the root, then
-`pnpm prettier:fix`: init updates the section above, and Prettier reformats it.
+After an i18n-kit upgrade, run `npx --no-install i18n-kit init` from the root: it updates the
+section above in place.
 
 ## Migration principles
 
