@@ -29,12 +29,15 @@ export type CubeOverflowMenuProps = {
    */
   triggerElement: ReactElement<CubeOverflowMenuTriggerProps>
   /**
-   * The menu content. It scrolls once the menu reaches its maximum height.
+   * The menu content, made of `CubeOverflowMenu` parts. It scrolls once the menu
+   * reaches its maximum height. A menu cannot hold other controls, such as an
+   * input: the arrow keys do not reach them.
    */
   children: ReactNode
   /**
    * Content pinned below the scrolling list, after a divider, usually one
-   * `CubeOverflowMenu.Item` (for example, "See all events").
+   * `CubeOverflowMenu.Item` (for example, "See all events"). Use an item rather
+   * than a button, which the arrow keys do not reach.
    */
   footer?: ReactNode
 } & CubeTestIdProps
@@ -69,14 +72,16 @@ export type CubeOverflowMenuItemProps = {
   /**
    * Shown before the title, such as `CubeOverflowMenu.CheckMark` or an icon.
    * It inherits the item's text color, so an icon using `currentColor` greys
-   * out with a disabled item. It is for show only: it cannot be clicked, and
-   * screen readers skip it.
+   * out with a disabled item. It is for show only: it cannot be clicked or
+   * hovered, so a tooltip in it does not open, and screen readers skip it. Put
+   * an explanation in `subText`.
    */
   leading?: ReactNode
   /**
    * Shown after the title, such as an action icon or a `CubeToggle`. Several
    * elements, in a fragment, sit in a row. It is for show only: it cannot be
-   * clicked, and screen readers skip it. For a toggle, the whole item is the
+   * clicked or hovered, so a tooltip in it does not open, and screen readers
+   * skip it. Put an explanation in `subText`. For a toggle, the whole item is the
    * switch: set `isSelected`, `onClick` and `closeOnClick={false}`.
    */
   trailing?: ReactNode

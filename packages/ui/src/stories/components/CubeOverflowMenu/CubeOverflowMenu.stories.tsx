@@ -136,13 +136,13 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     },
     children: {
       description:
-        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Group`, `CubeOverflowMenu.Title`, `CubeOverflowMenu.Divider` and `CubeOverflowMenu.Skeleton` elements. It scrolls once the menu is 442px tall.',
+        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Group`, `CubeOverflowMenu.Title`, `CubeOverflowMenu.Divider` and `CubeOverflowMenu.Skeleton` elements. It scrolls once the menu is 442px tall. A menu cannot hold other controls, such as an input: the arrow keys do not reach them.',
       table: { type: { summary: 'ReactNode' } },
       control: { disable: true },
     },
     footer: {
       description:
-        'Content pinned below the scrolling list, after a divider, usually one `CubeOverflowMenu.Item` (for example, "See all events").',
+        'Content pinned below the scrolling list, after a divider, usually one `CubeOverflowMenu.Item` (for example, "See all events"). Use an item rather than a button, which the arrow keys do not reach.',
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: footerOptions,
@@ -185,14 +185,14 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     },
     leading: {
       description:
-        "Content before the title, such as `CubeOverflowMenu.CheckMark` or an icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item. It is for show only: it cannot be clicked, and screen readers skip it.",
+        "Content before the title, such as `CubeOverflowMenu.CheckMark` or an icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item. It is for show only: it cannot be clicked or hovered, so a tooltip in it does not open, and screen readers skip it. Put an explanation in `subText`.",
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: leadingOptions,
     },
     trailing: {
       description:
-        'Content after the title, such as an action icon or a `CubeToggle`. Several elements, in a fragment, sit in a row. It is for show only: it cannot be clicked, and screen readers skip it. For a toggle, the whole item is the switch: set `isSelected`, `onClick` and `closeOnClick={false}`.',
+        'Content after the title, such as an action icon or a `CubeToggle`. Several elements, in a fragment, sit in a row. It is for show only: it cannot be clicked or hovered, so a tooltip in it does not open, and screen readers skip it. Put an explanation in `subText`. For a toggle, the whole item is the switch: set `isSelected`, `onClick` and `closeOnClick={false}`.',
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: trailingOptions,

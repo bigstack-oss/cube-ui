@@ -34,6 +34,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   const menuId = useId()
 
   const [isOpen, setIsOpen] = useState(false)
+  const isOpenRef = useRef(false)
   const isOpenedByKeyboard = useRef(false)
 
   const { anchorRef, elementRef, resolvedStyles } = useFloating({
@@ -56,6 +57,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   })
 
   useEffect(() => {
+    isOpenRef.current = isOpen
     if (!isOpen) return
 
     if (isOpenedByKeyboard.current) {
@@ -71,6 +73,13 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
     setIsOpen(true)
   }
 
+  const restoreFocus = useCallback(() => {
+    // The browser moves focus to <body> when the focused item is removed.
+    if (isOpenRef.current && document.activeElement === document.body) {
+      elementRef.current?.focus({ preventScroll: true })
+    }
+  }, [elementRef])
+
   const [loadingCount, setLoadingCount] = useState(0)
 
   const startLoading = useCallback(() => {
@@ -79,17 +88,20 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   }, [])
 
   const contextValue = useMemo(
-    () => ({ closeMenu, startLoading, testId }),
-    [closeMenu, startLoading, testId],
+    () => ({ closeMenu, restoreFocus, startLoading, testId }),
+    [closeMenu, restoreFocus, startLoading, testId],
   )
 
   useEffect(() => {
     const onOutsideClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement
-      const isAnchor = anchorRef.current?.contains(target)
-      const isMenu = elementRef.current?.contains(target)
+      // Where the click was when it happened: an item's onClick may have removed
+      // the clicked element by now.
+      const path = e.composedPath()
+      const isInside = [anchorRef.current, elementRef.current].some(
+        (element) => element && path.includes(element),
+      )
 
-      if (!isAnchor && !isMenu) {
+      if (!isInside) {
         setIsOpen(false)
       }
     }
@@ -127,7 +139,11 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
       if (e.key !== 'ArrowDown' || e.defaultPrevented) return
 
       e.preventDefault()
-      openMenu(true)
+      if (isOpen) {
+        focusFirstItem()
+      } else {
+        openMenu(true)
+      }
     },
   })
 

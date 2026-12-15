@@ -9,6 +9,7 @@ New: `CubeOverflowMenu.Group`, a title that names its items for screen readers, 
 What to check in your code:
 
 - `triggerElement` must be a `<button>` with a name. A custom component must pass all its props to its `<button>`.
-- `leading` and `trailing` content can no longer be clicked on its own, since a menu item cannot hold a control. For a `CubeToggle`, the whole item is now the switch: give the item `isSelected`, `onClick` and `closeOnClick={false}`.
+- `leading` and `trailing` content can no longer be clicked or hovered on its own, since a menu item cannot hold a control. A `CubeTooltip` there no longer opens; put the explanation in `subText`. For a `CubeToggle`, the whole item is now the switch: give the item `isSelected`, `onClick` and `closeOnClick={false}`.
+- `children` and `footer` should hold only `CubeOverflowMenu` parts. The arrow keys do not reach another control, such as a `CubeButton` in the footer, and Tab closes the menu; use an item instead.
 - `isSelected` now has no default. Set it to `true` or `false` on an item that can be selected, and leave it out for an action.
 - Tests find an item with `getByRole('menuitem', { name })`, or `menuitemcheckbox` when it has `isSelected`.

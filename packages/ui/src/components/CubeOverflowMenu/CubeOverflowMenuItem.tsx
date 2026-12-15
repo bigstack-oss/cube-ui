@@ -1,4 +1,4 @@
-import { useContext, useId } from 'react'
+import { useContext, useEffect, useId } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
@@ -28,7 +28,11 @@ export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
   const titleId = useId()
   const subTextId = useId()
 
-  const { closeMenu, testId } = useContext(CubeOverflowMenuContext)
+  const { closeMenu, restoreFocus, testId } = useContext(
+    CubeOverflowMenuContext,
+  )
+
+  useEffect(() => restoreFocus, [restoreFocus])
 
   const itemTestId = testIdOf(testId, 'item')
   // The title identifies the item unless the consumer passes its own key.

@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
 } from 'react'
+import { flushSync } from 'react-dom'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
@@ -1033,5 +1034,169 @@ describe('CubeOverflowMenu with a modal', () => {
 
     await user.keyboard('{Escape}')
     expect(onCloseClick).toHaveBeenCalledOnce()
+  })
+})
+
+describe('CubeOverflowMenu keyboard in unusual states', () => {
+  const getTrigger = () => screen.getByRole('button', { name: 'Open menu' })
+  const openWithKeyboard = async (user: ReturnType<typeof userEvent.setup>) => {
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+  }
+
+  it.each(['Enter', ' ', 'Escape'])(
+    'ignores "%s" while it is still held after closing the menu',
+    async (key) => {
+      const user = userEvent.setup()
+      const onWindowKeyDown = vi.fn()
+      renderMenu(<CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />)
+      await openWithKeyboard(user)
+      fireEvent.keyDown(screen.getByRole('menuitem'), { key })
+      expect(getTrigger()).toHaveFocus()
+
+      // The repeat lands on the trigger: the browser would click it, and a
+      // modal around it would see Esc.
+      window.addEventListener('keydown', onWindowKeyDown)
+      const held = fireEvent.keyDown(getTrigger(), { key, repeat: true })
+      expect(held).toBe(false)
+      expect(onWindowKeyDown).not.toHaveBeenCalled()
+
+      // Once released, the key works again, held or not.
+      fireEvent.keyUp(getTrigger(), { key })
+      expect(fireEvent.keyDown(getTrigger(), { key })).toBe(true)
+      expect(fireEvent.keyDown(getTrigger(), { key, repeat: true })).toBe(true)
+      expect(onWindowKeyDown).toHaveBeenCalledTimes(2)
+      window.removeEventListener('keydown', onWindowKeyDown)
+    },
+  )
+
+  it('ends the wait at a new key press, even without a key up', async () => {
+    const user = userEvent.setup()
+    renderMenu(<CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />)
+    await openWithKeyboard(user)
+    fireEvent.keyDown(screen.getByRole('menuitem'), { key: 'Enter' })
+
+    expect(fireEvent.keyDown(getTrigger(), { key: 'Enter' })).toBe(true)
+    expect(
+      fireEvent.keyDown(getTrigger(), { key: 'Enter', repeat: true }),
+    ).toBe(true)
+  })
+
+  it('leaves the keys of a control that is not an item alone', async () => {
+    const user = userEvent.setup()
+    const onSeeAll = vi.fn()
+    render(
+      <CubeOverflowMenu
+        triggerElement={<button>Open menu</button>}
+        footer={<button onClick={onSeeAll}>See all</button>}
+      >
+        <input aria-label="Filter" />
+        <CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />
+      </CubeOverflowMenu>,
+    )
+    await user.click(getTrigger())
+
+    await user.type(screen.getByRole('textbox', { name: 'Filter' }), 'e d')
+    expect(screen.getByRole('textbox', { name: 'Filter' })).toHaveValue('e d')
+
+    screen.getByRole('button', { name: 'See all' }).focus()
+    await user.keyboard('{Enter}')
+    expect(onSeeAll).toHaveBeenCalledOnce()
+
+    await user.keyboard('{Escape}')
+    expect(isMenuOpen()).toBe(false)
+    expect(getTrigger()).toHaveFocus()
+  })
+
+  it('ignores keys from a modal rendered inside the menu', async () => {
+    const user = userEvent.setup()
+    renderMenu(
+      <>
+        <CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />
+        <CubeModal title="Edit" isOpen onCloseClick={vi.fn()}>
+          <input aria-label="Name" />
+        </CubeModal>
+      </>,
+    )
+    await user.click(getTrigger())
+    const name = screen.getByRole('textbox', { name: 'Name' })
+    name.focus()
+    fireEvent.keyDown(name, { key: 'Tab' })
+
+    expect(isMenuOpen()).toBe(true)
+    expect(name).toHaveFocus()
+  })
+
+  it('keeps the keyboard working when the focused item goes away', async () => {
+    const user = userEvent.setup()
+    const List = () => {
+      const [titles, setTitles] = useState(['One', 'Two'])
+      return titles.map((title) => (
+        <CubeOverflowMenu.Item
+          key={title}
+          title={title}
+          closeOnClick={false}
+          onClick={() => setTitles((prev) => prev.filter((t) => t !== title))}
+        />
+      ))
+    }
+    renderMenu(<List />)
+    await openWithKeyboard(user)
+    await user.keyboard('{Enter}')
+
+    expect(screen.queryByText('One')).not.toBeInTheDocument()
+    expect(isMenuOpen()).toBe(true)
+    expect(screen.getByRole('menu')).toHaveFocus()
+
+    await user.keyboard('{ArrowDown}')
+    expect(screen.getByRole('menuitem', { name: 'Two' })).toHaveFocus()
+  })
+
+  it('does not take focus when an item goes away from a closed menu', async () => {
+    const menu = (titles: string[]) => (
+      <CubeOverflowMenu triggerElement={<button>Open menu</button>}>
+        {titles.map((title) => (
+          <CubeOverflowMenu.Item key={title} title={title} />
+        ))}
+      </CubeOverflowMenu>
+    )
+    const { rerender } = render(menu(['One', 'Two']))
+    rerender(menu(['Two']))
+
+    expect(document.body).toHaveFocus()
+  })
+
+  it('stays open when the clicked part of an item goes away', async () => {
+    const user = userEvent.setup()
+    const Switch = () => {
+      const [isOn, setIsOn] = useState(true)
+      return (
+        <CubeOverflowMenu.Item
+          title="Alerts"
+          subText={isOn ? 'Enabled for all' : undefined}
+          isSelected={isOn}
+          closeOnClick={false}
+          // The browser renders between two listeners of one click; jsdom does
+          // not, so this makes it.
+          onClick={() => flushSync(() => setIsOn(false))}
+        />
+      )
+    }
+    renderMenu(<Switch />)
+    await user.click(getTrigger())
+    await user.click(screen.getByText('Enabled for all'))
+
+    expect(screen.queryByText('Enabled for all')).not.toBeInTheDocument()
+    expect(isMenuOpen()).toBe(true)
+  })
+
+  it('goes to the first item with Down when the menu is already open', async () => {
+    const user = userEvent.setup()
+    renderMenu(<CubeOverflowMenu.Item title="Edit" onClick={vi.fn()} />)
+    await user.click(getTrigger())
+    getTrigger().focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
   })
 })

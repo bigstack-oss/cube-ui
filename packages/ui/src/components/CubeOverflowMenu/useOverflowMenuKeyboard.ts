@@ -3,6 +3,7 @@ import {
   getNavigationIndex,
   getTypeaheadIndex,
 } from '@internals/utils/listNavigation'
+import { ignoreHeldKey } from '@internals/utils/ignoreHeldKey'
 
 const TYPEAHEAD_RESET_MS = 500
 
@@ -40,12 +41,15 @@ export const useOverflowMenuKeyboard = (
   }, [menuRef])
 
   const onMenuKeyDown = (e: KeyboardEvent<HTMLElement>) => {
-    const items = getItems(menuRef.current)
-    const currentIndex = items.findIndex((item) => item === e.target)
+    const menu = menuRef.current
+    const target = e.target as HTMLElement
+    // React also sends keys from a modal that an item renders in its own portal.
+    if (!menu?.contains(target)) return
 
     if (e.key === 'Escape') {
       // A modal around the trigger listens on window; only the menu closes.
       e.stopPropagation()
+      ignoreHeldKey(e.key)
       closeMenu()
       return
     }
@@ -56,6 +60,11 @@ export const useOverflowMenuKeyboard = (
       closeMenu()
       return
     }
+
+    const items = getItems(menu)
+    const currentIndex = items.indexOf(target)
+    // Any other control, such as an input, keeps its own keys.
+    if (currentIndex === -1 && target !== menu) return
 
     const nextIndex = getNavigationIndex(e.key, currentIndex, items.length)
     if (nextIndex !== undefined) {
@@ -72,7 +81,9 @@ export const useOverflowMenuKeyboard = (
     if (e.key === 'Enter' || (e.key === ' ' && !isTyping)) {
       e.preventDefault()
       // A held key must not run the item that focus just moved to.
-      if (!e.repeat) items[currentIndex]?.click()
+      if (e.repeat) return
+      ignoreHeldKey(e.key)
+      items[currentIndex]?.click()
       return
     }
 
