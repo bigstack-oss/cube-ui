@@ -85,6 +85,14 @@
 
   /* Component tokens (see componentTokens.css). */
 
+  /* CubeButton type="light": white text on the secondary background. */
+  --cube-color-button-light-text: var(--cube-color-scene-white);
+
+  /* CubeHyperlink color="secondary": the brand secondary color; hover is one
+     step lighter, like the date picker trigger. */
+  --cube-color-hyperlink-secondary: var(--cube-color-secondary-DEFAULT);
+  --cube-color-hyperlink-secondary-hover: var(--cube-color-secondary-400);
+
   /* CubeStatus type="neutral": border and text. */
   --cube-color-status-label-neutral: var(--cube-color-status-neutral);
 

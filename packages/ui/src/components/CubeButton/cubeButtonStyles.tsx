@@ -23,7 +23,10 @@ export const button = cva(
           'border border-status-negative bg-scene-white text-status-negative',
           'hover:bg-status-negative hover:text-scene-white',
         ],
-        light: ['bg-secondary text-dark-400', 'hover:bg-secondary-400'],
+        light: [
+          'bg-secondary text-button-light-text',
+          'hover:bg-secondary-400',
+        ],
       },
       size: {
         sm: 'secondary-body3 h-[26px] px-3 py-[5px]',

@@ -66,6 +66,37 @@ describe('theme palettes', () => {
     expect(tokens.get('cube-color-secondary-DEFAULT')).toBe('#ff9259')
   })
 
+  // CMP's design: white text on the orange Light button, and its brand
+  // secondary color on a secondary hyperlink.
+  it('cubeCMP gives the Light button white text', () => {
+    expect(
+      tokensOf(readTheme('cubeCMP')).get('cube-color-button-light-text'),
+    ).toBe('var(--cube-color-scene-white)')
+  })
+
+  it('cubeCMP gives a secondary hyperlink its secondary color', () => {
+    const tokens = tokensOf(readTheme('cubeCMP'))
+
+    expect(tokens.get('cube-color-hyperlink-secondary')).toBe(
+      'var(--cube-color-secondary-DEFAULT)',
+    )
+    expect(tokens.get('cube-color-hyperlink-secondary-hover')).toBe(
+      'var(--cube-color-secondary-400)',
+    )
+  })
+
+  it('keeps the CubeCOS Light button and secondary hyperlink colors', () => {
+    expect(componentTokens.get('cube-color-button-light-text')).toBe(
+      'var(--cube-color-dark-400)',
+    )
+    expect(componentTokens.get('cube-color-hyperlink-secondary')).toBe(
+      'var(--cube-color-functional-border-darker)',
+    )
+    expect(componentTokens.get('cube-color-hyperlink-secondary-hover')).toBe(
+      'var(--cube-color-functional-text-light)',
+    )
+  })
+
   it('defines scene-white as white in CubeCOS', () => {
     expect(cosTokens.get('cube-color-scene-white')).toBe('#ffffff')
   })

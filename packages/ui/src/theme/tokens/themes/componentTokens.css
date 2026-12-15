@@ -29,6 +29,15 @@
 
 :root,
 [data-cube-theme] {
+  /* CubeButton type="light": text. */
+  --cube-color-button-light-text: var(--cube-color-dark-400);
+
+  /* CubeHyperlink color="secondary": text (also when visited), and hover. */
+  --cube-color-hyperlink-secondary: var(--cube-color-functional-border-darker);
+  --cube-color-hyperlink-secondary-hover: var(
+    --cube-color-functional-text-light
+  );
+
   /* CubeStatus type="neutral": border and text. */
   --cube-color-status-label-neutral: var(--cube-color-primary-DEFAULT);
 

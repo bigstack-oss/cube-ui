@@ -173,3 +173,19 @@ describe('CubeHyperlink test IDs', () => {
     },
   )
 })
+
+describe('CubeHyperlink colors', () => {
+  // The colors are component tokens, so a theme (CubeCMP) can change them.
+  it('uses the secondary hyperlink tokens for color="secondary"', () => {
+    render(
+      <CubeHyperlink variant="text-only" color="secondary" href="#docs">
+        Docs
+      </CubeHyperlink>,
+    )
+
+    const link = screen.getByRole('link', { name: 'Docs' })
+    expect(link).toHaveClass('text-hyperlink-secondary')
+    expect(link).toHaveClass('hover:text-hyperlink-secondary-hover')
+    expect(link).toHaveClass('visited:text-hyperlink-secondary')
+  })
+})

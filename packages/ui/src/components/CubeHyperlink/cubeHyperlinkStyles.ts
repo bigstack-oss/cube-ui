@@ -11,9 +11,9 @@ export const hyperlink = cva(
           'visited:text-primary-700',
         ],
         secondary: [
-          'text-functional-border-darker',
-          'hover:text-functional-text-light',
-          'visited:text-functional-border-darker',
+          'text-hyperlink-secondary',
+          'hover:text-hyperlink-secondary-hover',
+          'visited:text-hyperlink-secondary',
         ],
       },
       size: {

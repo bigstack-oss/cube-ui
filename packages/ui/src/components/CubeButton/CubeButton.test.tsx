@@ -182,3 +182,14 @@ describe('CubeButton icon-only accessible name', () => {
     expect(screen.getAllByRole('button')).toHaveLength(3)
   })
 })
+
+describe('CubeButton colors', () => {
+  // The text color is a component token, so a theme (CubeCMP) can change it.
+  it('uses the Light button text token for type="light"', () => {
+    render(<CubeButton type="light">Light</CubeButton>)
+
+    expect(screen.getByRole('button', { name: 'Light' })).toHaveClass(
+      'text-button-light-text',
+    )
+  })
+})
