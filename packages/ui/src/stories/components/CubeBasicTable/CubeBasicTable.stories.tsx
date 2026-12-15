@@ -266,7 +266,7 @@ const meta: Meta<CubeBasicTableStoryArgs> = {
     },
     isSortable: {
       description:
-        'Makes the header a button with a sorting arrow (needs `property`). Clicking it, or pressing Enter or Space, cycles descending, ascending and unsorted; `aria-sort` on the header follows. The `label` goes inside the button, so it must not contain another control.',
+        'Makes the header a button with a sorting arrow (needs `property`). Clicking it, or pressing Enter or Space, cycles descending, ascending and unsorted; `aria-sort` on the header follows. With a `label` that is not text, only the arrow is the button, so the label can hold another control.',
       table: { type: { summary: 'boolean' } },
       control: 'boolean',
     },

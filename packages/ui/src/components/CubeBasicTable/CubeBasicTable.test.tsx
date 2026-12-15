@@ -1,7 +1,9 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { CubeUiLocaleProvider } from '@i18n/CubeUiLocaleProvider'
+import i18n from '@i18n/i18n'
+import { MonochromeSearch } from '@icons'
 import { CubeBasicTable, GetCubeBasicTable } from './CubeBasicTable'
 import type { CubeTableColumnSkeletonVariant } from './rendering/CubeTableColumn'
 import { cubeTableStyles } from './rendering/cubeTableStyles'
@@ -522,5 +524,68 @@ describe('CubeBasicTable keyboard and sort state', () => {
     await user.click(screen.getByRole('button', { name: 'Hostname' }))
 
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('CubeBasicTable sortable header with a label that is not text', () => {
+  // An earlier locale test leaves the shared i18n instance in zh-TW.
+  beforeEach(() => act(() => i18n.changeLanguage('en-US')))
+
+  it('keeps a control in the label out of the sort button', async () => {
+    const user = userEvent.setup()
+    const onHelp = vi.fn()
+    const { container } = render(
+      <NodeTable rows={nodes}>
+        <NodeTable.Column
+          label={
+            <>
+              Hostname
+              <button type="button" onClick={onHelp}>
+                Help
+              </button>
+            </>
+          }
+          property="hostname"
+          isSortable
+        />
+      </NodeTable>,
+    )
+    const header = screen.getByRole('columnheader', { name: 'Hostname Help' })
+
+    expect(container.querySelector('button button')).toBeNull()
+
+    await user.click(screen.getByRole('button', { name: 'Help' }))
+    expect(onHelp).toHaveBeenCalledOnce()
+    expect(getHostnames()).toEqual(['Dell02', 'Dell03', 'Dell01'])
+    expect(header).toHaveAttribute('aria-sort', 'none')
+
+    await user.tab()
+    expect(
+      screen.getByRole('button', { name: 'Sort Hostname Help' }),
+    ).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(getHostnames()).toEqual(['Dell03', 'Dell02', 'Dell01'])
+    expect(header).toHaveAttribute('aria-sort', 'descending')
+  })
+
+  it.each([
+    ['an icon', <MonochromeSearch key="icon" aria-hidden />],
+    ['an empty string', ''],
+    ['nothing', undefined],
+  ])('names the sort button when the label is %s', async (_, label) => {
+    const { container } = render(
+      <NodeTable rows={nodes}>
+        <NodeTable.Column label={label} property="hostname" isSortable />
+      </NodeTable>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Sort' })
+    // Without a label the arrow comes first: an empty item would add a gap.
+    expect(button.previousElementSibling === null).toBe(!label)
+    expect(
+      await axe(container, {
+        rules: { 'empty-table-header': { enabled: false } },
+      }),
+    ).toHaveNoViolations()
   })
 })

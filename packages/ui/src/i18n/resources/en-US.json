@@ -58,6 +58,7 @@
   "component.sideBar.dataCenterTime": "Data Center Time:",
   "component.table.noResult": "No Result",
   "component.table.rowDetails": "Row Details",
+  "component.table.sort": "Sort",
   "component.table.selectAllRows": "Select All Rows",
   "component.table.selectRow": "Select Row",
   "component.status.host.neutral": "Neutral",

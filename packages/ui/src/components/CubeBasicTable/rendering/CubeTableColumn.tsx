@@ -26,8 +26,8 @@ export type CubeTableColumnProps<
   emphasize?: ColumnEmphasizeProp<Row>
   fitContent?: boolean
   /**
-   * Makes the header a button that sorts by `property`. The `label` goes inside
-   * that button, so it must be text or an icon, not another control.
+   * Sorts by `property` from the header. A text `label` is part of the sort
+   * button; with any other `label`, only the arrow is the button.
    */
   isSortable?: boolean
   /**

@@ -58,6 +58,7 @@
   "component.sideBar.dataCenterTime": "資料中心時間：",
   "component.table.noResult": "無資料",
   "component.table.rowDetails": "詳細資訊",
+  "component.table.sort": "排序",
   "component.table.selectAllRows": "全選",
   "component.table.selectRow": "選取此列",
   "component.status.host.neutral": "中性",
