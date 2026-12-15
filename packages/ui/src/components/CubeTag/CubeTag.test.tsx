@@ -151,3 +151,42 @@ describe('CubeTag data-key without a test ID', () => {
     },
   )
 })
+
+describe('CubeTag keyboard', () => {
+  it('has a close button named after the tag, used with Enter and Space', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(
+      <CubeTag variant="filled" showCloseButton onClose={onClose}>
+        Closable
+      </CubeTag>,
+    )
+
+    const button = screen.getByRole('button', { name: 'Remove Closable' })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onClose).toHaveBeenCalledTimes(2)
+  })
+
+  it('names the close button "Remove Tag" when the tag has no text', () => {
+    render(<CubeTag variant="filled" showCloseButton onClose={vi.fn()} />)
+
+    expect(
+      screen.getByRole('button', { name: 'Remove Tag' }),
+    ).toBeInTheDocument()
+  })
+
+  it('disables the close button when the tag is disabled', () => {
+    render(
+      <CubeTag variant="filled" showCloseButton onClose={vi.fn()} disabled>
+        Closable
+      </CubeTag>,
+    )
+
+    expect(
+      screen.getByRole('button', { name: 'Remove Closable' }),
+    ).toBeDisabled()
+  })
+})

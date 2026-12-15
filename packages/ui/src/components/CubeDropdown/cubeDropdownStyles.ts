@@ -216,13 +216,15 @@ export const triggerCount = cva('primary-body3', {
   ],
 })
 
-export const triggerClearButton = cva('icon-md text-functional-text-light', {
-  variants: {
-    disabled: {
-      true: 'hidden',
-    },
-  },
-})
+// The trigger button covers the whole box (`after:inset-0`), so a click
+// anywhere opens the menu; the clear button sits above it.
+export const triggerButton = cva(
+  "flex min-w-0 flex-1 items-center gap-x-3 text-left after:absolute after:inset-0 after:rounded-[5px] after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-functional-hover-primary",
+)
+
+export const triggerClearWrap = cva('relative z-[1] flex shrink-0 items-center')
+
+export const triggerClearButton = cva('icon-md text-functional-text-light')
 
 // ====================================
 // Dropdown Menu Style

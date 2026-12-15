@@ -465,6 +465,8 @@ export const tag = cva(
   },
 )
 
+export const closeButtonWrap = cva('flex shrink-0 items-center')
+
 export const closeButton = cva('icon-xs', {
   variants: {
     disabled: {

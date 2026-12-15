@@ -459,3 +459,31 @@ describe('CubeDatePicker test IDs', () => {
     },
   )
 })
+
+describe('CubeDatePicker keyboard', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-25T12:00:00'))
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('changes the month with Enter and Space on named buttons', async () => {
+    const user = userEvent.setup()
+    render(<DatePickerExample />)
+
+    await user.click(getTrigger())
+    expect(getMonthTitle()).toHaveTextContent('November 2026')
+
+    screen.getByRole('button', { name: 'Next Month' }).focus()
+    await user.keyboard('{Enter}')
+    expect(getMonthTitle()).toHaveTextContent('December 2026')
+
+    screen.getByRole('button', { name: 'Previous Month' }).focus()
+    await user.keyboard(' ')
+    await user.keyboard(' ')
+    expect(getMonthTitle()).toHaveTextContent('October 2026')
+  })
+})

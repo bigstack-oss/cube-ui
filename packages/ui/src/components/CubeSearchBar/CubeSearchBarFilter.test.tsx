@@ -220,3 +220,33 @@ describe('CubeSearchBarFilter test IDs', () => {
     },
   )
 })
+
+describe('CubeSearchBarFilter keyboard', () => {
+  it('clears with an Enter on "Clear Search" and returns focus to the input', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter placeholder="Search" initialValue="app" />)
+
+    const input = screen.getByRole('textbox')
+    screen.getByRole('button', { name: 'Clear Search' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(input).toHaveValue('')
+    expect(input).toHaveFocus()
+  })
+
+  it('clears with a Space on "Clear Search"', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter placeholder="Search" initialValue="app" />)
+
+    screen.getByRole('button', { name: 'Clear Search' }).focus()
+    await user.keyboard(' ')
+
+    expect(screen.getByRole('textbox')).toHaveValue('')
+  })
+
+  it('hides the search icon from assistive technology', () => {
+    render(<ControlledFilter placeholder="Search" />)
+
+    expect(document.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
+})

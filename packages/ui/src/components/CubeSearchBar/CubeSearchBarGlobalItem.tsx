@@ -1,8 +1,10 @@
 import { useContext } from 'react'
 import { MonochromeRecently, MonochromeXSmall } from '@icons'
+import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
 import {
+  clearButton,
   globalItem,
   globalItemClearIcon,
   globalItemContent,
@@ -14,6 +16,8 @@ export const CubeSearchBarGlobalItem = (
   props: CubeSearchBarGlobalItemProps,
 ) => {
   const { type, children, onClick, 'data-key': keyProp } = props
+
+  const { t } = useCubeUiTranslation()
 
   const optionTestId = testIdOf(
     useContext(CubeSearchBarTestIdContext),
@@ -30,14 +34,20 @@ export const CubeSearchBarGlobalItem = (
     const { onSuggestionClear } = props
 
     return (
-      <MonochromeXSmall
-        className={globalItemClearIcon()}
+      <button
+        type="button"
+        className={clearButton()}
+        aria-label={t('component.searchBar.global.removeSuggestion', {
+          suggestion: children,
+        })}
         data-testid={testIdOf(optionTestId, 'clear')}
         onClick={(e) => {
           e.stopPropagation()
           onSuggestionClear()
         }}
-      />
+      >
+        <MonochromeXSmall className={globalItemClearIcon()} aria-hidden />
+      </button>
     )
   }
 
@@ -51,7 +61,9 @@ export const CubeSearchBarGlobalItem = (
       onClick={onClick}
     >
       <div className={globalItemContent()}>
-        {isRecent && <MonochromeRecently className={globalItemIcon()} />}
+        {isRecent && (
+          <MonochromeRecently className={globalItemIcon()} aria-hidden />
+        )}
         {children}
       </div>
       {renderClearIcon()}

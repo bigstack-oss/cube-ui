@@ -29,7 +29,7 @@ export const CubeDatePickerTrigger = () => {
       className={trigger({ isSelected, isOpen, disabled })}
       data-testid={testId}
     >
-      <MonochromeCalendar className={triggerIcon()} />
+      <MonochromeCalendar className={triggerIcon()} aria-hidden />
       <span>
         {formatDateRange(start, end) ?? t('component.datePicker.time')}
       </span>

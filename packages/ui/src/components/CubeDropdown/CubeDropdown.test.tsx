@@ -270,9 +270,10 @@ describe('CubeDropdown', () => {
   it.each(cubeDropdownSizes)('applies the %s trigger size', (size) => {
     render(<RadioHarness size={size} />)
 
-    expect(screen.getByRole('button', { name: 'Choose' })).toHaveClass(
-      size === 'md' ? 'h-[38px]' : 'h-[34px]',
-    )
+    // The box is the trigger button's parent, which also holds the clear button.
+    expect(
+      screen.getByRole('button', { name: 'Choose' }).parentElement,
+    ).toHaveClass(size === 'md' ? 'h-[38px]' : 'h-[34px]')
   })
 
   it('toggles checkbox items and shows the selected count', async () => {
@@ -349,10 +350,7 @@ describe('CubeDropdown', () => {
       />,
     )
 
-    const trigger = screen.getByRole('button', { name: /Apple/ })
-    // The clear button is the first icon after the "(1)" count.
-    const clearButton = trigger.querySelector('svg')!
-    await user.click(clearButton)
+    await user.click(screen.getByRole('button', { name: 'Clear Selection' }))
 
     expect(onClearSelection).toHaveBeenCalledOnce()
     expect(screen.getByRole('button', { name: 'Choose' })).toBeInTheDocument()
@@ -535,4 +533,86 @@ describe('CubeDropdown test IDs', () => {
       expect(document.body.querySelector('[data-key]')).toBeNull()
     },
   )
+})
+
+describe('CubeDropdown keyboard', () => {
+  it('has a clear button outside the trigger button, used with Enter', async () => {
+    const user = userEvent.setup()
+    const onClearSelection = vi.fn()
+    render(
+      <CheckboxHarness
+        variant="withFilter"
+        initialSelected={[apple]}
+        onClearSelection={onClearSelection}
+      />,
+    )
+
+    const trigger = screen.getByRole('button', { name: /Apple/ })
+    const button = screen.getByRole('button', { name: 'Clear Selection' })
+    expect(trigger).not.toContainElement(button)
+
+    button.focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClearSelection).toHaveBeenCalledOnce()
+    expect(getMenu()).toHaveClass('invisible')
+  })
+
+  it('clears with Space', async () => {
+    const user = userEvent.setup()
+    const onClearSelection = vi.fn()
+    render(
+      <CheckboxHarness
+        variant="withFilter"
+        initialSelected={[apple]}
+        onClearSelection={onClearSelection}
+      />,
+    )
+
+    screen.getByRole('button', { name: 'Clear Selection' }).focus()
+    await user.keyboard(' ')
+
+    expect(onClearSelection).toHaveBeenCalledOnce()
+  })
+
+  it('keeps an open menu open when the clear button is clicked', async () => {
+    const user = userEvent.setup()
+    const onClearSelection = vi.fn()
+    render(
+      <CheckboxHarness
+        variant="withFilter"
+        initialSelected={[apple]}
+        onClearSelection={onClearSelection}
+      />,
+    )
+
+    await user.click(screen.getByRole('button', { name: /Apple/ }))
+    expect(getMenu()).not.toHaveClass('invisible')
+
+    await user.click(screen.getByRole('button', { name: 'Clear Selection' }))
+
+    expect(onClearSelection).toHaveBeenCalledOnce()
+    expect(getMenu()).not.toHaveClass('invisible')
+  })
+
+  it('shows no clear button when the dropdown is disabled', () => {
+    render(
+      <CheckboxHarness
+        variant="withFilter"
+        initialSelected={[apple]}
+        disabled
+      />,
+    )
+
+    expect(
+      screen.queryByRole('button', { name: 'Clear Selection' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('hides the chevron from assistive technology', () => {
+    render(<RadioHarness />)
+
+    const box = screen.getByRole('button', { name: 'Choose' }).parentElement!
+    expect(box.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
 })

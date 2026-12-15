@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import { CubeUploadTestIdContext } from './cubeUploadContext'
 import {
@@ -9,6 +10,7 @@ import {
 import {
   cancelButton,
   card,
+  errorCloseButton,
   file,
   fileName,
   fileStatusIcon,
@@ -19,6 +21,8 @@ import { twMerge } from 'tailwind-merge'
 
 export const CubeUploadFile = (props: CubeUploadFileProps) => {
   const { children, disabled = false, onCancel } = props
+
+  const { t } = useCubeUiTranslation()
 
   const fileTestId = testIdOf(useContext(CubeUploadTestIdContext), 'file')
 
@@ -32,12 +36,17 @@ export const CubeUploadFile = (props: CubeUploadFileProps) => {
         <StatusIcon className={fileStatusIcon({ disabled })} />
         <p className={fileText({ disabled })}>{children}</p>
       </div>
-      <MonochromeX
-        className={cancelButton({ disabled })}
-        data-testid={testIdOf(fileTestId, 'cancel')}
+      <button
+        type="button"
+        className={errorCloseButton()}
         // The legacy file called `onCancel` even while disabled.
-        onClick={disabled ? undefined : onCancel}
-      />
+        disabled={disabled}
+        aria-label={t('component.upload.removeFile', { fileName: children })}
+        data-testid={testIdOf(fileTestId, 'cancel')}
+        onClick={onCancel}
+      >
+        <MonochromeX className={cancelButton({ disabled })} aria-hidden />
+      </button>
     </div>
   )
 }

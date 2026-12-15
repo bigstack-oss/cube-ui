@@ -59,23 +59,27 @@ export const CubeDatePickerCalendar = () => {
   return (
     <div className={calendar()}>
       <div className={calendarHeader()}>
-        <div
+        <button
+          type="button"
           onClick={onPreviousMonthClick}
           className={monthButton()}
+          aria-label={t('component.datePicker.previousMonth')}
           data-testid={testIdOf(testId, 'prev')}
         >
-          <MonochromeChevronLeft className={monthIcon()} />
-        </div>
+          <MonochromeChevronLeft className={monthIcon()} aria-hidden />
+        </button>
         <div className={monthTitle()} data-testid={testIdOf(testId, 'month')}>
           {dayjs(currentMonth).format('MMMM YYYY')}
         </div>
-        <div
+        <button
+          type="button"
           onClick={onNextMonthClick}
           className={monthButton()}
+          aria-label={t('component.datePicker.nextMonth')}
           data-testid={testIdOf(testId, 'next')}
         >
-          <MonochromeChevronRight className={monthIcon()} />
-        </div>
+          <MonochromeChevronRight className={monthIcon()} aria-hidden />
+        </button>
       </div>
       <div className={weekdays()}>
         {weekTitles.map((title, index) => (

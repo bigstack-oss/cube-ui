@@ -1,8 +1,9 @@
 import { twMerge } from 'tailwind-merge'
 import { MonochromeX } from '@icons'
+import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import type { CubeTagProps } from './cubeTagTypes'
-import { closeButton, tag } from './cubeTagStyles'
+import { closeButton, closeButtonWrap, tag } from './cubeTagStyles'
 import { CubeTagSkeleton } from './CubeTagSkeleton'
 
 export const CubeTag = (props: CubeTagProps) => {
@@ -16,6 +17,8 @@ export const CubeTag = (props: CubeTagProps) => {
     'data-testid': testIdProp,
     'data-key': testKey,
   } = props
+
+  const { t } = useCubeUiTranslation()
 
   const testId = testIdProp || undefined
 
@@ -45,11 +48,20 @@ export const CubeTag = (props: CubeTagProps) => {
     }
 
     return (
-      <MonochromeX
-        className={closeButton({ disabled })}
+      <button
+        type="button"
+        className={closeButtonWrap()}
+        disabled={disabled}
+        aria-label={
+          children
+            ? t('component.tag.remove', { label: children })
+            : t('component.tag.removeTag')
+        }
         data-testid={testIdOf(testId, 'close')}
         onClick={onClose}
-      />
+      >
+        <MonochromeX className={closeButton({ disabled })} aria-hidden />
+      </button>
     )
   }
 

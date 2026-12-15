@@ -332,3 +332,39 @@ describe('CubeSearchBarGlobal test IDs', () => {
     },
   )
 })
+
+describe('CubeSearchBarGlobal keyboard', () => {
+  it('clears with an Enter on "Clear Search" and returns focus to the input', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal initialValue="node" withItems={false} />)
+
+    const input = screen.getByRole('textbox')
+    screen.getByRole('button', { name: 'Clear Search' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(input).toHaveValue('')
+    expect(input).toHaveFocus()
+  })
+
+  it('removes a recent suggestion with Enter and Space, without choosing it', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClick = vi.fn()
+    const onSuggestionClear = vi.fn()
+    render(
+      <ControlledGlobal
+        initialValue="node"
+        onSuggestionClick={onSuggestionClick}
+        onSuggestionClear={onSuggestionClear}
+      />,
+    )
+
+    const button = screen.getByRole('button', { name: 'Remove node-2' })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onSuggestionClear).toHaveBeenCalledTimes(2)
+    expect(onSuggestionClear).toHaveBeenCalledWith('node-2')
+    expect(onSuggestionClick).not.toHaveBeenCalled()
+  })
+})

@@ -100,3 +100,19 @@ describe('CubeToast', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CubeToast keyboard', () => {
+  it('has a close button named "Close", used with Enter and Space', async () => {
+    const user = userEvent.setup()
+    const onToastClose = vi.fn()
+    render(<CubeToast {...baseToast} onToastClose={onToastClose} />)
+
+    const button = screen.getByRole('button', { name: 'Close' })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onToastClose).toHaveBeenCalledTimes(2)
+    expect(onToastClose).toHaveBeenCalledWith('toast-1')
+  })
+})

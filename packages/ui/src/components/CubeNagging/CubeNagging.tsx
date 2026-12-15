@@ -5,6 +5,7 @@ import {
   MonochromeWarningFilled,
   MonochromeXSmall,
 } from '@icons'
+import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import { CubeHyperlink } from '../CubeHyperlink/CubeHyperlink'
 import type { SvgElement } from '../CubeIcon/cubeIconTypes'
@@ -17,11 +18,13 @@ const typeIcons: Record<CubeNaggingType, SvgElement> = {
   error: (
     <MonochromeWarningFilled
       className={twMerge(typeIconBaseClass, 'text-status-negative')}
+      aria-hidden
     />
   ),
   warning: (
     <MonochromeWarningAltFilled
       className={twMerge(typeIconBaseClass, 'text-status-warning')}
+      aria-hidden
     />
   ),
 }
@@ -37,6 +40,8 @@ export const CubeNagging = (props: CubeNaggingProps) => {
     link,
     'data-testid': testId,
   } = props
+
+  const { t } = useCubeUiTranslation()
 
   const isVariantSidebar = variant === 'sidebar'
 
@@ -90,11 +95,18 @@ export const CubeNagging = (props: CubeNaggingProps) => {
     }
 
     return (
-      <MonochromeXSmall
-        className="icon-md cursor-pointer text-functional-text"
+      <button
+        type="button"
+        className="flex shrink-0 items-center"
+        aria-label={t('component.nagging.close')}
         onClick={onClose}
         data-testid={testIdOf(testId, 'close')}
-      />
+      >
+        <MonochromeXSmall
+          className="icon-md cursor-pointer text-functional-text"
+          aria-hidden
+        />
+      </button>
     )
   }
 

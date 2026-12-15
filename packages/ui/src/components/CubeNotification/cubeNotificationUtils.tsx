@@ -3,9 +3,9 @@ import {
   MonochromeCheckmarkCircleFill,
   MonochromeWarningAltFilled,
   MonochromeWarningFilled,
-  MonochromeXSmall,
 } from '@icons'
 import { CubeHyperlink } from '../CubeHyperlink/CubeHyperlink'
+import { CubeNotificationCloseButton } from './CubeNotificationCloseButton'
 import type {
   CubeNotificationBaseProps,
   CubeNotificationType,
@@ -15,15 +15,24 @@ export const renderIcon = (type: CubeNotificationType) => {
   switch (type) {
     case 'positive':
       return (
-        <MonochromeCheckmarkCircleFill className="icon-md shrink-0 text-status-positive" />
+        <MonochromeCheckmarkCircleFill
+          className="icon-md shrink-0 text-status-positive"
+          aria-hidden
+        />
       )
     case 'warning':
       return (
-        <MonochromeWarningAltFilled className="icon-md shrink-0 text-status-warning" />
+        <MonochromeWarningAltFilled
+          className="icon-md shrink-0 text-status-warning"
+          aria-hidden
+        />
       )
     case 'error':
       return (
-        <MonochromeWarningFilled className="icon-md shrink-0 text-status-negative" />
+        <MonochromeWarningFilled
+          className="icon-md shrink-0 text-status-negative"
+          aria-hidden
+        />
       )
     default:
       return null
@@ -70,11 +79,5 @@ export const renderLink = (link?: CubeNotificationBaseProps['link']) => {
 }
 
 export const renderCloseButton = (handleClose: () => void, testId?: string) => {
-  return (
-    <MonochromeXSmall
-      className="icon-md shrink-0 cursor-pointer text-functional-text hover:text-functional-text-light"
-      data-testid={testId}
-      onClick={handleClose}
-    />
-  )
+  return <CubeNotificationCloseButton onClick={handleClose} testId={testId} />
 }

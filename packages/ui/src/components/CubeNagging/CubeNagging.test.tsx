@@ -237,3 +237,26 @@ describe('CubeNagging test IDs', () => {
     },
   )
 })
+
+describe('CubeNagging keyboard', () => {
+  it('has a close button named "Close", used with Enter and Space', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(
+      <CubeNagging
+        variant="top"
+        type="error"
+        title="Quota full"
+        description="Disk at 90%"
+        onClose={onClose}
+      />,
+    )
+
+    const button = screen.getByRole('button', { name: 'Close' })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onClose).toHaveBeenCalledTimes(2)
+  })
+})

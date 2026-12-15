@@ -1,4 +1,10 @@
-import { useCallback, useEffect, useState, type ComponentProps } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+} from 'react'
 import { createPortal } from 'react-dom'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeSearch, MonochromeXSmall } from '@icons'
@@ -6,9 +12,11 @@ import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { testIdOf } from '@utils/testId'
+import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
 import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
 import { CubeSearchBarGlobalItem } from './CubeSearchBarGlobalItem'
 import {
+  clearButton,
   clearIcon,
   dropdownMenu,
   globalInput,
@@ -45,6 +53,14 @@ export const CubeSearchBarGlobalInput = (
   } = props
 
   const [dropdownOpen, setDropdownOpen] = useState(false)
+
+  const localInputRef = useRef<HTMLInputElement | null>(null)
+
+  // After a clear, focus goes back to the input, not to the page.
+  const handleClearClick = () => {
+    onInputClear?.()
+    localInputRef.current?.focus()
+  }
 
   const hasInputValue = typeof value === 'string' && value.trim() !== ''
 
@@ -97,7 +113,10 @@ export const CubeSearchBarGlobalInput = (
         <input
           {...restProps}
           data-testid={testId}
-          ref={inputRef}
+          ref={(element) => {
+            assignRefValue(inputRef, element)
+            assignRefValue(localInputRef, element)
+          }}
           type="text"
           value={value ?? ''}
           onChange={onInputChange}
@@ -110,13 +129,17 @@ export const CubeSearchBarGlobalInput = (
         />
         <span className={inputIcons()}>
           {hasInputValue && (
-            <MonochromeXSmall
-              className={clearIcon()}
+            <button
+              type="button"
+              className={clearButton()}
+              aria-label={t('component.searchBar.clear')}
               data-testid={testIdOf(testId, 'clear')}
-              onClick={onInputClear}
-            />
+              onClick={handleClearClick}
+            >
+              <MonochromeXSmall className={clearIcon()} aria-hidden />
+            </button>
           )}
-          <MonochromeSearch className={searchIcon()} />
+          <MonochromeSearch className={searchIcon()} aria-hidden />
         </span>
       </div>
       {children &&

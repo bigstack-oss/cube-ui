@@ -41,7 +41,7 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
     setSearchValue(e.target.value)
   }
 
-  const floatingProps = useFloating<HTMLButtonElement, HTMLDivElement>({
+  const floatingProps = useFloating<HTMLDivElement, HTMLDivElement>({
     isOpen: dropdownOpen,
     placement: 'bottom-left',
     offsets: {

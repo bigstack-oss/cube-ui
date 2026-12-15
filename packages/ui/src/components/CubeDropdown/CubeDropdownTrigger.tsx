@@ -5,7 +5,9 @@ import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import { CubeDropdownContext } from './cubeDropdownContext'
 import {
+  triggerButton,
   triggerClearButton,
+  triggerClearWrap,
   triggerContainer,
   triggerCount,
   triggerIcon,
@@ -46,37 +48,46 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
   const renderSelectedItemCount = () => {
     if (type === 'radio' || !isSelected) return null
     return (
-      <p className={triggerCount({ variant, disabled })}>
+      <p className={twMerge(triggerCount({ variant, disabled }), 'shrink-0')}>
         {`(${selectedItems.length})`}
       </p>
     )
   }
 
   const renderClearButton = () => {
-    const handleClearClick = (e: MouseEvent<SVGSVGElement>) => {
+    const handleClearClick = (e: MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation()
       onClearSelection?.()
     }
 
-    if (type === 'checkbox' && variant === 'withFilter' && isSelected)
+    // A disabled dropdown shows no clear button, as before (its icon was hidden).
+    if (
+      type === 'checkbox' &&
+      variant === 'withFilter' &&
+      isSelected &&
+      !disabled
+    )
       return (
-        <MonochromeXSmall
-          className={twMerge(triggerClearButton({ disabled }))}
+        <button
+          type="button"
+          className={triggerClearWrap()}
+          aria-label={t('component.dropdown.clear')}
           data-testid={testIdOf(testId, 'clear')}
-          onClick={(e) => handleClearClick(e)}
-        />
+          onClick={handleClearClick}
+        >
+          <MonochromeXSmall className={triggerClearButton()} aria-hidden />
+        </button>
       )
 
     return null
   }
 
+  // The box is a <div>, so the clear button is not nested in the trigger
+  // button. Both are inside the anchor, so a clear does not count as an
+  // outside click.
   return (
-    <button
+    <div
       ref={floatingProps.anchorRef}
-      type="button"
-      disabled={disabled}
-      data-testid={testIdOf(testId, 'trigger')}
-      onClick={toggleDropdownOpen}
       className={twMerge(
         triggerContainer({
           size,
@@ -85,17 +96,25 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
           isSelected,
           disabled,
         }),
+        'relative gap-x-2',
         className,
       )}
     >
-      <span className="w-full truncate text-left">{displayText}</span>
-      <span className="flex shrink-0 items-center gap-2">
+      <button
+        type="button"
+        disabled={disabled}
+        data-testid={testIdOf(testId, 'trigger')}
+        onClick={toggleDropdownOpen}
+        className={triggerButton()}
+      >
+        <span className="w-full truncate">{displayText}</span>
         {renderSelectedItemCount()}
-        {renderClearButton()}
-        <MonochromeChevronDown
-          className={twMerge(triggerIcon({ dropdownOpen, disabled }))}
-        />
-      </span>
-    </button>
+      </button>
+      {renderClearButton()}
+      <MonochromeChevronDown
+        className={twMerge(triggerIcon({ dropdownOpen, disabled }))}
+        aria-hidden
+      />
+    </div>
   )
 }

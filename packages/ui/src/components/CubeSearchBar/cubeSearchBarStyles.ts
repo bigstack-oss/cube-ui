@@ -11,6 +11,8 @@ export const skeleton = cva('h-[34px] w-full', {
 
 export const inputIcons = cva('absolute right-4 flex items-center gap-[6px]')
 
+export const clearButton = cva('flex items-center')
+
 export const clearIcon = cva(
   'icon-md cursor-pointer text-functional-text-light',
 )

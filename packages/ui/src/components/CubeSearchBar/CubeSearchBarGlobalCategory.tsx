@@ -111,6 +111,7 @@ export const CubeSearchBarGlobalCategory = (
           </div>
           <MonochromeChevronDown
             className={categoryTriggerIcon({ isOpen: dropdownOpen })}
+            aria-hidden
           />
         </div>
       </div>

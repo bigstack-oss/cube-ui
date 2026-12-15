@@ -9,7 +9,7 @@ import type {
 } from './cubeDropdownTypes'
 
 export type CubeDropdownContextValue<Item> = {
-  floatingProps: UseFloating<HTMLButtonElement, HTMLDivElement>
+  floatingProps: UseFloating<HTMLDivElement, HTMLDivElement>
 
   dropdownOpen: boolean
   toggleDropdownOpen: () => void
@@ -35,7 +35,7 @@ export const CubeDropdownContext = createContext<
   CubeDropdownContextValue<unknown>
 >({
   floatingProps: undefined as unknown as UseFloating<
-    HTMLButtonElement,
+    HTMLDivElement,
     HTMLDivElement
   >,
   dropdownOpen: false,

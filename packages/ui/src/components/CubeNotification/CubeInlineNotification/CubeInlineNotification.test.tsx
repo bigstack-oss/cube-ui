@@ -172,3 +172,35 @@ describe('CubeInlineNotification test IDs', () => {
     },
   )
 })
+
+describe('CubeInlineNotification keyboard', () => {
+  it('has a close button named "Close", used with Enter', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(
+      <CubeInlineNotification onClose={onClose}>
+        Content
+      </CubeInlineNotification>,
+    )
+
+    screen.getByRole('button', { name: 'Close' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+
+  it('has a close button named "Close", used with Space', async () => {
+    const user = userEvent.setup()
+    const onClose = vi.fn()
+    render(
+      <CubeInlineNotification onClose={onClose}>
+        Content
+      </CubeInlineNotification>,
+    )
+
+    screen.getByRole('button', { name: 'Close' }).focus()
+    await user.keyboard(' ')
+
+    expect(onClose).toHaveBeenCalledOnce()
+  })
+})

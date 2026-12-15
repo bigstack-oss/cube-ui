@@ -22,7 +22,7 @@ export const CubeUploadError = (props: CubeUploadErrorProps) => {
 
   return (
     <div className={error()} data-testid={errorTestId}>
-      <MonochromeInformationCircle className={errorIcon()} />
+      <MonochromeInformationCircle className={errorIcon()} aria-hidden />
       <div className={twMerge('grow', truncatedText())}>{message}</div>
       <button
         type="button"

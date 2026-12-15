@@ -22,7 +22,10 @@ export const CubeDropdownFilter = () => {
         onChange={handleSearchValueChange}
         data-testid={testIdOf(testId, 'search')}
       />
-      <MonochromeSearch className={twMerge(filterIcon({ size, type }))} />
+      <MonochromeSearch
+        className={twMerge(filterIcon({ size, type }))}
+        aria-hidden
+      />
     </div>
   )
 }

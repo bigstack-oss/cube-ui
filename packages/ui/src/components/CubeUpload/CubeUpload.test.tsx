@@ -279,3 +279,51 @@ describe('CubeUpload test IDs', () => {
     },
   )
 })
+
+describe('CubeUpload keyboard', () => {
+  it('has a remove button named after the file, used with Enter and Space', async () => {
+    const user = userEvent.setup()
+    const onCancel = vi.fn()
+    render(<CubeUpload.File onCancel={onCancel}>script.sh</CubeUpload.File>)
+
+    const button = screen.getByRole('button', { name: 'Remove script.sh' })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onCancel).toHaveBeenCalledTimes(2)
+  })
+
+  it('disables the remove button when the file is disabled', () => {
+    render(
+      <CubeUpload.File onCancel={vi.fn()} disabled>
+        script.sh
+      </CubeUpload.File>,
+    )
+
+    expect(
+      screen.getByRole('button', { name: 'Remove script.sh' }),
+    ).toBeDisabled()
+  })
+
+  it('has a cancel button named after the uploading file, used with Enter and Space', async () => {
+    const user = userEvent.setup()
+    const onAbortClick = vi.fn()
+    render(
+      <CubeUpload.ProgressBar
+        fileName="script.sh"
+        progress={40}
+        onAbortClick={onAbortClick}
+      />,
+    )
+
+    const button = screen.getByRole('button', {
+      name: 'Cancel Upload of script.sh',
+    })
+    button.focus()
+    await user.keyboard('{Enter}')
+    await user.keyboard(' ')
+
+    expect(onAbortClick).toHaveBeenCalledTimes(2)
+  })
+})
