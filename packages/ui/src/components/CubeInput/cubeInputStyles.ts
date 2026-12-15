@@ -43,6 +43,18 @@ export const customIcon = cva('icon-md', {
   },
 })
 
+export const trailingSlot = cva(
+  'absolute right-0 flex h-4 shrink-0 -translate-x-4 items-center justify-center gap-2',
+  {
+    variants: {
+      // A button's focus ring is drawn outside its box; clipping would hide it.
+      hasButton: { true: '', false: 'overflow-hidden' },
+    },
+  },
+)
+
+export const trailingButton = cva('flex shrink-0 items-center rounded-sm')
+
 export const footer = cva('primary-body4', {
   variants: {
     isError: {

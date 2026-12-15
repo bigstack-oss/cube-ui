@@ -2,6 +2,7 @@ import { createRef } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { MonochromeSearch } from '@icons'
 import { CubeInput } from './CubeInput'
 
 describe('CubeInput', () => {
@@ -228,5 +229,69 @@ describe('CubeInput accessibility semantics', () => {
     expect(screen.getByLabelText('Email')).not.toHaveAttribute(
       'aria-describedby',
     )
+  })
+})
+
+describe('CubeInput trailing button', () => {
+  it('renders a named button with a hidden icon in the trailing slot', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    render(
+      <CubeInput
+        label="Search"
+        trailingButton={{
+          icon: <MonochromeSearch />,
+          label: 'Run Search',
+          onClick,
+          'data-testid': 'search-run',
+        }}
+      />,
+    )
+
+    const button = screen.getByRole('button', { name: 'Run Search' })
+    expect(button).toHaveAttribute('type', 'button')
+    expect(button).toHaveAttribute('data-testid', 'search-run')
+    expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(button.querySelector('svg')).toHaveClass('icon-md')
+
+    await user.click(button)
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it('pads the input for the button as it does for an icon', () => {
+    render(
+      <CubeInput
+        label="Search"
+        trailingButton={{
+          icon: <MonochromeSearch />,
+          label: 'Run Search',
+          onClick: () => {},
+        }}
+      />,
+    )
+
+    expect(screen.getByLabelText('Search')).toHaveClass('pr-8')
+  })
+
+  it('disables the button with the input', () => {
+    render(
+      <CubeInput
+        label="Search"
+        disabled
+        trailingButton={{
+          icon: <MonochromeSearch />,
+          label: 'Run Search',
+          onClick: () => {},
+        }}
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Run Search' })).toBeDisabled()
+  })
+
+  it('keeps a trailing icon decorative, not a button', () => {
+    render(<CubeInput label="Search" trailingIcon={<MonochromeSearch />} />)
+
+    expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })

@@ -58,7 +58,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     parts: [
       { suffix: 'help', element: 'the help message' },
       { suffix: 'error', element: 'the error message' },
-      { suffix: 'toggle', element: 'the show / hide icon' },
+      { suffix: 'toggle', element: 'the show / hide button' },
     ],
   },
   {

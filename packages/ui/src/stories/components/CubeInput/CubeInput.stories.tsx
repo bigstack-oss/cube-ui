@@ -11,6 +11,7 @@ import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLa
 import { SubHeading } from '@internals/components/SubHeading'
 import { CubeInput } from '@components/CubeInput/CubeInput'
 import { MonochromeSearch } from '@icons'
+import type { CubeInputTrailingButton } from '@components/CubeInput/CubeInput'
 import type { SvgElement } from '@components/CubeIcon'
 import { InputRow } from './InputRow'
 
@@ -37,6 +38,7 @@ type CubeInputStoryArgs = {
   disabled?: boolean
   isLoading?: boolean
   trailingIcon?: SvgElement
+  trailingButton?: CubeInputTrailingButton
 }
 
 const meta: Meta<CubeInputStoryArgs> = {
@@ -95,8 +97,21 @@ const meta: Meta<CubeInputStoryArgs> = {
       control: 'boolean',
     },
     trailingIcon: {
-      description: 'An icon rendered at the trailing edge of the input.',
+      description:
+        'A decorative icon rendered at the trailing edge of the input. It is not focusable; for a clickable icon use `trailingButton`.',
       table: { type: { summary: 'SvgElement' } },
+      control: { disable: true },
+    },
+    trailingButton: {
+      description:
+        "A button at the trailing edge, used instead of `trailingIcon` when the icon does something (Password Input's show / hide). The icon is styled like `trailingIcon` and hidden from screen readers; `label` is the button's accessible name, so say what it does. The button is disabled with the input.",
+      table: {
+        type: {
+          summary: 'CubeInputTrailingButton',
+          detail:
+            "{ icon: SvgElement; label: string; onClick: (event) => void; 'data-testid'?: string }",
+        },
+      },
       control: { disable: true },
     },
   },

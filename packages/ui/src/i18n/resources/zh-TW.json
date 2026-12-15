@@ -45,6 +45,8 @@
   "component.pagination.nextPage": "下一頁",
   "component.pagination.lastPage": "最後一頁",
   "component.pagination.pageNumber": "第 {{page}} 頁",
+  "component.passwordInput.show": "顯示密碼",
+  "component.passwordInput.hide": "隱藏密碼",
   "component.percentagePieChart.overThreshold": "超出限制",
   "component.percentagePieChart.used": "已使用",
   "component.searchBar.filter.search": "搜尋",

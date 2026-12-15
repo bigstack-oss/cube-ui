@@ -3,6 +3,7 @@ import {
   forwardRef,
   useId,
   type InputHTMLAttributes,
+  type MouseEvent,
 } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeWarningFilled } from '@icons'
@@ -14,7 +15,19 @@ import {
   footer,
   input,
   customIcon as customIconStyles,
+  trailingButton as trailingButtonStyles,
+  trailingSlot,
 } from './cubeInputStyles'
+
+/** A button in the input's trailing slot, such as a show / hide password toggle. */
+export type CubeInputTrailingButton = {
+  /** The icon shown; it is styled like `trailingIcon` and hidden from screen readers. */
+  icon: SvgElement
+  /** The button's accessible name; say what it does ("Show Password"). */
+  label: string
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void
+  'data-testid'?: string
+}
 
 export type CubeInputProps = InputHTMLAttributes<HTMLInputElement> & {
   /**
@@ -25,7 +38,10 @@ export type CubeInputProps = InputHTMLAttributes<HTMLInputElement> & {
   tooltip?: React.ReactNode
   helpMessage?: string
   errorMessage?: string | boolean
+  /** A decorative icon at the trailing edge. */
   trailingIcon?: SvgElement
+  /** A button at the trailing edge, used instead of `trailingIcon`. It is disabled with the input. */
+  trailingButton?: CubeInputTrailingButton
 } & CubeTestIdProps
 
 export const CubeInput = Object.assign(
@@ -39,6 +55,7 @@ export const CubeInput = Object.assign(
       helpMessage,
       errorMessage,
       trailingIcon,
+      trailingButton,
       disabled,
       ...restProps
     } = props
@@ -49,7 +66,7 @@ export const CubeInput = Object.assign(
 
     const isError = !!errorMessage && typeof errorMessage === 'string'
     const hasFooter = !!helpMessage || isError
-    const hasIcon = !!trailingIcon
+    const hasIcon = !!trailingIcon || !!trailingButton
     const describedBy =
       [restProps['aria-describedby'], hasFooter ? footerId : undefined]
         .filter(Boolean)
@@ -88,20 +105,40 @@ export const CubeInput = Object.assign(
         )
       })()
 
-      const customIcon = (() => {
-        if (!hasIcon) return null
-
-        return cloneElement(trailingIcon, {
+      const styleIcon = (icon: SvgElement) =>
+        cloneElement(icon, {
           className: twMerge(
-            trailingIcon.props.className,
+            icon.props.className,
             // Overrides icon size, color, and cursor style within the input.
             customIconStyles({ disabled }),
           ),
         })
+
+      const customIcon = (() => {
+        if (trailingButton) {
+          const { icon, label: buttonLabel, onClick } = trailingButton
+          return (
+            <button
+              type="button"
+              aria-label={buttonLabel}
+              aria-controls={inputId}
+              disabled={disabled}
+              onClick={onClick}
+              data-testid={trailingButton['data-testid'] || undefined}
+              className={trailingButtonStyles()}
+            >
+              {cloneElement(styleIcon(icon), { 'aria-hidden': true })}
+            </button>
+          )
+        }
+
+        if (!trailingIcon) return null
+
+        return styleIcon(trailingIcon)
       })()
 
       return (
-        <span className="absolute right-0 flex h-4 shrink-0 -translate-x-4 items-center justify-center gap-2 overflow-hidden">
+        <span className={trailingSlot({ hasButton: !!trailingButton })}>
           {errorIcon}
           {customIcon}
         </span>

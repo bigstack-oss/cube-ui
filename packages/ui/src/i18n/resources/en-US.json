@@ -45,6 +45,8 @@
   "component.pagination.nextPage": "Next page",
   "component.pagination.lastPage": "Last page",
   "component.pagination.pageNumber": "Page {{page}}",
+  "component.passwordInput.show": "Show Password",
+  "component.passwordInput.hide": "Hide Password",
   "component.percentagePieChart.overThreshold": "Over Limit",
   "component.percentagePieChart.used": "Used",
   "component.searchBar.filter.search": "Search",
