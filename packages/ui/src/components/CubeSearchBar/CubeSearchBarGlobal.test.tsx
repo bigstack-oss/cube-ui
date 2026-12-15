@@ -346,6 +346,55 @@ describe('CubeSearchBarGlobal keyboard', () => {
     expect(input).toHaveFocus()
   })
 
+  it('disables "Clear Search" when the search bar is disabled', () => {
+    render(
+      <CubeSearchBarGlobal
+        variant="regular"
+        value="node"
+        onChange={vi.fn()}
+        onInputClear={vi.fn()}
+        disabled
+      />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Clear Search' })).toBeDisabled()
+  })
+
+  it('keeps a callback ref attached while typing, and runs its cleanup', async () => {
+    const user = userEvent.setup()
+    const cleanup = vi.fn()
+    const ref = vi.fn(() => cleanup)
+    const Search = () => {
+      const [value, setValue] = useState('')
+      return (
+        <CubeSearchBarGlobal
+          variant="regular"
+          ref={ref}
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onInputClear={() => setValue('')}
+        />
+      )
+    }
+    const { unmount } = render(<Search />)
+
+    await user.type(screen.getByRole('textbox'), 'no')
+    expect(ref).toHaveBeenCalledOnce()
+
+    unmount()
+    expect(cleanup).toHaveBeenCalledOnce()
+  })
+
+  it('returns focus to the input after removing a recent suggestion', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal initialValue="node" />)
+
+    screen.getByRole('button', { name: 'Remove node-2' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('textbox')).toHaveFocus()
+  })
+
   it('removes a recent suggestion with Enter and Space, without choosing it', async () => {
     const user = userEvent.setup()
     const onSuggestionClick = vi.fn()
@@ -361,6 +410,8 @@ describe('CubeSearchBarGlobal keyboard', () => {
     const button = screen.getByRole('button', { name: 'Remove node-2' })
     button.focus()
     await user.keyboard('{Enter}')
+    // Focus is back on the input after a remove; focus the button again.
+    button.focus()
     await user.keyboard(' ')
 
     expect(onSuggestionClear).toHaveBeenCalledTimes(2)

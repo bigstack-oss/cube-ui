@@ -12,8 +12,11 @@ import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { testIdOf } from '@utils/testId'
-import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
-import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
+import { useMergedRef } from '@utils/useMergedRef'
+import {
+  CubeSearchBarFocusInputContext,
+  CubeSearchBarTestIdContext,
+} from './cubeSearchBarContext'
 import { CubeSearchBarGlobalItem } from './CubeSearchBarGlobalItem'
 import {
   clearButton,
@@ -55,11 +58,14 @@ export const CubeSearchBarGlobalInput = (
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
   const localInputRef = useRef<HTMLInputElement | null>(null)
+  const setInputRef = useMergedRef(inputRef, localInputRef)
+
+  const focusInput = useCallback(() => localInputRef.current?.focus(), [])
 
   // After a clear, focus goes back to the input, not to the page.
   const handleClearClick = () => {
     onInputClear?.()
-    localInputRef.current?.focus()
+    focusInput()
   }
 
   const hasInputValue = typeof value === 'string' && value.trim() !== ''
@@ -113,10 +119,7 @@ export const CubeSearchBarGlobalInput = (
         <input
           {...restProps}
           data-testid={testId}
-          ref={(element) => {
-            assignRefValue(inputRef, element)
-            assignRefValue(localInputRef, element)
-          }}
+          ref={setInputRef}
           type="text"
           value={value ?? ''}
           onChange={onInputChange}
@@ -133,6 +136,7 @@ export const CubeSearchBarGlobalInput = (
               type="button"
               className={clearButton()}
               aria-label={t('component.searchBar.clear')}
+              disabled={restProps.disabled}
               data-testid={testIdOf(testId, 'clear')}
               onClick={handleClearClick}
             >
@@ -151,7 +155,9 @@ export const CubeSearchBarGlobalInput = (
             data-testid={testIdOf(testId, 'menu')}
           >
             <CubeSearchBarTestIdContext.Provider value={testId}>
-              {children}
+              <CubeSearchBarFocusInputContext.Provider value={focusInput}>
+                {children}
+              </CubeSearchBarFocusInputContext.Provider>
             </CubeSearchBarTestIdContext.Provider>
           </div>,
           document.body,

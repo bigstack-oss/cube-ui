@@ -1,4 +1,9 @@
-import { type ButtonHTMLAttributes, type MouseEvent, useContext } from 'react'
+import {
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  useContext,
+  useRef,
+} from 'react'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeChevronDown, MonochromeXSmall } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
@@ -39,6 +44,8 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
 
   const { t } = useCubeUiTranslation()
 
+  const triggerRef = useRef<HTMLButtonElement>(null)
+
   const isSelected = selectedItems.length > 0
 
   const placeholderText = placeholder ?? t('component.dropdown.choose')
@@ -58,6 +65,8 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
     const handleClearClick = (e: MouseEvent<HTMLButtonElement>) => {
       e.stopPropagation()
       onClearSelection?.()
+      // The clear button goes away with the selection; keep focus on the trigger.
+      triggerRef.current?.focus()
     }
 
     // A disabled dropdown shows no clear button, as before (its icon was hidden).
@@ -101,6 +110,7 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
       )}
     >
       <button
+        ref={triggerRef}
         type="button"
         disabled={disabled}
         data-testid={testIdOf(testId, 'trigger')}

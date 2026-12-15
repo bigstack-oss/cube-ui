@@ -558,6 +558,22 @@ describe('CubeDropdown keyboard', () => {
     expect(getMenu()).toHaveClass('invisible')
   })
 
+  it('moves focus to the trigger after a clear, so the keyboard keeps its place', async () => {
+    const user = userEvent.setup()
+    render(
+      <CheckboxHarness
+        variant="withFilter"
+        initialSelected={[apple]}
+        onClearSelection={vi.fn()}
+      />,
+    )
+
+    screen.getByRole('button', { name: 'Clear Selection' }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('button', { name: 'Choose' })).toHaveFocus()
+  })
+
   it('clears with Space', async () => {
     const user = userEvent.setup()
     const onClearSelection = vi.fn()

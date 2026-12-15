@@ -244,6 +244,29 @@ describe('CubeSearchBarFilter keyboard', () => {
     expect(screen.getByRole('textbox')).toHaveValue('')
   })
 
+  it('disables "Clear Search" when the search bar is disabled', () => {
+    render(
+      <ControlledFilter placeholder="Search" initialValue="app" disabled />,
+    )
+
+    expect(screen.getByRole('button', { name: 'Clear Search' })).toBeDisabled()
+  })
+
+  it('keeps a callback ref attached while typing, and runs its cleanup', async () => {
+    const user = userEvent.setup()
+    const cleanup = vi.fn()
+    const ref = vi.fn(() => cleanup)
+    const { unmount } = render(
+      <ControlledFilter placeholder="Search" ref={ref} />,
+    )
+
+    await user.type(screen.getByRole('textbox'), 'ap')
+    expect(ref).toHaveBeenCalledOnce()
+
+    unmount()
+    expect(cleanup).toHaveBeenCalledOnce()
+  })
+
   it('hides the search icon from assistive technology', () => {
     render(<ControlledFilter placeholder="Search" />)
 

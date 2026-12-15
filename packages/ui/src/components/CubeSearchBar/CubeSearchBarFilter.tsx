@@ -5,7 +5,7 @@ import { MonochromeSearch, MonochromeXSmall } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { testIdOf } from '@utils/testId'
-import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
+import { useMergedRef } from '@utils/useMergedRef'
 import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
 import { CubeSearchBarFilterItem } from './CubeSearchBarFilterItem'
 import { CubeSearchBarSkeleton } from './CubeSearchBarSkeleton'
@@ -39,6 +39,7 @@ export const CubeSearchBarFilter = (props: CubeSearchBarFilterProps) => {
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
   const localInputRef = useRef<HTMLInputElement | null>(null)
+  const setInputRef = useMergedRef(inputRef, localInputRef)
 
   // After a clear, focus goes back to the input, not to the page.
   const handleClearClick = () => {
@@ -104,10 +105,7 @@ export const CubeSearchBarFilter = (props: CubeSearchBarFilterProps) => {
           {...restProps}
           data-testid={testId}
           id={inputId}
-          ref={(element) => {
-            assignRefValue(inputRef, element)
-            assignRefValue(localInputRef, element)
-          }}
+          ref={setInputRef}
           type="text"
           value={value}
           onChange={onInputChange}
@@ -121,6 +119,7 @@ export const CubeSearchBarFilter = (props: CubeSearchBarFilterProps) => {
               type="button"
               className={clearButton()}
               aria-label={t('component.searchBar.clear')}
+              disabled={restProps.disabled}
               data-testid={testIdOf(testId, 'clear')}
               onClick={handleClearClick}
             >

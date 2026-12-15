@@ -2,7 +2,10 @@ import { useContext } from 'react'
 import { MonochromeRecently, MonochromeXSmall } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
-import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
+import {
+  CubeSearchBarFocusInputContext,
+  CubeSearchBarTestIdContext,
+} from './cubeSearchBarContext'
 import {
   clearButton,
   globalItem,
@@ -18,6 +21,7 @@ export const CubeSearchBarGlobalItem = (
   const { type, children, onClick, 'data-key': keyProp } = props
 
   const { t } = useCubeUiTranslation()
+  const focusInput = useContext(CubeSearchBarFocusInputContext)
 
   const optionTestId = testIdOf(
     useContext(CubeSearchBarTestIdContext),
@@ -44,6 +48,7 @@ export const CubeSearchBarGlobalItem = (
         onClick={(e) => {
           e.stopPropagation()
           onSuggestionClear()
+          focusInput()
         }}
       >
         <MonochromeXSmall className={globalItemClearIcon()} aria-hidden />
