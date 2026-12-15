@@ -436,3 +436,91 @@ describe('CubeBasicTable test IDs', () => {
     },
   )
 })
+
+describe('CubeBasicTable keyboard and sort state', () => {
+  const renderSortable = () =>
+    render(
+      <NodeTable rows={nodes}>
+        <NodeTable.Column label="Hostname" property="hostname" isSortable />
+        <NodeTable.Column label="CPU" property="cpu" isSortable />
+        <NodeTable.Column label="Status" property="status" />
+      </NodeTable>,
+    )
+
+  const getHeader = (name: string) => screen.getByRole('columnheader', { name })
+
+  it('puts the label and a hidden arrow of a sortable header in one button', () => {
+    renderSortable()
+
+    const button = within(getHeader('Hostname')).getByRole('button', {
+      name: 'Hostname',
+    })
+    expect(button).toHaveAttribute('type', 'button')
+    expect(button.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+    expect(
+      within(getHeader('Status')).queryByRole('button'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('sorts with Enter and Space, keeping focus on the header button', async () => {
+    const user = userEvent.setup()
+    renderSortable()
+
+    await user.tab()
+    const button = screen.getByRole('button', { name: 'Hostname' })
+    expect(button).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(getHostnames()).toEqual(['Dell03', 'Dell02', 'Dell01'])
+    expect(getHeader('Hostname')).toHaveAttribute('aria-sort', 'descending')
+
+    await user.keyboard(' ')
+    expect(getHostnames()).toEqual(['Dell01', 'Dell02', 'Dell03'])
+    expect(getHeader('Hostname')).toHaveAttribute('aria-sort', 'ascending')
+
+    await user.keyboard('{Enter}')
+    expect(getHostnames()).toEqual(['Dell02', 'Dell03', 'Dell01'])
+    expect(getHeader('Hostname')).toHaveAttribute('aria-sort', 'none')
+    expect(button).toHaveFocus()
+  })
+
+  it('marks only the sorted column, and leaves other headers without aria-sort', async () => {
+    const user = userEvent.setup()
+    renderSortable()
+
+    expect(getHeader('Hostname')).toHaveAttribute('aria-sort', 'none')
+    expect(getHeader('CPU')).toHaveAttribute('aria-sort', 'none')
+    expect(getHeader('Status')).not.toHaveAttribute('aria-sort')
+
+    await user.click(screen.getByRole('button', { name: 'CPU' }))
+    expect(getHeader('Hostname')).toHaveAttribute('aria-sort', 'none')
+    expect(getHeader('CPU')).toHaveAttribute('aria-sort', 'descending')
+  })
+
+  // The documented way to make a clickable row work from the keyboard.
+  it('calls onRowClick from the keyboard through a button in the row', async () => {
+    const user = userEvent.setup()
+    const onRowClick = vi.fn()
+    render(
+      <NodeTable rows={nodes} onRowClick={onRowClick}>
+        <NodeTable.Column label="Hostname" property="hostname">
+          {(hostname) => <button type="button">{hostname}</button>}
+        </NodeTable.Column>
+      </NodeTable>,
+    )
+
+    await user.tab()
+    await user.keyboard('{Enter}')
+    expect(onRowClick).toHaveBeenCalledOnce()
+    expect(onRowClick).toHaveBeenCalledWith(nodes[0])
+  })
+
+  it('has no accessibility violations with a sorted column', async () => {
+    const user = userEvent.setup()
+    const { container } = renderSortable()
+
+    await user.click(screen.getByRole('button', { name: 'Hostname' }))
+
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

@@ -238,7 +238,8 @@ const meta: Meta<CubeBasicTableStoryArgs> = {
       control: { disable: true },
     },
     onRowClick: {
-      description: 'Called with the row when a body row is clicked.',
+      description:
+        "Called with the row when a body row is clicked. Rows are not Tab stops: for keyboard access, put a button or link in one of the row's cells. Its click (also from Enter) bubbles to the row, so do not call the same handler from it too.",
       table: { type: { summary: '(row: Row) => void' } },
       control: { disable: true },
     },
@@ -265,7 +266,7 @@ const meta: Meta<CubeBasicTableStoryArgs> = {
     },
     isSortable: {
       description:
-        'Shows a sorting arrow in the header (needs `property`). Clicking it cycles descending, ascending and unsorted.',
+        'Makes the header a button with a sorting arrow (needs `property`). Clicking it, or pressing Enter or Space, cycles descending, ascending and unsorted; `aria-sort` on the header follows. The `label` goes inside the button, so it must not contain another control.',
       table: { type: { summary: 'boolean' } },
       control: 'boolean',
     },

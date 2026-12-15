@@ -6,14 +6,13 @@ import type { SortDirection } from '../sorting/sortingUtils'
 
 export type SortingArrowProps = {
   direction: SortDirection
-  onClick: () => void
-  testId?: string
 }
 
 const arrow = cva(
   [
-    'icon-md cursor-pointer',
-    'text-functional-text-light hover:text-functional-hover-primary',
+    'icon-md',
+    // The header button around the arrow carries the hover.
+    'text-functional-text-light group-hover/sort:text-functional-hover-primary',
   ],
   {
     variants: {
@@ -28,8 +27,9 @@ const arrow = cva(
   },
 )
 
+/** Decorative: the header's button does the sorting and `aria-sort` states the order. */
 export const SortingArrow = (props: SortingArrowProps) => {
-  const { direction, onClick, testId } = props
+  const { direction } = props
 
   const Icon = !direction
     ? MonochromeArrowsSwitchVertical01
@@ -43,8 +43,7 @@ export const SortingArrow = (props: SortingArrowProps) => {
           isSelected: !!direction,
         }),
       )}
-      data-testid={testId}
-      onClick={onClick}
+      aria-hidden
     />
   )
 }

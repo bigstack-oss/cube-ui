@@ -24,6 +24,16 @@ export const tableTh = cva(
   },
 )
 
+const tableThContentClass = 'flex items-center gap-x-2 whitespace-nowrap'
+
+export const tableThContent = cva(tableThContentClass)
+
+export const tableThSortButton = cva([
+  tableThContentClass,
+  // The offset keeps the focus ring off the label's first letter.
+  'group/sort cursor-pointer rounded-sm outline-offset-2',
+])
+
 export const tableTd = cva(
   [
     'primary-body4 px-4 py-2.5 text-functional-text',

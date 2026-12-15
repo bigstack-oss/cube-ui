@@ -172,7 +172,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
       { suffix: 'sub-row', element: "each sub row, with its row's data-key" },
       { suffix: 'cell', element: 'each cell, with data-column' },
       { suffix: 'header', element: 'each column header, with data-column' },
-      { suffix: 'sort', element: 'the sort arrow of a sortable column' },
+      { suffix: 'sort', element: 'the sort button of a sortable column' },
       { suffix: 'empty', element: 'the "no result" row' },
     ],
   },

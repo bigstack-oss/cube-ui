@@ -38,6 +38,11 @@ export type CubeBasicTableProps<Row extends CubeTableRow> = PropsWithChildren<{
    */
   skeletonRowCount?: number
   rowClassName?: RowClassNameProp<Row>
+  /**
+   * Called with the row when it is clicked. The row itself is not a Tab stop:
+   * put a button or link in one of its cells for the keyboard. Its click
+   * bubbles to the row, so do not also call the same handler from it.
+   */
   onRowClick?: (row: Row) => void
   /**
    * The `data-key` of each row for UI tests, such as its name.

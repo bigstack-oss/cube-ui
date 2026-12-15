@@ -1,4 +1,4 @@
-import { render, renderHook, screen } from '@testing-library/react'
+import { render, renderHook, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { CubeUiLocaleProvider } from '@i18n/CubeUiLocaleProvider'
@@ -258,4 +258,44 @@ describe('CubeBatchActionTable test IDs', () => {
       expect(container.querySelector('[data-key]')).toBeNull()
     },
   )
+})
+
+describe('CubeBatchActionTable keyboard sort', () => {
+  it('sorts with Enter and Space and reports aria-sort', async () => {
+    const user = userEvent.setup()
+    render(
+      <TemplateTable
+        rows={templates}
+        selectedRowIds={[]}
+        onCheckChange={() => {}}
+        showHeaderCheckbox
+        onAllCheckChange={() => {}}
+      >
+        <TemplateTable.Column label="Template" property="name" isSortable />
+      </TemplateTable>,
+    )
+    const getNames = () =>
+      getBodyRows().map(
+        (row) => within(row).getAllByRole('cell')[1]?.textContent,
+      )
+    const header = screen.getByRole('columnheader', { name: 'Template' })
+
+    expect(screen.getAllByRole('columnheader')[0]).not.toHaveAttribute(
+      'aria-sort',
+    )
+    expect(header).toHaveAttribute('aria-sort', 'none')
+
+    // The header checkbox is the first Tab stop.
+    await user.tab()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Template' })).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+    expect(getNames()).toEqual(['User alert', 'Maintenance', 'Admin alert'])
+    expect(header).toHaveAttribute('aria-sort', 'descending')
+
+    await user.keyboard(' ')
+    expect(getNames()).toEqual(['Admin alert', 'Maintenance', 'User alert'])
+    expect(header).toHaveAttribute('aria-sort', 'ascending')
+  })
 })
