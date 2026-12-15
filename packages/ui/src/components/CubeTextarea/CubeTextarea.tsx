@@ -1,5 +1,6 @@
 import {
   useEffect,
+  useId,
   useState,
   type ChangeEvent,
   type DetailedHTMLProps,
@@ -28,7 +29,7 @@ export type CubeTextareaProps = DetailedHTMLProps<
 
 export const CubeTextarea = (props: CubeTextareaProps) => {
   const {
-    id: textareaId,
+    id: idProp,
     ref,
     className,
     disabled,
@@ -40,6 +41,21 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
     errorMessage,
     ...restProps
   } = props
+
+  const defaultId = useId()
+  const textareaId = idProp || defaultId
+  const countId = useId()
+  const errorId = useId()
+
+  const isError = !!errorMessage
+  // The error first, then the count; a description the consumer passes stays first.
+  const describedBy = [
+    restProps['aria-describedby'],
+    isError ? errorId : undefined,
+    countId,
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const [charCount, setCharCount] = useState(() =>
     calculateValueLength(valueProps),
@@ -74,7 +90,10 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
         >
           {label}
         </label>
-        <div className="secondary-body4 text-functional-text-light">
+        <div
+          id={countId}
+          className="secondary-body4 text-functional-text-light"
+        >
           {charCount.toLocaleString('en-US')}/
           {maxLength.toLocaleString('en-US')}
         </div>
@@ -84,6 +103,8 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
           {...restProps}
           data-testid={restProps['data-testid'] || undefined}
           id={textareaId}
+          aria-invalid={isError || restProps['aria-invalid']}
+          aria-describedby={describedBy}
           disabled={disabled}
           ref={(element) => {
             /**
@@ -101,10 +122,7 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
           onChange={handleChange}
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
-          className={twMerge(
-            textarea({ isError: !!errorMessage, disabled }),
-            className,
-          )}
+          className={twMerge(textarea({ isError, disabled }), className)}
           style={
             isFocused
               ? undefined
@@ -116,8 +134,9 @@ export const CubeTextarea = (props: CubeTextareaProps) => {
                 }
           }
         />
-        {errorMessage && (
+        {isError && (
           <p
+            id={errorId}
             className="primary-body4 text-status-negative"
             data-testid={testIdOf(restProps['data-testid'], 'error')}
           >

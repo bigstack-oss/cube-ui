@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import upperFirst from 'lodash/upperFirst.js'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { CubeTableInput } from '../CubeTableInput/CubeTableInput'
@@ -17,15 +18,20 @@ export const CubeDatePickerInput = (props: CubeDatePickerInputProps) => {
 
   const typeDisplay = t(`component.datePicker.${type}`)
 
+  const labelId = useId()
+
   return (
     <div className={input()}>
-      <p className={inputLabel()}>{upperFirst(typeDisplay)}</p>
+      <p id={labelId} className={inputLabel()}>
+        {upperFirst(typeDisplay)}
+      </p>
       <CubeTableInput
         type="text"
         value={value}
         placeholder={placeholder}
         hideErrorIcon={true}
         readOnly
+        aria-labelledby={labelId}
         data-testid={testId}
       />
     </div>

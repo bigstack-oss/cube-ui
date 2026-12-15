@@ -27,6 +27,9 @@ export type CubeDropdownContextValue<Item> = {
   searchValue?: string
   handleSearchValueChange?: (e: ChangeEvent<HTMLInputElement>) => void
 
+  /** The id of the visible label, when there is one; it names the trigger. */
+  labelId?: string
+
   /** The consumer's test ID; each part derives its own from it. */
   testId?: string
 }
@@ -52,6 +55,8 @@ export const CubeDropdownContext = createContext<
 
   searchValue: '',
   handleSearchValueChange: undefined,
+
+  labelId: undefined,
 
   testId: undefined,
 })

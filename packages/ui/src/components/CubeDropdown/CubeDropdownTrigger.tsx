@@ -2,6 +2,7 @@ import {
   type ButtonHTMLAttributes,
   type MouseEvent,
   useContext,
+  useId,
   useRef,
 } from 'react'
 import { twMerge } from 'tailwind-merge'
@@ -39,12 +40,15 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
     selectedItems,
     disabled,
     onClearSelection,
+    labelId,
     testId,
   } = useContext(CubeDropdownContext)
 
   const { t } = useCubeUiTranslation()
 
   const triggerRef = useRef<HTMLButtonElement>(null)
+
+  const triggerId = useId()
 
   const isSelected = selectedItems.length > 0
 
@@ -111,7 +115,10 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
     >
       <button
         ref={triggerRef}
+        id={triggerId}
         type="button"
+        // Named by the label, then its own text: "Fruit Banana".
+        aria-labelledby={labelId ? `${labelId} ${triggerId}` : undefined}
         disabled={disabled}
         data-testid={testIdOf(testId, 'trigger')}
         onClick={toggleDropdownOpen}

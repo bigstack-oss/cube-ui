@@ -338,6 +338,19 @@ describe('CubeDatePicker', () => {
   })
 })
 
+describe('CubeDatePicker accessible names', () => {
+  it('names the start and end inputs by their visible labels', async () => {
+    const user = userEvent.setup()
+    render(<DatePickerExample />)
+
+    await user.click(getTrigger())
+
+    const [start, end] = getInputs()
+    expect(start).toHaveAccessibleName('Start')
+    expect(end).toHaveAccessibleName('End')
+  })
+})
+
 describe('CubeDatePicker test IDs', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })

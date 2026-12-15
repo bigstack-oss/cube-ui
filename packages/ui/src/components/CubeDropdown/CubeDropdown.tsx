@@ -1,4 +1,10 @@
-import { type ChangeEvent, useCallback, useEffect, useState } from 'react'
+import {
+  type ChangeEvent,
+  useCallback,
+  useEffect,
+  useId,
+  useState,
+} from 'react'
 import { twMerge } from 'tailwind-merge'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { CubeDropdownTrigger } from './CubeDropdownTrigger'
@@ -28,6 +34,8 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
   const testId = testIdProp || undefined
 
   const optionalProps = getOptionalProps(props)
+
+  const labelId = useId()
 
   const [dropdownOpen, setDropdownOpen] = useState(false)
 
@@ -76,7 +84,11 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
 
   const renderLabel = () => {
     if (!label) return null
-    return <p className={twMerge(labelStyle())}>{label}</p>
+    return (
+      <p id={labelId} className={twMerge(labelStyle())}>
+        {label}
+      </p>
+    )
   }
 
   if (isLoading) {
@@ -107,6 +119,8 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
 
         searchValue,
         handleSearchValueChange,
+
+        labelId: label ? labelId : undefined,
 
         testId,
       }}

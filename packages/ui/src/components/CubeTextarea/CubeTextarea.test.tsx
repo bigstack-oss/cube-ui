@@ -33,10 +33,7 @@ const ControlledTextarea = (
 }
 
 describe('CubeTextarea', () => {
-  // The label is only linked to the textarea via a matching `id` — unlike
-  // `CubeInput`, this component has no `useId()` fallback, so callers must
-  // supply one for the label association (and axe checks) to hold.
-  it('associates the label with the textarea for accessibility when an id is provided', () => {
+  it('associates the label with the textarea when an id is provided', () => {
     render(<CubeTextarea id="bio" label="Bio" maxLength={100} />)
 
     expect(screen.getByLabelText('Bio', { exact: false })).toBeInTheDocument()
@@ -174,4 +171,68 @@ describe('CubeTextarea test IDs', () => {
       expect(container.querySelector('[data-testid]')).toBeNull()
     },
   )
+})
+
+describe('CubeTextarea accessibility semantics', () => {
+  it('is named by its label without a consumer id', () => {
+    render(<CubeTextarea label="Bio" maxLength={100} />)
+
+    expect(screen.getByRole('textbox', { name: 'Bio' })).toBeInTheDocument()
+  })
+
+  it('keeps the id the consumer passes', () => {
+    render(<CubeTextarea id="bio" label="Bio" maxLength={100} />)
+
+    expect(screen.getByRole('textbox', { name: 'Bio' })).toHaveAttribute(
+      'id',
+      'bio',
+    )
+  })
+
+  it('is valid and described by its character count without an error', () => {
+    render(<ControlledTextarea label="Bio" maxLength={100} defaultValue="Hi" />)
+
+    const textarea = screen.getByRole('textbox', { name: 'Bio' })
+    expect(textarea).toBeValid()
+    expect(textarea).toHaveAccessibleDescription('2/100')
+  })
+
+  it('marks the textarea invalid and describes it with the error, then the count', () => {
+    render(
+      <CubeTextarea
+        label="Bio"
+        maxLength={100}
+        errorMessage="Bio is required"
+      />,
+    )
+
+    const textarea = screen.getByRole('textbox', { name: 'Bio' })
+    expect(textarea).toBeInvalid()
+    expect(textarea).toHaveAccessibleDescription('Bio is required 0/100')
+  })
+
+  it('keeps a description the consumer passes', () => {
+    render(
+      <>
+        <p id="bio-hint">Tell us about yourself.</p>
+        <CubeTextarea label="Bio" maxLength={100} aria-describedby="bio-hint" />
+      </>,
+    )
+
+    expect(
+      screen.getByRole('textbox', { name: 'Bio' }),
+    ).toHaveAccessibleDescription('Tell us about yourself. 0/100')
+  })
+
+  it('has no accessibility violations without an id, with an error', async () => {
+    const { container } = render(
+      <CubeTextarea
+        label="Bio"
+        maxLength={100}
+        errorMessage="Bio is required"
+      />,
+    )
+
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

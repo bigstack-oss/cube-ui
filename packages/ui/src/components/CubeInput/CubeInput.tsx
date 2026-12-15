@@ -81,7 +81,10 @@ export const CubeInput = Object.assign(
         if (!isError) return null
 
         return (
-          <MonochromeWarningFilled className="icon-md text-status-negative" />
+          <MonochromeWarningFilled
+            className="icon-md text-status-negative"
+            aria-hidden
+          />
         )
       })()
 

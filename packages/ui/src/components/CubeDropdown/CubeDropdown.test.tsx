@@ -163,7 +163,7 @@ describe('CubeDropdown', () => {
 
     expect(screen.getByText('Fruit')).toBeInTheDocument()
     expect(
-      screen.getByRole('button', { name: 'Select an Item' }),
+      screen.getByRole('button', { name: 'Fruit Select an Item' }),
     ).toBeInTheDocument()
   })
 
@@ -361,6 +361,38 @@ describe('CubeDropdown', () => {
     const { container } = render(<CheckboxHarness label="Fruit" />)
 
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('CubeDropdown accessible name', () => {
+  it('names the trigger by its label, then the placeholder', () => {
+    render(<RadioHarness label="Fruit" />)
+
+    expect(
+      screen.getByRole('button', { name: 'Fruit Choose' }),
+    ).toBeInTheDocument()
+  })
+
+  it('names the trigger by its label, then the selected item', () => {
+    render(<RadioHarness label="Fruit" initialSelected={[banana]} />)
+
+    expect(
+      screen.getByRole('button', { name: 'Fruit Banana' }),
+    ).toBeInTheDocument()
+  })
+
+  it('names a checkbox trigger by its label, the selection, and the count', () => {
+    render(<CheckboxHarness label="Fruit" initialSelected={[apple, banana]} />)
+
+    expect(
+      screen.getByRole('button', { name: /^Fruit Apple, Banana ?\(2\)$/ }),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps the trigger named by its text without a label', () => {
+    render(<RadioHarness initialSelected={[banana]} />)
+
+    expect(screen.getByRole('button', { name: 'Banana' })).toBeInTheDocument()
   })
 })
 

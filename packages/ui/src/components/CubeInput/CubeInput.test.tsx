@@ -212,6 +212,16 @@ describe('CubeInput accessibility semantics', () => {
     )
   })
 
+  it('hides the decorative error icon from assistive technology', () => {
+    const { container } = render(
+      <CubeInput label="Email" errorMessage="Email is invalid" />,
+    )
+
+    const icons = container.querySelectorAll('svg')
+    expect(icons).toHaveLength(1)
+    expect(icons[0]).toHaveAttribute('aria-hidden', 'true')
+  })
+
   it('has no description without a message', () => {
     render(<CubeInput label="Email" />)
 
