@@ -10,7 +10,9 @@ const onItemClick = () => {}
  */
 export const UserOverflowMenu = () => {
   return (
-    <CubeOverflowMenu triggerElement={<OverflowMenuTrigger />}>
+    <CubeOverflowMenu
+      triggerElement={<OverflowMenuTrigger aria-label="User" />}
+    >
       <CubeOverflowMenu.Item title="Admin" subText="admin@example.com" />
       <CubeOverflowMenu.Divider />
       <CubeOverflowMenu.Item title="User Settings" onClick={onItemClick} />

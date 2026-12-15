@@ -15,7 +15,7 @@ const events = Array.from({ length: 10 }, (_, index) => ({
 export const NotificationOverflowMenu = () => {
   return (
     <CubeOverflowMenu
-      triggerElement={<OverflowMenuTrigger />}
+      triggerElement={<OverflowMenuTrigger aria-label="Notifications" />}
       footer={
         <CubeOverflowMenu.Item
           title="See all events"
@@ -24,18 +24,19 @@ export const NotificationOverflowMenu = () => {
         />
       }
     >
-      <CubeOverflowMenu.Title>Recent Events</CubeOverflowMenu.Title>
-      {events.map((event) => (
-        <CubeOverflowMenu.Item
-          key={event.id}
-          title={event.title}
-          subText={event.subText}
-          leading={
-            <MonochromeWarningAltFilled className="icon-md text-status-warning" />
-          }
-          onClick={onItemClick}
-        />
-      ))}
+      <CubeOverflowMenu.Group title="Recent Events">
+        {events.map((event) => (
+          <CubeOverflowMenu.Item
+            key={event.id}
+            title={event.title}
+            subText={event.subText}
+            leading={
+              <MonochromeWarningAltFilled className="icon-md text-status-warning" />
+            }
+            onClick={onItemClick}
+          />
+        ))}
+      </CubeOverflowMenu.Group>
     </CubeOverflowMenu>
   )
 }

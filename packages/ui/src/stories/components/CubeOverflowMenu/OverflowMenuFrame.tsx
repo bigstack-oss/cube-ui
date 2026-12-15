@@ -18,7 +18,12 @@ export const OverflowMenuFrame = (props: OverflowMenuFrameProps) => {
   const { children, footer } = props
 
   return (
-    <div className={twMerge(menu(), 'w-fit')}>
+    // The role its items need around them.
+    <div
+      role="menu"
+      aria-label="Menu preview"
+      className={twMerge(menu(), 'w-fit')}
+    >
       <div className={menuList()}>{children}</div>
       {footer && <div className={menuFooter()}>{footer}</div>}
     </div>

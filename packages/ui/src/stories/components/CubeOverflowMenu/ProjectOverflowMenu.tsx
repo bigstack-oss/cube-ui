@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { CubeOverflowMenu } from '@components/CubeOverflowMenu/CubeOverflowMenu'
 import { OverflowMenuTrigger } from './OverflowMenuTrigger'
 
@@ -14,23 +14,26 @@ export const ProjectOverflowMenu = () => {
   const [project, setProject] = useState('Project 1')
 
   return (
-    <CubeOverflowMenu triggerElement={<OverflowMenuTrigger />}>
+    <CubeOverflowMenu
+      triggerElement={<OverflowMenuTrigger aria-label="Project" />}
+    >
       {groups.map((group, index) => (
-        <div key={group.title}>
+        <Fragment key={group.title}>
           {index > 0 && <CubeOverflowMenu.Divider />}
-          <CubeOverflowMenu.Title>{group.title}</CubeOverflowMenu.Title>
-          {group.projects.map((value) => (
-            <CubeOverflowMenu.Item
-              key={value}
-              title={value}
-              isSelected={project === value}
-              leading={
-                <CubeOverflowMenu.CheckMark checked={project === value} />
-              }
-              onClick={() => setProject(value)}
-            />
-          ))}
-        </div>
+          <CubeOverflowMenu.Group title={group.title}>
+            {group.projects.map((value) => (
+              <CubeOverflowMenu.Item
+                key={value}
+                title={value}
+                isSelected={project === value}
+                leading={
+                  <CubeOverflowMenu.CheckMark checked={project === value} />
+                }
+                onClick={() => setProject(value)}
+              />
+            ))}
+          </CubeOverflowMenu.Group>
+        </Fragment>
       ))}
     </CubeOverflowMenu>
   )

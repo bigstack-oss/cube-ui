@@ -1,4 +1,6 @@
+import { useContext, useEffect } from 'react'
 import { CubeSkeleton } from '../CubeSkeleton/CubeSkeleton'
+import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
 import {
   itemLeading,
   itemText,
@@ -9,12 +11,16 @@ import type { CubeOverflowMenuSkeletonProps } from './cubeOverflowMenuTypes'
 
 /**
  * Stands in for one item while the menu content loads. Titles and dividers
- * around it stay real.
+ * around it stay real, and the menu is marked as busy for screen readers.
  */
 export const CubeOverflowMenuSkeleton = (
   props: CubeOverflowMenuSkeletonProps,
 ) => {
   const { hasSubText = false, hasLeading = false, hasTrailing = false } = props
+
+  const { startLoading } = useContext(CubeOverflowMenuContext)
+
+  useEffect(() => startLoading(), [startLoading])
 
   return (
     <div className={skeletonItem()}>

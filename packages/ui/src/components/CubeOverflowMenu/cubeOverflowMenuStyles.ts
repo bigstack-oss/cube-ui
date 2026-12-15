@@ -18,11 +18,17 @@ export const menuFooter = cva(
   'shrink-0 border-t border-functional-border-divider py-2',
 )
 
+export const menuTitle = cva(
+  'primary-body4 truncate px-[22px] pb-1 pt-2 text-functional-text-light',
+)
+
 export const itemContainer = cva(
   [
     'flex items-center gap-x-1',
     'min-w-40 max-w-[360px] px-6',
     'bg-transparent transition-colors',
+    // Inside the item, since the menu clips what goes past its edge.
+    '-outline-offset-2',
   ],
   {
     variants: {

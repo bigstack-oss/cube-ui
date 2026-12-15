@@ -1,9 +1,12 @@
 import {
   cloneElement,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   useCallback,
   useEffect,
+  useId,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
@@ -13,18 +16,25 @@ import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
 import { CubeOverflowMenuCheckMark } from './CubeOverflowMenuCheckMark'
 import { CubeOverflowMenuDivider } from './CubeOverflowMenuDivider'
+import { CubeOverflowMenuGroup } from './CubeOverflowMenuGroup'
 import { CubeOverflowMenuItem } from './CubeOverflowMenuItem'
 import { CubeOverflowMenuSkeleton } from './CubeOverflowMenuSkeleton'
 import { CubeOverflowMenuTitle } from './CubeOverflowMenuTitle'
 import { menu, menuFooter, menuList } from './cubeOverflowMenuStyles'
 import type { CubeOverflowMenuProps } from './cubeOverflowMenuTypes'
+import { useOverflowMenuKeyboard } from './useOverflowMenuKeyboard'
 
 export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   const { triggerElement, children, footer, 'data-testid': testIdProp } = props
 
   const testId = testIdProp || undefined
 
+  const generatedTriggerId = useId()
+  const triggerId = triggerElement.props.id || generatedTriggerId
+  const menuId = useId()
+
   const [isOpen, setIsOpen] = useState(false)
+  const isOpenedByKeyboard = useRef(false)
 
   const { anchorRef, elementRef, resolvedStyles } = useFloating({
     isOpen,
@@ -36,11 +46,41 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
 
   const closeMenu = useCallback(() => {
     setIsOpen(false)
+    // The menu is next to the trigger, so there is nothing to scroll to.
+    anchorRef.current?.focus({ preventScroll: true })
+  }, [anchorRef])
+
+  const { focusFirstItem, onMenuKeyDown } = useOverflowMenuKeyboard({
+    menuRef: elementRef,
+    closeMenu,
+  })
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    if (isOpenedByKeyboard.current) {
+      focusFirstItem()
+    } else {
+      // The mouse user has not picked an item yet, but the arrow keys work.
+      elementRef.current?.focus({ preventScroll: true })
+    }
+  }, [isOpen, elementRef, focusFirstItem])
+
+  const openMenu = (byKeyboard: boolean) => {
+    isOpenedByKeyboard.current = byKeyboard
+    setIsOpen(true)
+  }
+
+  const [loadingCount, setLoadingCount] = useState(0)
+
+  const startLoading = useCallback(() => {
+    setLoadingCount((count) => count + 1)
+    return () => setLoadingCount((count) => count - 1)
   }, [])
 
   const contextValue = useMemo(
-    () => ({ closeMenu, testId }),
-    [closeMenu, testId],
+    () => ({ closeMenu, startLoading, testId }),
+    [closeMenu, startLoading, testId],
   )
 
   useEffect(() => {
@@ -62,6 +102,10 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   }, [anchorRef, elementRef])
 
   const clonedAnchor = cloneElement(triggerElement, {
+    id: triggerId,
+    'aria-haspopup': 'menu',
+    'aria-expanded': isOpen,
+    'aria-controls': menuId,
     // A test ID the trigger already has wins over the derived one.
     'data-testid':
       triggerElement.props['data-testid'] || testIdOf(testId, 'trigger'),
@@ -70,8 +114,20 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
       assignRefValue(anchorRef, element)
     },
     onClick: (e: ReactMouseEvent<HTMLElement>) => {
-      setIsOpen((prev) => !prev)
+      if (isOpen) {
+        closeMenu()
+      } else {
+        // Enter and Space on a button are clicks too, with a count of 0.
+        openMenu(e.detail === 0)
+      }
       triggerElement.props.onClick?.(e)
+    },
+    onKeyDown: (e: ReactKeyboardEvent<HTMLElement>) => {
+      triggerElement.props.onKeyDown?.(e)
+      if (e.key !== 'ArrowDown' || e.defaultPrevented) return
+
+      e.preventDefault()
+      openMenu(true)
     },
   })
 
@@ -81,9 +137,15 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
       {createPortal(
         <div
           ref={elementRef}
+          id={menuId}
+          role="menu"
+          aria-labelledby={triggerId}
+          aria-busy={loadingCount > 0 || undefined}
+          tabIndex={-1}
           className={menu()}
           style={resolvedStyles?.floatingStyle}
           data-testid={testIdOf(testId, 'menu')}
+          onKeyDown={onMenuKeyDown}
         >
           <div className={menuList()}>{children}</div>
           {footer != null && footer !== false && (
@@ -97,6 +159,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
 }
 
 CubeOverflowMenu.Item = CubeOverflowMenuItem
+CubeOverflowMenu.Group = CubeOverflowMenuGroup
 CubeOverflowMenu.Divider = CubeOverflowMenuDivider
 CubeOverflowMenu.Title = CubeOverflowMenuTitle
 CubeOverflowMenu.Skeleton = CubeOverflowMenuSkeleton

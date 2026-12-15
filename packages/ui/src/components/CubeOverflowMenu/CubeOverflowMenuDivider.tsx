@@ -1,3 +1,5 @@
 export const CubeOverflowMenuDivider = () => {
-  return <div className="my-2 h-px bg-functional-border-divider" />
+  return (
+    <div role="separator" className="my-2 h-px bg-functional-border-divider" />
+  )
 }

@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useId } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
@@ -16,13 +16,17 @@ export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
   const {
     title,
     subText,
-    isSelected = false,
+    isSelected,
     disabled = false,
     onClick,
+    closeOnClick = true,
     leading,
     trailing,
     'data-key': dataKey,
   } = props
+
+  const titleId = useId()
+  const subTextId = useId()
 
   const { closeMenu, testId } = useContext(CubeOverflowMenuContext)
 
@@ -30,36 +34,54 @@ export const CubeOverflowMenuItem = (props: CubeOverflowMenuItemProps) => {
   // The title identifies the item unless the consumer passes its own key.
   const testKey = itemTestId ? (dataKey ?? title) : undefined
 
-  const isClickable = !!onClick
+  const isClickable = !!onClick && !disabled
 
   const onItemClick = () => {
-    // Without onClick, the menu stays open (for example, for a toggle).
-    if (disabled || !onClick) {
-      return
-    }
+    if (!isClickable) return
 
+    // Closing puts focus on the trigger. It comes first, so an action that
+    // moves focus wins, and a dialog it opens gives focus back to the trigger.
+    if (closeOnClick) closeMenu()
     onClick()
-    closeMenu()
   }
 
   return (
     <div
+      role={isSelected === undefined ? 'menuitem' : 'menuitemcheckbox'}
+      aria-checked={isSelected}
+      // An item that does nothing can still be reached, so it can be read.
+      aria-disabled={!isClickable || undefined}
+      aria-labelledby={titleId}
+      aria-describedby={subText ? subTextId : undefined}
+      tabIndex={-1}
       className={itemContainer({ isClickable, disabled })}
       data-testid={itemTestId}
       data-key={testKey}
       onClick={onItemClick}
     >
+      {/* A menu item cannot hold a control, so its slots are for show. */}
       {leading != null && leading !== false && (
-        <div className={itemLeading()}>{leading}</div>
+        <div className={itemLeading()} inert>
+          {leading}
+        </div>
       )}
       <div className={itemText()}>
-        <div className={twMerge(itemTitle(), isSelected && 'font-semibold')}>
+        <div
+          id={titleId}
+          className={twMerge(itemTitle(), isSelected && 'font-semibold')}
+        >
           {title}
         </div>
-        {subText && <div className={itemSubText()}>{subText}</div>}
+        {subText && (
+          <div id={subTextId} className={itemSubText()}>
+            {subText}
+          </div>
+        )}
       </div>
       {trailing != null && trailing !== false && (
-        <div className={itemTrailing()}>{trailing}</div>
+        <div className={itemTrailing()} inert>
+          {trailing}
+        </div>
       )}
     </div>
   )

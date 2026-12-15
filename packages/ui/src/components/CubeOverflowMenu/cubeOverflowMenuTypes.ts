@@ -1,18 +1,31 @@
-import type { MouseEvent, ReactElement, ReactNode, Ref } from 'react'
+import type {
+  AriaAttributes,
+  KeyboardEvent,
+  MouseEvent,
+  ReactElement,
+  ReactNode,
+  Ref,
+} from 'react'
 import type {
   CubeTestIdProps,
   CubeTestKeyProps,
 } from '@shared-types/test-id-types'
 
 export type CubeOverflowMenuTriggerProps = {
+  id?: string
   ref?: Ref<HTMLElement>
   onClick?: (e: MouseEvent<HTMLElement>) => void
-} & CubeTestIdProps
+  onKeyDown?: (e: KeyboardEvent<HTMLElement>) => void
+} & Pick<AriaAttributes, 'aria-haspopup' | 'aria-expanded' | 'aria-controls'> &
+  CubeTestIdProps
 
 export type CubeOverflowMenuProps = {
   /**
-   * The element that toggles the menu. It receives a `ref` and an `onClick`;
-   * its own `ref` and `onClick` are still called.
+   * The button that opens the menu: a `<button>` with a name, such as a
+   * `CubeButton`. It receives `ref`, `id`, `onClick`, `onKeyDown` and the
+   * `aria-*` attributes that describe the menu, so a custom component must pass
+   * them all to its `<button>`. Its own `id` is kept, and its own `ref`,
+   * `onClick` and `onKeyDown` are still called.
    */
   triggerElement: ReactElement<CubeOverflowMenuTriggerProps>
   /**
@@ -30,31 +43,41 @@ export type CubeOverflowMenuItemProps = {
   title: string
   subText?: string
   /**
-   * Marks the item as selected, which renders its title in semibold.
-   * @default false
+   * Set it, to `true` or `false`, on an item that can be selected or switched:
+   * screen readers then say whether it is checked. `true` also renders the
+   * title in semibold. Leave it out for an action.
    */
   isSelected?: boolean
   /**
-   * Greys the item out and ignores clicks.
+   * Greys the item out and ignores clicks. The arrow keys still reach it, so it
+   * can be read.
    * @default false
    */
   disabled?: boolean
   /**
-   * Called when the item is clicked; the menu then closes. An item without
-   * `onClick` keeps the menu open, so a control inside it (such as a
-   * `CubeToggle`) can be used again.
+   * Called when the item is clicked, or run with Enter or Space. The menu
+   * closes first and focus returns to the trigger, unless `closeOnClick` is
+   * `false`. An item without `onClick` only shows information.
    */
   onClick?: () => void
   /**
+   * Set to `false` to keep the menu open after a click, for an item that is
+   * switched on and off in place.
+   * @default true
+   */
+  closeOnClick?: boolean
+  /**
    * Shown before the title, such as `CubeOverflowMenu.CheckMark` or an icon.
    * It inherits the item's text color, so an icon using `currentColor` greys
-   * out with a disabled item.
+   * out with a disabled item. It is for show only: it cannot be clicked, and
+   * screen readers skip it.
    */
   leading?: ReactNode
   /**
-   * Shown after the title, such as an action icon or a `CubeToggle` (which
-   * needs its own `disabled` and `aria-label`). Several elements, in a
-   * fragment, sit in a row.
+   * Shown after the title, such as an action icon or a `CubeToggle`. Several
+   * elements, in a fragment, sit in a row. It is for show only: it cannot be
+   * clicked, and screen readers skip it. For a toggle, the whole item is the
+   * switch: set `isSelected`, `onClick` and `closeOnClick={false}`.
    */
   trailing?: ReactNode
 } & CubeTestKeyProps
@@ -65,6 +88,17 @@ export type CubeOverflowMenuCheckMarkProps = {
    * so the titles line up.
    */
   checked: boolean
+}
+
+export type CubeOverflowMenuGroupProps = {
+  /**
+   * Shown above the items, and names them for screen readers.
+   */
+  title: string
+  /**
+   * The group's items.
+   */
+  children: ReactNode
 }
 
 export type CubeOverflowMenuTitleProps = {

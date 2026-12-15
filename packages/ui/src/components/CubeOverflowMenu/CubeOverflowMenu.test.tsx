@@ -1,8 +1,15 @@
-import { createRef, useContext, type ReactNode } from 'react'
-import { render, screen } from '@testing-library/react'
+import {
+  createRef,
+  type KeyboardEvent,
+  type ReactNode,
+  useContext,
+  useState,
+} from 'react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { MonochromePower } from '@icons'
+import { CubeModal } from '../CubeModal/CubeModal'
 import { CubeToggle } from '../CubeToggle/CubeToggle'
 import { CubeOverflowMenu } from './CubeOverflowMenu'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
@@ -105,12 +112,23 @@ describe('CubeOverflowMenu', () => {
           leading={<CubeOverflowMenu.CheckMark checked />}
           onClick={vi.fn()}
         />
-        <CubeOverflowMenu.Item
-          title="Notify"
-          trailing={
-            <CubeToggle checked aria-label="Notify" onCheckedChange={vi.fn()} />
-          }
-        />
+        <CubeOverflowMenu.Divider />
+        <CubeOverflowMenu.Group title="Settings">
+          <CubeOverflowMenu.Item
+            title="Notify"
+            subText="By email"
+            isSelected
+            closeOnClick={false}
+            onClick={vi.fn()}
+            trailing={
+              <CubeToggle
+                checked
+                aria-label="Notify"
+                onCheckedChange={vi.fn()}
+              />
+            }
+          />
+        </CubeOverflowMenu.Group>
       </>,
     )
 
@@ -244,27 +262,51 @@ describe('CubeOverflowMenu.Item', () => {
     }
   })
 
-  it('switches a trailing toggle and keeps the menu open', async () => {
+  it('makes the row the switch when a toggle is shown in it', async () => {
     const user = userEvent.setup()
-    const onCheckedChange = vi.fn()
+    const onClick = vi.fn()
     renderMenu(
       <CubeOverflowMenu.Item
         title="Notify"
+        isSelected={false}
+        closeOnClick={false}
+        onClick={onClick}
         trailing={
           <CubeToggle
             checked={false}
             aria-label="Notify"
-            onCheckedChange={onCheckedChange}
+            onCheckedChange={vi.fn()}
           />
         }
       />,
     )
 
     await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    await user.click(screen.getByRole('switch', { name: 'Notify' }))
+    const item = screen.getByRole('menuitemcheckbox', { name: 'Notify' })
+    await user.click(screen.getByText('Notify'))
 
-    expect(onCheckedChange).toHaveBeenCalledWith(true)
+    expect(onClick).toHaveBeenCalledOnce()
     expect(isMenuOpen()).toBe(true)
+
+    item.focus()
+    await user.keyboard('{Enter} ')
+    expect(onClick).toHaveBeenCalledTimes(3)
+    expect(item).toHaveFocus()
+    expect(isMenuOpen()).toBe(true)
+  })
+
+  it('keeps slot content out of reach, so the item has one action', () => {
+    renderMenu(
+      <CubeOverflowMenu.Item
+        title="Rename"
+        leading={<button data-testid="lead">L</button>}
+        trailing={<button data-testid="trail">T</button>}
+      />,
+    )
+
+    for (const id of ['lead', 'trail']) {
+      expect(screen.getByTestId(id).parentElement).toHaveAttribute('inert')
+    }
   })
 })
 
@@ -430,6 +472,37 @@ describe('CubeOverflowMenu.Skeleton', () => {
     expect(trailing).toHaveClass('size-4')
   })
 
+  it('marks the menu as busy until every item has loaded', async () => {
+    const user = userEvent.setup()
+    const menu = (loading: number) => (
+      <CubeOverflowMenu triggerElement={<button>Open menu</button>}>
+        {[0, 1].map((i) =>
+          i < loading ? (
+            <CubeOverflowMenu.Skeleton key={`skeleton-${i}`} />
+          ) : (
+            <CubeOverflowMenu.Item key={i} title={`Item ${i}`} />
+          ),
+        )}
+      </CubeOverflowMenu>
+    )
+    const { rerender } = render(menu(2))
+    screen.getByRole('button', { name: 'Open menu' }).focus()
+    await user.keyboard('{Enter}')
+
+    // No item to focus yet, so the menu takes it and the arrows work later.
+    expect(screen.getByRole('menu')).toHaveFocus()
+    expect(screen.getByRole('menu')).toHaveAttribute('aria-busy', 'true')
+
+    rerender(menu(1))
+    expect(screen.getByRole('menu')).toHaveAttribute('aria-busy', 'true')
+
+    rerender(menu(0))
+    expect(screen.getByRole('menu')).not.toHaveAttribute('aria-busy')
+
+    await user.keyboard('{ArrowDown}')
+    expect(screen.getByRole('menuitem', { name: 'Item 0' })).toHaveFocus()
+  })
+
   it('is not tagged as an item', () => {
     render(
       <CubeOverflowMenu
@@ -581,5 +654,384 @@ describe('CubeOverflowMenu empty trigger test ID', () => {
 
     expect(seen.length).toBeGreaterThan(1)
     expect(new Set(seen).size).toBe(1)
+  })
+})
+
+describe('CubeOverflowMenu roles', () => {
+  const getTrigger = () => screen.getByRole('button', { name: 'Open menu' })
+
+  it('tells what the trigger opens and whether it is open', async () => {
+    const user = userEvent.setup()
+    renderMenu(<CubeOverflowMenu.Item title="Rename" />)
+
+    expect(getTrigger()).toHaveAttribute('aria-haspopup', 'menu')
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(getTrigger())
+
+    expect(getTrigger()).toHaveAttribute('aria-expanded', 'true')
+    // The trigger names the menu.
+    expect(getTrigger()).toHaveAttribute(
+      'aria-controls',
+      screen.getByRole('menu', { name: 'Open menu' }).id,
+    )
+  })
+
+  it('names the menu through an id the trigger already has', async () => {
+    const user = userEvent.setup()
+    renderMenu(
+      <CubeOverflowMenu.Item title="Rename" />,
+      <button id="my-trigger">Open menu</button>,
+    )
+
+    await user.click(getTrigger())
+
+    expect(getTrigger()).toHaveAttribute('id', 'my-trigger')
+    expect(screen.getByRole('menu', { name: 'Open menu' })).toBeVisible()
+  })
+
+  it('names an item by its title and describes it by its subtext', async () => {
+    const user = userEvent.setup()
+    renderMenu(
+      <>
+        <CubeOverflowMenu.Item
+          title="Rename"
+          subText="Change it"
+          onClick={vi.fn()}
+        />
+        <CubeOverflowMenu.Item title="Delete" onClick={vi.fn()} />
+      </>,
+    )
+    await user.click(getTrigger())
+
+    expect(
+      screen.getByRole('menuitem', { name: 'Rename' }),
+    ).toHaveAccessibleDescription('Change it')
+    expect(
+      screen.getByRole('menuitem', { name: 'Delete' }),
+    ).not.toHaveAttribute('aria-describedby')
+  })
+
+  it.each([true, false])(
+    'tells whether a selectable item is selected (%s)',
+    async (isSelected) => {
+      const user = userEvent.setup()
+      renderMenu(
+        <CubeOverflowMenu.Item
+          title="AWS"
+          isSelected={isSelected}
+          onClick={vi.fn()}
+        />,
+      )
+      await user.click(getTrigger())
+
+      expect(
+        screen.getByRole('menuitemcheckbox', { name: 'AWS' }),
+      ).toHaveAttribute('aria-checked', String(isSelected))
+    },
+  )
+
+  it('marks an item that does nothing as disabled', async () => {
+    const user = userEvent.setup()
+    renderMenu(
+      <>
+        <CubeOverflowMenu.Item title="Run" onClick={vi.fn()} />
+        <CubeOverflowMenu.Item title="Off" disabled onClick={vi.fn()} />
+        <CubeOverflowMenu.Item title="Info" />
+      </>,
+    )
+    await user.click(getTrigger())
+
+    const item = (name: string) => screen.getByRole('menuitem', { name })
+    expect(item('Run')).not.toHaveAttribute('aria-disabled')
+    expect(item('Off')).toHaveAttribute('aria-disabled', 'true')
+    expect(item('Info')).toHaveAttribute('aria-disabled', 'true')
+  })
+
+  it('names a group by its title, and separates with a separator', async () => {
+    const user = userEvent.setup()
+    renderMenu(
+      <>
+        <CubeOverflowMenu.Group title="Admin">
+          <CubeOverflowMenu.Item title="Project 1" onClick={vi.fn()} />
+        </CubeOverflowMenu.Group>
+        <CubeOverflowMenu.Divider />
+        <CubeOverflowMenu.Item title="Project 2" onClick={vi.fn()} />
+      </>,
+    )
+    await user.click(getTrigger())
+
+    const group = screen.getByRole('group', { name: 'Admin' })
+    expect(group).toContainElement(
+      screen.getByRole('menuitem', { name: 'Project 1' }),
+    )
+    expect(group).not.toContainElement(
+      screen.getByRole('menuitem', { name: 'Project 2' }),
+    )
+    expect(screen.getByRole('separator')).toBeInTheDocument()
+  })
+})
+
+describe('CubeOverflowMenu keyboard', () => {
+  const getTrigger = () => screen.getByRole('button', { name: 'Open menu' })
+  const getItem = (name: string) => screen.getByRole('menuitem', { name })
+
+  const renderActions = (onRun = vi.fn()) => {
+    render(
+      <>
+        <button>Before</button>
+        <CubeOverflowMenu
+          triggerElement={<button>Open menu</button>}
+          footer={
+            <CubeOverflowMenu.Item
+              title="See all"
+              onClick={() => onRun('See all')}
+            />
+          }
+        >
+          {['Edit', 'Share', 'Stop'].map((title) => (
+            <CubeOverflowMenu.Item
+              key={title}
+              title={title}
+              disabled={title === 'Share'}
+              onClick={() => onRun(title)}
+            />
+          ))}
+        </CubeOverflowMenu>
+        <button>After</button>
+      </>,
+    )
+    return onRun
+  }
+
+  it.each(['{Enter}', ' ', '{ArrowDown}'])(
+    'opens on the first item with "%s"',
+    async (key) => {
+      const user = userEvent.setup()
+      renderActions()
+
+      getTrigger().focus()
+      await user.keyboard(key)
+
+      expect(isMenuOpen()).toBe(true)
+      expect(getItem('Edit')).toHaveFocus()
+    },
+  )
+
+  it("calls the trigger's own onKeyDown, which can keep the menu closed", async () => {
+    const user = userEvent.setup()
+    const onKeyDown = vi.fn((e: KeyboardEvent<HTMLElement>) =>
+      e.preventDefault(),
+    )
+    renderMenu(
+      <CubeOverflowMenu.Item title="Edit" />,
+      <button onKeyDown={onKeyDown}>Open menu</button>,
+    )
+
+    getTrigger().focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(onKeyDown).toHaveBeenCalledOnce()
+    expect(isMenuOpen()).toBe(false)
+  })
+
+  it('focuses the menu, not an item, when the mouse opens it', async () => {
+    const user = userEvent.setup()
+    renderActions()
+
+    await user.click(getTrigger())
+    expect(screen.getByRole('menu')).toHaveFocus()
+
+    await user.keyboard('{ArrowDown}')
+    expect(getItem('Edit')).toHaveFocus()
+  })
+
+  it('moves with the arrows, Home and End, around the ends', async () => {
+    const user = userEvent.setup()
+    renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    for (const [key, name] of [
+      ['{ArrowUp}', 'See all'],
+      ['{ArrowDown}', 'Edit'],
+      // A disabled item can still be reached, so it can be read.
+      ['{ArrowDown}', 'Share'],
+      ['{End}', 'See all'],
+      ['{Home}', 'Edit'],
+    ] as const) {
+      await user.keyboard(key)
+      expect(getItem(name)).toHaveFocus()
+    }
+  })
+
+  it('moves to the item that starts with the typed text', async () => {
+    const user = userEvent.setup()
+    const onRun = renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    // The same letter again goes to the next match.
+    await user.keyboard('s')
+    expect(getItem('Share')).toHaveFocus()
+    await user.keyboard('s')
+    expect(getItem('Stop')).toHaveFocus()
+
+    // A space while typing is part of the text, not a click.
+    await user.keyboard('{Home}')
+    await user.keyboard('see a')
+    expect(getItem('See all')).toHaveFocus()
+    expect(onRun).not.toHaveBeenCalled()
+  })
+
+  it('starts over after a pause in typing', async () => {
+    const user = userEvent.setup()
+    renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    await user.keyboard('st')
+    expect(getItem('Stop')).toHaveFocus()
+    await new Promise((resolve) => setTimeout(resolve, 600))
+    await user.keyboard('e')
+    expect(getItem('Edit')).toHaveFocus()
+  })
+
+  it.each(['{Enter}', ' '])(
+    'runs the item with "%s", and focus is back on the trigger first',
+    async (key) => {
+      const user = userEvent.setup()
+      let focusedAtRun: Element | null = null
+      const onRun = renderActions(
+        vi.fn(() => {
+          focusedAtRun = document.activeElement
+        }),
+      )
+      getTrigger().focus()
+      await user.keyboard('{Enter}{End}')
+      await user.keyboard(key)
+
+      expect(onRun).toHaveBeenCalledExactlyOnceWith('See all')
+      expect(isMenuOpen()).toBe(false)
+      expect(getTrigger()).toHaveFocus()
+      // So a dialog opened by the action gives focus back to the trigger.
+      expect(focusedAtRun).toBe(getTrigger())
+    },
+  )
+
+  it('does not run the first item while the opening key is held', () => {
+    const onRun = renderActions()
+    getTrigger().focus()
+    fireEvent.keyDown(getTrigger(), { key: 'ArrowDown' })
+    fireEvent.keyDown(getItem('Edit'), { key: 'Enter', repeat: true })
+
+    expect(onRun).not.toHaveBeenCalled()
+    expect(isMenuOpen()).toBe(true)
+  })
+
+  it('does not run a disabled item', async () => {
+    const user = userEvent.setup()
+    const onRun = renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}{ArrowDown}{Enter}')
+
+    expect(onRun).not.toHaveBeenCalled()
+    expect(getItem('Share')).toHaveFocus()
+  })
+
+  it('closes with Esc, and nothing around the menu sees the key', async () => {
+    const user = userEvent.setup()
+    const onWindowKeyDown = vi.fn()
+    renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    window.addEventListener('keydown', onWindowKeyDown)
+    await user.keyboard('{Escape}')
+    window.removeEventListener('keydown', onWindowKeyDown)
+
+    expect(isMenuOpen()).toBe(false)
+    expect(getTrigger()).toHaveFocus()
+    // A modal listens on window and would close too.
+    expect(onWindowKeyDown).not.toHaveBeenCalled()
+  })
+
+  it('closes with Tab, which then moves on from the trigger', async () => {
+    const user = userEvent.setup()
+    renderActions()
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    // The browser moves focus after keydown, from where it is by then. user-event
+    // starts from the item instead, so this stops at what the browser is given.
+    const isLeftToBrowser = fireEvent.keyDown(getItem('Edit'), { key: 'Tab' })
+
+    expect(isLeftToBrowser).toBe(true)
+    expect(isMenuOpen()).toBe(false)
+    expect(getTrigger()).toHaveFocus()
+  })
+
+  it('leaves focus where an outside click put it', async () => {
+    const user = userEvent.setup()
+    renderActions()
+    await user.click(getTrigger())
+    await user.click(screen.getByRole('button', { name: 'After' }))
+
+    expect(isMenuOpen()).toBe(false)
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus()
+  })
+})
+
+describe('CubeOverflowMenu with a modal', () => {
+  it('gives focus back to the trigger after a modal its item opened', async () => {
+    const user = userEvent.setup()
+    const Page = () => {
+      const [isOpen, setIsOpen] = useState(false)
+      return (
+        <>
+          <CubeOverflowMenu triggerElement={<button>Open menu</button>}>
+            <CubeOverflowMenu.Item
+              title="Delete"
+              onClick={() => setIsOpen(true)}
+            />
+          </CubeOverflowMenu>
+          <CubeModal
+            title="Delete?"
+            isOpen={isOpen}
+            onCloseClick={() => setIsOpen(false)}
+          >
+            Sure?
+          </CubeModal>
+        </>
+      )
+    }
+    render(<Page />)
+    screen.getByRole('button', { name: 'Open menu' }).focus()
+    await user.keyboard('{Enter}{Enter}')
+
+    const dialog = screen.getByRole('dialog', { name: 'Delete?' })
+    expect(dialog).toContainElement(document.activeElement as HTMLElement)
+
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus()
+  })
+
+  it('closes only the menu with Esc inside a modal', async () => {
+    const user = userEvent.setup()
+    const onCloseClick = vi.fn()
+    render(
+      <CubeModal title="Edit" isOpen onCloseClick={onCloseClick}>
+        <CubeOverflowMenu triggerElement={<button>Open menu</button>}>
+          <CubeOverflowMenu.Item title="Rename" onClick={vi.fn()} />
+        </CubeOverflowMenu>
+      </CubeModal>,
+    )
+    screen.getByRole('button', { name: 'Open menu' }).focus()
+    await user.keyboard('{Enter}{Escape}')
+    expect(isMenuOpen()).toBe(false)
+    expect(onCloseClick).not.toHaveBeenCalled()
+
+    await user.keyboard('{Escape}')
+    expect(onCloseClick).toHaveBeenCalledOnce()
   })
 })

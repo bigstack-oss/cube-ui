@@ -91,8 +91,8 @@ export const slotContentExamples: ItemExample[] = [
     title: 'Toggle (trailing)',
     renderItem: (state) => ({
       ...common(state),
-      // No onClick: the toggle handles the click and the menu stays open.
-      onClick: undefined,
+      // The item is the switch, and the menu stays open.
+      closeOnClick: false,
       trailing: (
         <CubeToggle
           checked={state.isSelected || state.disabled}
@@ -107,7 +107,7 @@ export const slotContentExamples: ItemExample[] = [
     title: 'Icon & toggle (trailing)',
     renderItem: (state) => ({
       ...common(state),
-      onClick: undefined,
+      closeOnClick: false,
       trailing: (
         <>
           <MonochromePower className="icon-md" />

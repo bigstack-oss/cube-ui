@@ -11,18 +11,23 @@ export const CloudProviderOverflowMenu = () => {
   const [provider, setProvider] = useState<(typeof providers)[number]>('CUBE')
 
   return (
-    <CubeOverflowMenu triggerElement={<OverflowMenuTrigger />}>
-      <CubeOverflowMenu.Title>Cloud Provider</CubeOverflowMenu.Title>
-      {providers.map((value) => (
-        <CubeOverflowMenu.Item
-          key={value}
-          title={value}
-          isSelected={provider === value}
-          disabled={value === 'GCP'}
-          leading={<CubeOverflowMenu.CheckMark checked={provider === value} />}
-          onClick={() => setProvider(value)}
-        />
-      ))}
+    <CubeOverflowMenu
+      triggerElement={<OverflowMenuTrigger aria-label="Cloud provider" />}
+    >
+      <CubeOverflowMenu.Group title="Cloud Provider">
+        {providers.map((value) => (
+          <CubeOverflowMenu.Item
+            key={value}
+            title={value}
+            isSelected={provider === value}
+            disabled={value === 'GCP'}
+            leading={
+              <CubeOverflowMenu.CheckMark checked={provider === value} />
+            }
+            onClick={() => setProvider(value)}
+          />
+        ))}
+      </CubeOverflowMenu.Group>
     </CubeOverflowMenu>
   )
 }

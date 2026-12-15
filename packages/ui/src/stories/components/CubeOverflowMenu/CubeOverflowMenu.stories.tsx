@@ -45,6 +45,7 @@ const itemArgs = [
   'isSelected',
   'disabled',
   'onClick',
+  'closeOnClick',
   'leading',
   'trailing',
 ]
@@ -85,9 +86,9 @@ type TrailingOption = (typeof trailingOptions)[number]
 
 // Args follow the compound hierarchy: `CubeOverflowMenu`'s props, then
 // `CubeOverflowMenu.Item`'s, `CubeOverflowMenu.CheckMark`'s and
-// `CubeOverflowMenu.Skeleton`'s. `CubeOverflowMenu.Title`'s only prop is
-// `children`, a name the root already owns, and `CubeOverflowMenu.Divider`
-// has no props, so neither has a group. `footer`, `leading` and `trailing`
+// `CubeOverflowMenu.Skeleton`'s. `CubeOverflowMenu.Group`'s `title` and
+// `children` and `CubeOverflowMenu.Title`'s `children` are names already taken
+// above, and `CubeOverflowMenu.Divider` has no props, so none has a group. `footer`, `leading` and `trailing`
 // take a ReactNode, so their controls pick a stand-in that `render` turns into
 // an element.
 type CubeOverflowMenuStoryArgs = {
@@ -101,6 +102,7 @@ type CubeOverflowMenuStoryArgs = {
   isSelected?: boolean
   disabled?: boolean
   onClick?: () => void
+  closeOnClick?: boolean
   leading?: LeadingOption
   trailing?: TrailingOption
   // CubeOverflowMenu.CheckMark
@@ -120,7 +122,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     docs: {
       description: {
         component:
-          'Overflow menus open a floating list of actions or options from a trigger element, grouped with titles and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. Clicking an item with `onClick` runs it and closes the menu; an item without `onClick` keeps the menu open, so a toggle in it can be switched again. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
+          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
       },
       page: CubeOverflowMenuDocs,
     },
@@ -128,13 +130,13 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
   argTypes: {
     triggerElement: {
       description:
-        'The element that toggles the menu. It receives a `ref` and an `onClick`; its own `ref` and `onClick` still run.',
+        'The button that opens the menu: a `<button>` with a name, such as a `CubeButton`. A custom component must pass all its props to its `<button>`, since the menu adds `ref`, `id`, `onClick`, `onKeyDown` and `aria-*`. Its own `id` is kept, and its own `ref`, `onClick` and `onKeyDown` still run.',
       table: { type: { summary: 'ReactElement' } },
       control: { disable: true },
     },
     children: {
       description:
-        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Title`, `CubeOverflowMenu.Divider` and `CubeOverflowMenu.Skeleton` elements. It scrolls once the menu is 442px tall.',
+        'The menu content: `CubeOverflowMenu.Item`, `CubeOverflowMenu.Group`, `CubeOverflowMenu.Title`, `CubeOverflowMenu.Divider` and `CubeOverflowMenu.Skeleton` elements. It scrolls once the menu is 442px tall.',
       table: { type: { summary: 'ReactNode' } },
       control: { disable: true },
     },
@@ -157,33 +159,40 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     },
     isSelected: {
       description:
-        'Marks the item as selected, which renders its title in semibold.',
+        'Set it, to `true` or `false`, on an item that can be selected or switched: screen readers then say whether it is checked. `true` also renders the title in semibold. Leave it out for an action.',
       table: { type: { summary: 'boolean' } },
-      defaultValue: { summary: 'false' },
       control: 'boolean',
     },
     disabled: {
-      description: 'Greys the item out and ignores clicks.',
+      description:
+        'Greys the item out and ignores clicks. The arrow keys still reach it, so it can be read.',
       table: { type: { summary: 'boolean' } },
       defaultValue: { summary: 'false' },
       control: 'boolean',
     },
     onClick: {
       description:
-        'Called when the item is clicked; the menu then closes. Without it, clicking the item keeps the menu open, so a control in it (such as a `CubeToggle`) can be used again.',
+        'Called when the item is clicked, or run with Enter or Space. The menu closes first and focus returns to the trigger, unless `closeOnClick` is `false`. An item without `onClick` only shows information.',
       table: { type: { summary: '() => void' } },
       control: { disable: true },
     },
+    closeOnClick: {
+      description:
+        'Set to `false` to keep the menu open after a click, for an item that is switched on and off in place.',
+      table: { type: { summary: 'boolean' } },
+      defaultValue: { summary: 'true' },
+      control: 'boolean',
+    },
     leading: {
       description:
-        "Content before the title, such as `CubeOverflowMenu.CheckMark` or an icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item.",
+        "Content before the title, such as `CubeOverflowMenu.CheckMark` or an icon. It inherits the item's text color, so an icon using `currentColor` greys out with a disabled item. It is for show only: it cannot be clicked, and screen readers skip it.",
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: leadingOptions,
     },
     trailing: {
       description:
-        'Content after the title, such as an action icon or a `CubeToggle` (which needs its own `disabled` and `aria-label`). Several elements, in a fragment, sit in a row.',
+        'Content after the title, such as an action icon or a `CubeToggle`. Several elements, in a fragment, sit in a row. It is for show only: it cannot be clicked, and screen readers skip it. For a toggle, the whole item is the switch: set `isSelected`, `onClick` and `closeOnClick={false}`.',
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: trailingOptions,
@@ -229,13 +238,14 @@ export const Playground: Story = {
     ),
   ],
   args: {
-    triggerElement: <OverflowMenuTrigger />,
+    triggerElement: <OverflowMenuTrigger aria-label="Open menu" />,
     footer: 'see all events',
     title: 'Option Title 1',
     subText: 'Subtext',
     isSelected: true,
     disabled: false,
     onClick: () => {},
+    closeOnClick: true,
     leading: 'check mark',
     trailing: 'action icon',
     checked: true,
@@ -247,15 +257,14 @@ export const Playground: Story = {
   // first item, `CubeOverflowMenu.Skeleton` args to the last row; the rest is
   // static context.
   render: function Render(args) {
-    const [isToggleOn, setIsToggleOn] = useState(true)
     const [selected, setSelected] = useState(2)
 
     const toggle = (
       <CubeToggle
-        checked={isToggleOn}
+        checked={args.isSelected ?? false}
         disabled={args.disabled}
         aria-label={args.title}
-        onCheckedChange={setIsToggleOn}
+        onCheckedChange={() => {}}
       />
     )
 
@@ -292,16 +301,18 @@ export const Playground: Story = {
           ) : undefined
         }
       >
-        <CubeOverflowMenu.Title>Catalog Title</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Item
-          title={args.title}
-          subText={args.subText}
-          isSelected={args.isSelected}
-          disabled={args.disabled}
-          leading={leading}
-          trailing={trailing}
-          onClick={args.onClick}
-        />
+        <CubeOverflowMenu.Group title="Catalog Title">
+          <CubeOverflowMenu.Item
+            title={args.title}
+            subText={args.subText}
+            isSelected={args.isSelected}
+            disabled={args.disabled}
+            leading={leading}
+            trailing={trailing}
+            onClick={args.onClick}
+            closeOnClick={args.closeOnClick}
+          />
+        </CubeOverflowMenu.Group>
         <CubeOverflowMenu.Divider />
         {[2, 3].map((value) => (
           <CubeOverflowMenu.Item
@@ -315,12 +326,13 @@ export const Playground: Story = {
           />
         ))}
         <CubeOverflowMenu.Divider />
-        <CubeOverflowMenu.Title>Loading</CubeOverflowMenu.Title>
-        <CubeOverflowMenu.Skeleton
-          hasSubText={args.hasSubText}
-          hasLeading={args.hasLeading}
-          hasTrailing={args.hasTrailing}
-        />
+        <CubeOverflowMenu.Group title="Loading">
+          <CubeOverflowMenu.Skeleton
+            hasSubText={args.hasSubText}
+            hasLeading={args.hasLeading}
+            hasTrailing={args.hasTrailing}
+          />
+        </CubeOverflowMenu.Group>
       </CubeOverflowMenu>
     )
   },

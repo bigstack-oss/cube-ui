@@ -1,26 +1,30 @@
-import type { Ref } from 'react'
+import type { JSX } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeNotification } from '@icons'
 
-type OverflowMenuTriggerProps = {
-  ref?: Ref<HTMLDivElement>
-  onClick?: () => void
+type OverflowMenuTriggerProps = JSX.IntrinsicElements['button'] & {
+  'aria-label': string
 }
 
+/**
+ * An icon-only trigger. It passes every prop to its `<button>`, since
+ * `CubeOverflowMenu` adds the ones that describe the menu.
+ */
 export const OverflowMenuTrigger = (props: OverflowMenuTriggerProps) => {
-  const { ref, onClick } = props
-
   return (
-    <div
-      ref={ref}
+    <button
+      type="button"
+      {...props}
       className={twMerge(
         'group flex size-[34px] items-center justify-center',
         'cursor-pointer rounded-[5px]',
         'transition-colors hover:bg-functional-hover-secondary',
       )}
-      onClick={onClick}
     >
-      <MonochromeNotification className="icon-md text-primary group-hover:text-functional-hover-primary" />
-    </div>
+      <MonochromeNotification
+        aria-hidden
+        className="icon-md text-primary group-hover:text-functional-hover-primary"
+      />
+    </button>
   )
 }
