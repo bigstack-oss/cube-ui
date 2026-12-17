@@ -12,9 +12,15 @@ export type CubeDatePickerContextValue = {
    */
   focusedDate: Dayjs
   /**
-   * Makes `date` the focused day and shows its month.
+   * Makes `date` the focused day and shows its month (a key moved it).
    */
   moveFocus: (date: Dayjs) => void
+  /**
+   * Makes `date` the focused day, whatever month it is in: focus that a mouse
+   * press gave a day of the next month must not change the month, or the press
+   * lands on a button that is gone.
+   */
+  setFocusedDate: (date: Dayjs) => void
   dialogId: string
   /** The month title, which names the dialog and the grid. */
   titleId: string
@@ -41,6 +47,7 @@ export const CubeDatePickerContext = createContext<CubeDatePickerContextValue>({
   currentMonth: dayjs(),
   focusedDate: dayjs(),
   moveFocus: () => {},
+  setFocusedDate: () => {},
   dialogId: '',
   titleId: '',
   calendarOpen: false,

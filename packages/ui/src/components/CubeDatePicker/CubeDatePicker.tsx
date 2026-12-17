@@ -134,6 +134,7 @@ export const CubeDatePicker = (props: CubeDatePickerProps) => {
         currentMonth,
         focusedDate,
         moveFocus,
+        setFocusedDate,
         dialogId,
         titleId,
         calendarOpen: isCalendarOpen,

@@ -47,6 +47,7 @@ export const CubeDatePickerCalendar = () => {
     currentMonth,
     focusedDate,
     moveFocus,
+    setFocusedDate,
     titleId,
     onPreviousMonthClick,
     onNextMonthClick,
@@ -198,7 +199,7 @@ export const CubeDatePickerCalendar = () => {
                         date.isSame(now, 'day') ? 'date' : undefined
                       }
                       onClick={() => onDateClick(date)}
-                      onFocus={() => moveFocus(date)}
+                      onFocus={() => setFocusedDate(date)}
                       disabled={false}
                       data-testid={testIdOf(testId, 'day')}
                       data-date={dayKey(date)}

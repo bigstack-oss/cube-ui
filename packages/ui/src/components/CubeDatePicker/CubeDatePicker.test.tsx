@@ -668,8 +668,6 @@ describe('CubeDatePicker as a dialog', () => {
     await openWithKeyboard(user)
     await user.keyboard('{Enter}{ArrowRight}{Enter}')
 
-    const reset = within(getMenu()).getByRole('button', { name: 'Reset' })
-    reset.focus()
     // Apply is the last control, so Tab from it wraps to the first.
     const apply = getApply()
     apply.focus()
@@ -680,6 +678,25 @@ describe('CubeDatePicker as a dialog', () => {
       fireEvent.keyDown(getInputs()[0]!, { key: 'Tab', shiftKey: true }),
     ).toBe(false)
     expect(apply).toHaveFocus()
+  })
+
+  it('keeps focus in the dialog while Apply is disabled', async () => {
+    const user = userEvent.setup()
+    render(<DatePickerExample />)
+
+    await openWithKeyboard(user)
+    expect(getApply()).toBeDisabled()
+
+    // Reset is the last control now, not a day button with tabindex -1.
+    const reset = within(getMenu()).getByRole('button', { name: 'Reset' })
+    reset.focus()
+    expect(fireEvent.keyDown(reset, { key: 'Tab' })).toBe(false)
+    expect(getInputs()[0]).toHaveFocus()
+
+    expect(
+      fireEvent.keyDown(getInputs()[0]!, { key: 'Tab', shiftKey: true }),
+    ).toBe(false)
+    expect(reset).toHaveFocus()
   })
 
   it('has a grid with named column headers', async () => {
@@ -721,18 +738,22 @@ describe('CubeDatePicker as a dialog', () => {
   it('names the days in the language of the app', async () => {
     const user = userEvent.setup()
     await act(() => i18n.changeLanguage('zh-TW'))
-    render(<DatePickerExample />)
 
-    await user.click(getTrigger())
+    try {
+      render(<DatePickerExample />)
 
-    expect(getDayByName('2026年11月25日 星期三')).toBeInTheDocument()
-    expect(
-      within(getMenu())
-        .getAllByRole('columnheader')
-        .map((header) => header.getAttribute('aria-label'))[0],
-    ).toBe('星期日')
+      await user.click(getTrigger())
 
-    await act(() => i18n.changeLanguage('en-US'))
+      expect(getDayByName('2026年11月25日 星期三')).toBeInTheDocument()
+      expect(
+        within(getMenu())
+          .getAllByRole('columnheader')
+          .map((header) => header.getAttribute('aria-label'))[0],
+      ).toBe('星期日')
+    } finally {
+      // A failed assertion must not leave the other tests in Chinese.
+      await act(() => i18n.changeLanguage('en-US'))
+    }
   })
 
   it('marks the days of the range as selected', async () => {
@@ -883,6 +904,19 @@ describe('CubeDatePicker as a dialog', () => {
       }),
     ).toBe(true)
     expect(getDayByName(TODAY)).toHaveFocus()
+  })
+
+  it('chooses a day of the next month with a click, without a change of month', async () => {
+    const user = userEvent.setup()
+    render(<DatePickerExample />)
+
+    await user.click(getTrigger())
+    // The last week of November 2026 ends with days of December.
+    await user.click(getDayByName('Saturday, December 5, 2026'))
+
+    expect(getInputs()[0]).toHaveValue('2026/12/05')
+    expect(getMonthTitle()).toHaveTextContent('November 2026')
+    expect(getDayByName('Saturday, December 5, 2026')).toHaveFocus()
   })
 
   it('moves the Tab stop to the day that a mouse click chose', async () => {
