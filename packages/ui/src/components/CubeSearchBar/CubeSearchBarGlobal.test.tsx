@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import i18n from '@i18n/i18n'
@@ -211,6 +211,143 @@ describe('CubeSearchBarGlobal', () => {
     )
   })
 
+  describe('category picker as a listbox', () => {
+    const getTrigger = () => screen.getByRole('combobox', { name: 'Category' })
+    const activeOption = () => {
+      const id = getTrigger().getAttribute('aria-activedescendant')
+      return id ? document.getElementById(id) : null
+    }
+
+    it('is a combobox that controls a listbox of options', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" />)
+
+      expect(getTrigger()).toHaveAttribute('aria-haspopup', 'listbox')
+      expect(getTrigger()).toHaveAttribute('aria-expanded', 'false')
+
+      await user.click(getTrigger())
+
+      expect(getTrigger()).toHaveAttribute('aria-expanded', 'true')
+      const listbox = screen.getByRole('listbox', { name: 'Category' })
+      expect(getTrigger()).toHaveAttribute('aria-controls', listbox.id)
+      expect(
+        screen.getAllByRole('option').map((option) => option.textContent),
+      ).toEqual(['Nodes', 'Instances'])
+    })
+
+    it('marks the chosen category as selected', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" />)
+
+      await user.click(getTrigger())
+      await user.click(screen.getByRole('option', { name: 'Instances' }))
+      await user.click(screen.getByRole('combobox', { name: 'Instances' }))
+
+      expect(
+        screen.getByRole('option', { name: 'Instances', selected: true }),
+      ).toBeInTheDocument()
+      expect(
+        screen.getByRole('option', { name: 'Nodes', selected: false }),
+      ).toBeInTheDocument()
+    })
+
+    it('picks a category with Down, Down, Enter and keeps focus on the trigger', async () => {
+      const user = userEvent.setup()
+      const onCategoryClick = vi.fn()
+      render(
+        <ControlledGlobal
+          variant="category"
+          onCategoryClick={onCategoryClick}
+        />,
+      )
+
+      getTrigger().focus()
+      await user.keyboard('{ArrowDown}')
+      expect(activeOption()).toHaveTextContent('Nodes')
+      await user.keyboard('{ArrowDown}{Enter}')
+
+      expect(onCategoryClick).toHaveBeenCalledExactlyOnceWith('Instances')
+      expect(getOpenMenus()).toHaveLength(0)
+      expect(screen.getByRole('combobox', { name: 'Instances' })).toHaveFocus()
+    })
+
+    it.each([['{Enter}'], [' '], ['{ArrowDown}']])(
+      'opens with %s',
+      async (key) => {
+        const user = userEvent.setup()
+        render(<ControlledGlobal variant="category" />)
+
+        getTrigger().focus()
+        await user.keyboard(key)
+
+        expect(getOpenMenus()).toHaveLength(1)
+        expect(activeOption()).toHaveTextContent('Nodes')
+      },
+    )
+
+    it('moves with Home / End, closes with Escape and keeps focus on the trigger', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" />)
+
+      getTrigger().focus()
+      await user.keyboard('{Enter}{End}')
+      expect(activeOption()).toHaveTextContent('Instances')
+      await user.keyboard('{Home}')
+      expect(activeOption()).toHaveTextContent('Nodes')
+      await user.keyboard('{Escape}')
+
+      expect(getOpenMenus()).toHaveLength(0)
+      expect(getTrigger()).toHaveFocus()
+    })
+
+    it('announces "No Category" as a disabled option and chooses nothing from it', async () => {
+      const user = userEvent.setup()
+      const onCategoryClick = vi.fn()
+      render(
+        <ControlledGlobal
+          variant="category"
+          categories={[]}
+          onCategoryClick={onCategoryClick}
+        />,
+      )
+
+      getTrigger().focus()
+      await user.keyboard('{Enter}')
+      const empty = screen.getByRole('option', { name: 'No Category' })
+      expect(empty).toHaveAttribute('aria-disabled', 'true')
+      expect(getTrigger()).toHaveAttribute('aria-activedescendant', empty.id)
+      await user.keyboard('{Enter}')
+
+      expect(onCategoryClick).not.toHaveBeenCalled()
+    })
+
+    it('keeps focus on the trigger when a category is pressed with the mouse', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" />)
+
+      await user.click(getTrigger())
+      const notPrevented = fireEvent.mouseDown(
+        screen.getByRole('option', { name: 'Nodes' }),
+      )
+
+      expect(notPrevented).toBe(false)
+      expect(getTrigger()).toHaveFocus()
+    })
+
+    it('puts focus on the trigger when Tab leaves the open picker', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" />)
+
+      getTrigger().focus()
+      await user.keyboard('{Enter}')
+      const notPrevented = fireEvent.keyDown(getTrigger(), { key: 'Tab' })
+
+      expect(notPrevented).toBe(true)
+      expect(getOpenMenus()).toHaveLength(0)
+      expect(getTrigger()).toHaveFocus()
+    })
+  })
+
   it('shows "No Category" without categories', async () => {
     const user = userEvent.setup()
     render(<ControlledGlobal variant="category" categories={[]} />)
@@ -301,7 +438,10 @@ describe('CubeSearchBarGlobal test IDs', () => {
     render(<Harness testId="search" />)
 
     await user.click(screen.getByTestId('search-category-trigger'))
-    expect(screen.getByTestId('search-category-menu')).toBeInTheDocument()
+    expect(screen.getByTestId('search-category-menu')).toHaveAttribute(
+      'role',
+      'listbox',
+    )
     const volumes = document.querySelector(
       '[data-testid="search-category-option"][data-key="Volumes"]',
     )

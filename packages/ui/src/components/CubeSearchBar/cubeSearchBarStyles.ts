@@ -129,6 +129,12 @@ export const categoryItem = cva(
         true: 'cursor-pointer hover:bg-search-bar-item-hover',
         false: '',
       },
+      // The option that the keyboard is on: the hover color, plus an outline so
+      // it shows without a pointer.
+      isActive: {
+        true: 'bg-search-bar-item-hover outline outline-2 -outline-offset-2 outline-functional-hover-primary',
+        false: '',
+      },
     },
   },
 )

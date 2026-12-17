@@ -3,6 +3,7 @@ import {
   type ReactNode,
   useCallback,
   useContext,
+  useId,
   useMemo,
 } from 'react'
 import { createPortal } from 'react-dom'
@@ -34,8 +35,15 @@ export const CubeDropdownMenu = (props: CubeDropdownMenuProps) => {
     selectedItems,
     enabledItemCount,
     searchValue,
+    listboxId,
+    triggerTextId,
+    labelId,
+    activeId,
     testId,
   } = useContext(CubeDropdownContext)
+
+  const allId = useId()
+  const noDataId = useId()
 
   const { t } = useCubeUiTranslation()
 
@@ -62,6 +70,8 @@ export const CubeDropdownMenu = (props: CubeDropdownMenuProps) => {
         isDark={true}
         size={size}
         variant={variant}
+        id={allId}
+        isActive={activeId === allId}
         label={t('component.dropdown.all')}
         onClick={onAllClick}
         isSelected={isAllSelected}
@@ -88,6 +98,7 @@ export const CubeDropdownMenu = (props: CubeDropdownMenuProps) => {
     if (visibleItems.length === 0) {
       return (
         <ItemNoData
+          id={noDataId}
           size={size}
           type={type}
           testId={testIdOf(testId, 'empty')}
@@ -106,8 +117,20 @@ export const CubeDropdownMenu = (props: CubeDropdownMenuProps) => {
       data-testid={testIdOf(testId, 'menu')}
     >
       {renderFilter()}
-      {renderSelectAllCheckbox()}
-      {renderMenuItems()}
+      {/* Only options go in the listbox; the filter field is outside it. */}
+      <div
+        id={listboxId}
+        role="listbox"
+        aria-multiselectable={type === 'checkbox' || undefined}
+        // Named like the trigger: its label, or else its value.
+        aria-labelledby={labelId ?? triggerTextId}
+        // The options are not focusable. Pressing one must not take focus away
+        // from the trigger or the filter field.
+        onMouseDown={(e) => e.preventDefault()}
+      >
+        {renderSelectAllCheckbox()}
+        {renderMenuItems()}
+      </div>
     </div>,
     document.body,
   )

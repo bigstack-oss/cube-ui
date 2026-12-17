@@ -6,6 +6,8 @@ import type {
 import { itemRadio } from '../cubeDropdownStyles'
 
 type ItemRadioProps = {
+  id: string
+  isActive: boolean
   size: CubeDropdownSize
   variant: CubeDropdownVariant
   label: string
@@ -18,6 +20,8 @@ type ItemRadioProps = {
 
 export const ItemRadio = (props: ItemRadioProps) => {
   const {
+    id,
+    isActive,
     size,
     variant,
     label,
@@ -29,7 +33,13 @@ export const ItemRadio = (props: ItemRadioProps) => {
   } = props
   return (
     <div
-      className={twMerge(itemRadio({ size, variant, isSelected, disabled }))}
+      id={id}
+      role="option"
+      aria-selected={isSelected}
+      aria-disabled={disabled || undefined}
+      className={twMerge(
+        itemRadio({ size, variant, isSelected, disabled, isActive }),
+      )}
       data-testid={testId}
       data-key={testKey}
       onClick={onClick}

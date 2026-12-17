@@ -297,6 +297,11 @@ export const filterIcon = cva(
 // ====================================
 // Dropdown Item Style
 // ====================================
+// The option that the keyboard is on: the hover color, plus an outline so it
+// shows without a pointer.
+const activeOption =
+  'bg-functional-hover-grey outline outline-2 -outline-offset-2 outline-functional-hover-primary'
+
 export const itemRadio = cva(
   'cursor-pointer truncate text-functional-text hover:bg-functional-hover-grey',
   {
@@ -312,6 +317,9 @@ export const itemRadio = cva(
       isSelected: {
         true: 'font-semibold',
       },
+      isActive: {
+        true: activeOption,
+      },
       disabled: {
         true: 'cursor-default text-functional-disable-text hover:bg-white',
       },
@@ -326,7 +334,7 @@ export const itemRadio = cva(
 )
 
 export const itemCheckbox = cva(
-  'truncate text-functional-text hover:bg-functional-hover-grey',
+  'cursor-pointer truncate text-functional-text hover:bg-functional-hover-grey',
   {
     variants: {
       size: {
@@ -339,6 +347,9 @@ export const itemCheckbox = cva(
       },
       isSelected: {
         true: 'font-semibold',
+      },
+      isActive: {
+        true: activeOption,
       },
       disabled: {
         true: 'cursor-default text-functional-disable-text hover:bg-white',

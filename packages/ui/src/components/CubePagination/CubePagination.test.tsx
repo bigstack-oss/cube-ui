@@ -182,7 +182,7 @@ describe('CubePagination', () => {
         currentPage: 5,
       })
 
-      await user.click(screen.getByRole('button', { name: '25' }))
+      await user.click(screen.getByRole('combobox', { name: '25' }))
       await user.click(await screen.findByText('50'))
 
       expect(onItemsPerPageChange).toHaveBeenCalledWith(50)

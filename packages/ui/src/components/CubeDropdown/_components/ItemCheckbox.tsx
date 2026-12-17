@@ -11,6 +11,8 @@ import type {
 import { itemCheckbox } from '../cubeDropdownStyles'
 
 type ItemCheckboxProps = {
+  id: string
+  isActive: boolean
   /**
    * @default false
    */
@@ -27,6 +29,8 @@ type ItemCheckboxProps = {
 
 export const ItemCheckbox = (props: ItemCheckboxProps) => {
   const {
+    id,
+    isActive,
     isDark = false,
     size,
     variant,
@@ -51,20 +55,32 @@ export const ItemCheckbox = (props: ItemCheckboxProps) => {
   }
 
   return (
+    // The row is the option and takes the click. Its checkbox only shows the
+    // state, so it is inert: no second tab stop, nothing announced twice.
     <div
-      className={twMerge(itemCheckbox({ size, variant, isSelected, disabled }))}
+      id={id}
+      role="option"
+      aria-selected={isSelected}
+      aria-disabled={disabled || undefined}
+      aria-label={label}
+      className={twMerge(
+        itemCheckbox({ size, variant, isSelected, disabled, isActive }),
+      )}
+      data-testid={testId}
+      data-key={testId ? testKey : undefined}
+      onClick={onClick}
     >
-      <CubeCheckbox
-        label={label}
-        labelClassName="truncate"
-        disabled={disabled}
-        checked={isSelected}
-        onChange={onClick}
-        color={getColor()}
-        labelSize={getLabelSize()}
-        data-testid={testId}
-        data-key={testKey}
-      />
+      <div inert>
+        <CubeCheckbox
+          label={label}
+          labelClassName="truncate"
+          disabled={disabled}
+          checked={isSelected}
+          onChange={() => {}}
+          color={getColor()}
+          labelSize={getLabelSize()}
+        />
+      </div>
     </div>
   )
 }

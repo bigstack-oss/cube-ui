@@ -1,10 +1,4 @@
-import {
-  type ButtonHTMLAttributes,
-  type MouseEvent,
-  useContext,
-  useId,
-  useRef,
-} from 'react'
+import { type ButtonHTMLAttributes, type MouseEvent, useContext } from 'react'
 import { twMerge } from 'tailwind-merge'
 import { MonochromeChevronDown, MonochromeXSmall } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
@@ -32,8 +26,15 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
 
   const {
     dropdownOpen,
-    toggleDropdownOpen,
     floatingProps,
+    triggerRef,
+    triggerId,
+    triggerTextId,
+    listboxId,
+    activeId,
+    onTriggerClick,
+    onKeyDown,
+    onKeyUp,
     size,
     type,
     variant,
@@ -46,20 +47,22 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
 
   const { t } = useCubeUiTranslation()
 
-  const triggerRef = useRef<HTMLButtonElement>(null)
-
-  const triggerId = useId()
-
   const isSelected = selectedItems.length > 0
 
   const placeholderText = placeholder ?? t('component.dropdown.choose')
 
   const displayText = isSelected ? children : placeholderText
 
+  const hasCount = type !== 'radio' && isSelected
+  const countId = `${triggerId}-count`
+
   const renderSelectedItemCount = () => {
-    if (type === 'radio' || !isSelected) return null
+    if (!hasCount) return null
     return (
-      <p className={twMerge(triggerCount({ variant, disabled }), 'shrink-0')}>
+      <p
+        id={countId}
+        className={twMerge(triggerCount({ variant, disabled }), 'shrink-0')}
+      >
         {`(${selectedItems.length})`}
       </p>
     )
@@ -117,14 +120,26 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
         ref={triggerRef}
         id={triggerId}
         type="button"
-        // Named by the label, then its own text: "Fruit Banana".
-        aria-labelledby={labelId ? `${labelId} ${triggerId}` : undefined}
+        role="combobox"
+        aria-haspopup="listbox"
+        aria-expanded={dropdownOpen}
+        aria-controls={listboxId}
+        aria-activedescendant={activeId}
+        // Named by the label, then its own text and count: "Fruit Banana". A
+        // combobox is not named by its content, so the parts are listed.
+        aria-labelledby={[labelId, triggerTextId, hasCount && countId]
+          .filter(Boolean)
+          .join(' ')}
         disabled={disabled}
         data-testid={testIdOf(testId, 'trigger')}
-        onClick={toggleDropdownOpen}
+        onClick={onTriggerClick}
+        onKeyDown={onKeyDown}
+        onKeyUp={onKeyUp}
         className={triggerButton()}
       >
-        <span className="w-full truncate">{displayText}</span>
+        <span id={triggerTextId} className="w-full truncate">
+          {displayText}
+        </span>
         {renderSelectedItemCount()}
       </button>
       {renderClearButton()}

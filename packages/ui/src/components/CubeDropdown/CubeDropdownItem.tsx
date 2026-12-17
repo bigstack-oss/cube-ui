@@ -1,4 +1,4 @@
-import { useContext } from 'react'
+import { useContext, useId } from 'react'
 import type { CubeTestKeyProps } from '@shared-types/test-id-types'
 import { testIdOf } from '@utils/testId'
 import { ItemCheckbox } from './_components/ItemCheckbox'
@@ -24,8 +24,17 @@ export const CubeDropdownItem = <Item,>(props: CubeDropdownItemProps<Item>) => {
     'data-key': keyProp,
   } = props
 
-  const { size, type, variant, selectedItems, toggleDropdownOpen, testId } =
-    useContext(CubeDropdownContext)
+  const {
+    size,
+    type,
+    variant,
+    selectedItems,
+    closeDropdown,
+    activeId,
+    testId,
+  } = useContext(CubeDropdownContext)
+
+  const id = useId()
 
   const optionTestId = testIdOf(testId, 'option')
   // The label identifies the option unless the consumer passes its own key.
@@ -37,12 +46,14 @@ export const CubeDropdownItem = <Item,>(props: CubeDropdownItemProps<Item>) => {
     if (disabled) return
 
     onClickProp()
-    if (type === 'radio') toggleDropdownOpen()
+    if (type === 'radio') closeDropdown()
   }
 
   if (type === 'checkbox')
     return (
       <ItemCheckbox
+        id={id}
+        isActive={activeId === id}
         size={size}
         variant={variant}
         label={label}
@@ -56,6 +67,8 @@ export const CubeDropdownItem = <Item,>(props: CubeDropdownItemProps<Item>) => {
 
   return (
     <ItemRadio
+      id={id}
+      isActive={activeId === id}
       size={size}
       variant={variant}
       label={label}

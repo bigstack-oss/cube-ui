@@ -15,6 +15,22 @@ describe('getNavigationIndex', () => {
     expect(getNavigationIndex(key, current, 3)).toBe(expected)
   })
 
+  it.each([
+    ['ArrowDown', -1, 0],
+    ['ArrowDown', 1, 2],
+    ['ArrowDown', 2, 2],
+    ['ArrowUp', -1, 2],
+    ['ArrowUp', 2, 1],
+    ['ArrowUp', 0, 0],
+    ['Home', 2, 0],
+    ['End', 0, 2],
+  ])(
+    'stops at the ends without wrapping: %s from %i goes to %s',
+    (key, current, expected) => {
+      expect(getNavigationIndex(key, current, 3, false)).toBe(expected)
+    },
+  )
+
   it('goes nowhere in an empty list', () => {
     expect(getNavigationIndex('ArrowDown', -1, 0)).toBeUndefined()
   })

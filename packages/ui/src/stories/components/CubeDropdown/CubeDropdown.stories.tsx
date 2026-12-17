@@ -96,7 +96,7 @@ const meta: Meta<CubeDropdownStoryArgs> = {
     docs: {
       description: {
         component:
-          'Dropdowns let users pick one (radio) or several (checkbox) items from a floating menu, optionally narrowed down with a search filter.\n\n**Test IDs:** `data-testid` goes on a wrapper around the label and trigger; the parts get `<test-id>-trigger`, `-menu`, `-option` (each with `data-key`, the item text unless `CubeDropdown.Item` passes one), `-all`, `-search`, `-clear` and `-empty`. See Overview / Test IDs.',
+          'Dropdowns let users pick one (radio) or several (checkbox) items from a floating menu, optionally narrowed down with a search filter.\n\n**Keyboard:** the trigger is a combobox and the menu a listbox. Enter, Space or the arrow keys open the menu; Up, Down, Home and End move through the options; Enter or Space chooses one (it toggles in a checkbox dropdown, which stays open); Escape closes the menu and keeps focus on the trigger. With a search filter, focus moves into the field and typing narrows the list.\n\n**Test IDs:** `data-testid` goes on a wrapper around the label and trigger; the parts get `<test-id>-trigger`, `-menu`, `-option` (each with `data-key`, the item text unless `CubeDropdown.Item` passes one), `-all`, `-search`, `-clear` and `-empty`. See Overview / Test IDs.',
       },
       page: CubeDropdownDocs,
     },

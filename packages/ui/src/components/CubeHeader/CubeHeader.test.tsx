@@ -115,9 +115,8 @@ describe('CubeHeader', () => {
     const props = makeProps()
     render(<CubeHeader {...props} />)
 
-    await user.click(screen.getByRole('button', { name: 'English' }))
-    // Radio items are clickable rows, not buttons.
-    await user.click(screen.getByText('繁體中文'))
+    await user.click(screen.getByRole('combobox', { name: 'English' }))
+    await user.click(screen.getByRole('option', { name: '繁體中文' }))
 
     expect(props.languageOptions[1]!.onClick).toHaveBeenCalledWith('zh-TW')
   })

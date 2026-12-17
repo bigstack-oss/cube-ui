@@ -1,4 +1,10 @@
-import { type ChangeEvent, createContext } from 'react'
+import {
+  type ChangeEvent,
+  createContext,
+  type KeyboardEvent,
+  type MouseEvent,
+  type RefObject,
+} from 'react'
 import type { UseFloating } from '@internals/utils/floating/useFloating'
 import type {
   CubeDropdownSize,
@@ -12,7 +18,22 @@ export type CubeDropdownContextValue<Item> = {
   floatingProps: UseFloating<HTMLDivElement, HTMLDivElement>
 
   dropdownOpen: boolean
-  toggleDropdownOpen: () => void
+  /** Closes the menu; focus inside it goes back to the trigger first. */
+  closeDropdown: () => void
+
+  /** The trigger button, which keeps focus while the options are browsed. */
+  triggerRef: RefObject<HTMLButtonElement | null>
+  triggerId: string
+  /** The id of the text that names the trigger and the listbox. */
+  triggerTextId: string
+  listboxId: string
+  /** The id of the option that the keyboard is on, while the menu is open. */
+  activeId?: string
+  /** True while the menu was opened with the keyboard. */
+  openedByKeyboardRef: RefObject<boolean>
+  onTriggerClick: (e: MouseEvent<HTMLElement>) => void
+  onKeyDown: (e: KeyboardEvent<HTMLElement>) => void
+  onKeyUp: (e: KeyboardEvent<HTMLElement>) => void
 
   size: CubeDropdownSize
   type: CubeDropdownType
@@ -42,7 +63,16 @@ export const CubeDropdownContext = createContext<
     HTMLDivElement
   >,
   dropdownOpen: false,
-  toggleDropdownOpen: () => {},
+  closeDropdown: () => {},
+  triggerRef: { current: null },
+  triggerId: '',
+  triggerTextId: '',
+  listboxId: '',
+  activeId: undefined,
+  openedByKeyboardRef: { current: false },
+  onTriggerClick: () => {},
+  onKeyDown: () => {},
+  onKeyUp: () => {},
   size: 'md',
   type: 'radio',
   variant: 'regular',

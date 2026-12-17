@@ -1,20 +1,27 @@
 /**
  * The index that ArrowDown, ArrowUp, Home or End moves to in a vertical list,
- * wrapping around its ends, or `undefined` for any other key or an empty list.
- * `currentIndex` is -1 when no item is active yet.
+ * or `undefined` for any other key or an empty list. `currentIndex` is -1 when
+ * no item is active yet. By default the arrows wrap around the ends; with
+ * `wrap` off they stop there.
  */
 export const getNavigationIndex = (
   key: string,
   currentIndex: number,
   count: number,
+  wrap = true,
 ): number | undefined => {
   if (count === 0) return undefined
 
   switch (key) {
     case 'ArrowDown':
-      return (currentIndex + 1) % count
+      return wrap
+        ? (currentIndex + 1) % count
+        : Math.min(currentIndex + 1, count - 1)
     case 'ArrowUp':
-      return currentIndex <= 0 ? count - 1 : currentIndex - 1
+      if (currentIndex === -1) return count - 1
+      return wrap && currentIndex === 0
+        ? count - 1
+        : Math.max(currentIndex - 1, 0)
     case 'Home':
       return 0
     case 'End':
