@@ -374,6 +374,25 @@ describe('CubeSearchBarFilter suggestions as a listbox', () => {
     expect(getCombobox()).toHaveFocus()
   })
 
+  it('leaves the keys to an IME while it composes', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{ArrowDown}')
+    const active = getCombobox().getAttribute('aria-activedescendant')
+
+    // Escape cancels the composition, the arrows pick a candidate, and Enter
+    // confirms one. Safari sends that Enter with keyCode 229.
+    fireEvent.keyDown(getCombobox(), { key: 'ArrowDown', isComposing: true })
+    fireEvent.keyDown(getCombobox(), { key: 'Enter', keyCode: 229 })
+    fireEvent.keyDown(getCombobox(), { key: 'Escape', isComposing: true })
+
+    expect(getCombobox()).toHaveAttribute('aria-activedescendant', active)
+    expect(getCombobox()).toHaveValue('e')
+    expect(isMenuOpen()).toBe(true)
+  })
+
   it('reopens with Down after Escape', async () => {
     const user = userEvent.setup()
     render(<ControlledFilter />)

@@ -121,6 +121,11 @@ export const useListbox = (options: UseListboxOptions) => {
   // For the trigger, and for a filter field in the popup.
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const { key } = event
+    // An IME owns these keys while it composes: Escape cancels the
+    // composition, Enter confirms a candidate, the arrows pick one. Safari
+    // reports the Enter that confirms with keyCode 229 and isComposing false.
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
+
     const isTextField = event.target instanceof HTMLInputElement
     // A new press: an earlier Space may have chosen an option whose keyup this
     // element never got, such as when the choice moved focus elsewhere.

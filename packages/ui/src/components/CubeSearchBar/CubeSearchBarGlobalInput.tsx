@@ -124,6 +124,8 @@ export const CubeSearchBarGlobalInput = (
     restProps.onKeyDown?.(event)
     if (event.defaultPrevented) return
 
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return
+
     // Shift+Delete removes the active recent suggestion.
     if (event.key === 'Delete' && event.shiftKey) {
       const remove = activeId
@@ -190,7 +192,7 @@ export const CubeSearchBarGlobalInput = (
           role="combobox"
           aria-haspopup="listbox"
           aria-expanded={isOpen}
-          aria-controls={listboxId}
+          aria-controls={children ? listboxId : undefined}
           aria-autocomplete="list"
           aria-activedescendant={activeId}
           {...nameProps}

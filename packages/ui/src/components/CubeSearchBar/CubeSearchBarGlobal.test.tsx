@@ -390,6 +390,50 @@ describe('CubeSearchBarGlobal', () => {
     expect(container.firstChild).toHaveClass('cube-skeleton', 'rounded-full')
   })
 
+  it('leaves the keys to an IME while it composes', async () => {
+    const getCombobox = () => screen.getByRole('combobox', { name: 'Search' })
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}')
+    const active = getCombobox().getAttribute('aria-activedescendant')
+
+    fireEvent.keyDown(getCombobox(), { key: 'ArrowDown', isComposing: true })
+    fireEvent.keyDown(getCombobox(), { key: 'Enter', keyCode: 229 })
+    fireEvent.keyDown(getCombobox(), { key: 'Escape', isComposing: true })
+
+    expect(getCombobox()).toHaveAttribute('aria-activedescendant', active)
+    expect(getCombobox()).toHaveValue('no')
+    expect(getOpenMenus()).toHaveLength(1)
+  })
+
+  it('points aria-controls at the list only when there is one', () => {
+    const { rerender } = render(
+      <CubeSearchBarGlobal
+        variant="regular"
+        value=""
+        onChange={() => {}}
+        onInputClear={() => {}}
+      />,
+    )
+    const getInput = () => screen.getByRole('combobox', { name: 'Search' })
+
+    expect(getInput()).not.toHaveAttribute('aria-controls')
+
+    rerender(
+      <CubeSearchBarGlobal
+        variant="regular"
+        value=""
+        onChange={() => {}}
+        onInputClear={() => {}}
+      >
+        {[]}
+      </CubeSearchBarGlobal>,
+    )
+    expect(getInput()).toHaveAttribute('aria-controls')
+  })
+
   it('adds no empty name when there is no placeholder', () => {
     render(<ControlledGlobal placeholder="" />)
 
