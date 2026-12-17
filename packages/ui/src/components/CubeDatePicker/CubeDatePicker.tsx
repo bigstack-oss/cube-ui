@@ -1,4 +1,5 @@
-import { useCallback, useContext, useEffect, useState } from 'react'
+import { useCallback, useContext, useEffect, useId, useState } from 'react'
+import type { Dayjs } from 'dayjs'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { useTimeZoneTime } from '@internals/utils/timeZone/useTimeZoneTime'
 import { CubeDatePickerContext } from './cubeDatePickerContext'
@@ -37,6 +38,24 @@ export const CubeDatePicker = (props: CubeDatePickerProps) => {
     () => displayDates.start ?? now,
   )
 
+  const dialogId = useId()
+  const titleId = useId()
+
+  // One day holds the grid's Tab stop; the arrow keys move it.
+  const [focusedDate, setFocusedDate] = useState<Dayjs>(
+    () => displayDates.start ?? now,
+  )
+
+  const moveFocus = useCallback(
+    (date: Dayjs) => {
+      setFocusedDate(date)
+      setCurrentMonth((month) =>
+        date.isSame(month, 'month') ? month : date.locale(month.locale()),
+      )
+    },
+    [setCurrentMonth],
+  )
+
   const onApply = () => {
     const { start, end } = displayDates
 
@@ -56,15 +75,23 @@ export const CubeDatePicker = (props: CubeDatePickerProps) => {
   }, [onCancelProps])
 
   const toggleCalendarOpen = () => {
-    setIsCalendarOpen((prev) => !prev)
+    if (isCalendarOpen) {
+      setIsCalendarOpen(false)
+      return
+    }
+    // It opens on the selected day, or today, so that is where focus goes.
+    moveFocus(displayDates.start ?? displayDates.end ?? now)
+    setIsCalendarOpen(true)
   }
 
   const onPreviousMonthClick = () => {
     setCurrentMonth(currentMonth.subtract(1, 'month'))
+    setFocusedDate(focusedDate.subtract(1, 'month'))
   }
 
   const onNextMonthClick = () => {
     setCurrentMonth(currentMonth.add(1, 'month'))
+    setFocusedDate(focusedDate.add(1, 'month'))
   }
 
   const floatingProps = useFloating<HTMLButtonElement, HTMLDivElement>({
@@ -105,6 +132,10 @@ export const CubeDatePicker = (props: CubeDatePickerProps) => {
       value={{
         now,
         currentMonth,
+        focusedDate,
+        moveFocus,
+        dialogId,
+        titleId,
         calendarOpen: isCalendarOpen,
         toggleCalendarOpen,
         floatingProps,

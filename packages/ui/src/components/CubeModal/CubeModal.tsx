@@ -1,6 +1,7 @@
 import { useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { twMerge } from 'tailwind-merge'
+import { useModalFocus } from '@internals/hooks/useModalFocus'
 import { MonochromeX } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
@@ -9,7 +10,6 @@ import type { CubeModalProps } from './cubeModalTypes'
 import { backdrop, modal } from './cubeModalStyles'
 import MemoChildren from './MemoChildren'
 import { useCloseModalWithEsc } from './useCloseModalWithEsc'
-import { useModalFocus } from './useModalFocus'
 
 export const CubeModal = (props: CubeModalProps) => {
   const { t } = useCubeUiTranslation()

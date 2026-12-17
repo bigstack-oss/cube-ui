@@ -12,6 +12,7 @@ export const CubeDatePickerTrigger = () => {
     triggerDisabled: disabled,
     calendarOpen: isOpen,
     toggleCalendarOpen,
+    dialogId,
     displayDates,
     testId,
   } = useContext(CubeDatePickerContext)
@@ -26,6 +27,9 @@ export const CubeDatePickerTrigger = () => {
       type="button"
       disabled={disabled}
       onClick={toggleCalendarOpen}
+      aria-haspopup="dialog"
+      aria-expanded={isOpen}
+      aria-controls={dialogId}
       className={trigger({ isSelected, isOpen, disabled })}
       data-testid={testId}
     >

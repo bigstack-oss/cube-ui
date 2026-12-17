@@ -1,5 +1,7 @@
-import { useContext } from 'react'
+import { useContext, type KeyboardEvent } from 'react'
 import { createPortal } from 'react-dom'
+import { useModalFocus } from '@internals/hooks/useModalFocus'
+import { ignoreHeldKey } from '@internals/utils/ignoreHeldKey'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import { CubeButton } from '../CubeButton/CubeButton'
@@ -9,22 +11,54 @@ import { CubeDatePickerInput } from './CubeDatePickerInput'
 import { menu, menuActions, menuInputs } from './cubeDatePickerStyles'
 
 export const CubeDatePickerMenu = () => {
-  const { floatingProps, displayDates, onApply, onReset, testId } = useContext(
-    CubeDatePickerContext,
-  )
+  const {
+    floatingProps,
+    displayDates,
+    calendarOpen,
+    dialogId,
+    titleId,
+    onApply,
+    onReset,
+    onCancel,
+    testId,
+  } = useContext(CubeDatePickerContext)
 
   const { start, end } = displayDates
 
-  const { elementRef, resolvedStyles } = floatingProps
+  const { anchorRef, elementRef, resolvedStyles } = floatingProps
+
+  // Focus goes to the day that holds the grid's Tab stop, stays in the dialog,
+  // and returns to the trigger when it closes.
+  useModalFocus({
+    isOpen: calendarOpen,
+    dialogRef: elementRef,
+    returnFocusRef: anchorRef,
+    getInitialFocus: (dialog) =>
+      dialog.querySelector<HTMLElement>('[role="grid"] button[tabindex="0"]'),
+  })
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== 'Escape') return
+    // Only the date picker closes, not a modal around it, also when held.
+    event.stopPropagation()
+    ignoreHeldKey(event.key)
+    onCancel()
+  }
 
   const { t } = useCubeUiTranslation()
 
   return createPortal(
     <div
       ref={elementRef}
+      id={dialogId}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={titleId}
+      tabIndex={-1}
       className={menu()}
       style={resolvedStyles?.floatingStyle}
       data-testid={testIdOf(testId, 'menu')}
+      onKeyDown={onKeyDown}
     >
       <div className={menuInputs()}>
         <CubeDatePickerInput

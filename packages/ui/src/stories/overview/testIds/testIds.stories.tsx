@@ -280,7 +280,11 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
       { suffix: 'prev', element: 'the previous-month button' },
       { suffix: 'next', element: 'the next-month button' },
       { suffix: 'month', element: 'the month title' },
-      { suffix: 'day', element: 'each day, with data-key as YYYY-MM-DD' },
+      {
+        suffix: 'day',
+        element:
+          'each day (the button inside its grid cell), with data-key as YYYY-MM-DD',
+      },
       { suffix: 'reset', element: 'the Reset button' },
       { suffix: 'apply', element: 'the Apply button' },
     ],

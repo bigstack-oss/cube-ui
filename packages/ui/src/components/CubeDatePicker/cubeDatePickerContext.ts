@@ -6,6 +6,18 @@ import type { CubeDatePickerDates } from './cubeDatePickerTypes'
 export type CubeDatePickerContextValue = {
   now: Dayjs
   currentMonth: Dayjs
+  /**
+   * The day that holds the grid's one Tab stop, and the one the arrow keys
+   * start from.
+   */
+  focusedDate: Dayjs
+  /**
+   * Makes `date` the focused day and shows its month.
+   */
+  moveFocus: (date: Dayjs) => void
+  dialogId: string
+  /** The month title, which names the dialog and the grid. */
+  titleId: string
   calendarOpen: boolean
   toggleCalendarOpen: () => void
   floatingProps: UseFloating<HTMLButtonElement, HTMLDivElement>
@@ -27,6 +39,10 @@ export type CubeDatePickerContextValue = {
 export const CubeDatePickerContext = createContext<CubeDatePickerContextValue>({
   now: dayjs(),
   currentMonth: dayjs(),
+  focusedDate: dayjs(),
+  moveFocus: () => {},
+  dialogId: '',
+  titleId: '',
   calendarOpen: false,
   toggleCalendarOpen: () => {},
   floatingProps: undefined as unknown as UseFloating<

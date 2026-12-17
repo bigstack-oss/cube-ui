@@ -1,8 +1,17 @@
-import { useEffect, type RefObject } from 'react'
+import { useEffect, useRef, type RefObject } from 'react'
 
 type UseModalFocusOptions = {
   isOpen: boolean
   dialogRef: RefObject<HTMLElement | null>
+  /**
+   * Where focus goes when the dialog opens, when it is not the first control.
+   */
+  getInitialFocus?: (dialog: HTMLElement) => HTMLElement | null | undefined
+  /**
+   * Where focus goes back to when the dialog closes, when it is not the control
+   * that had focus as it opened (a mouse click does not focus a button in Safari).
+   */
+  returnFocusRef?: RefObject<HTMLElement | null>
 }
 
 const tabbableSelector = [
@@ -58,7 +67,13 @@ const getTabbables = (dialog: HTMLElement): HTMLElement[] =>
  * own portal, is left alone: only the dialog's first and last control wrap around.
  */
 export const useModalFocus = (options: UseModalFocusOptions): void => {
-  const { isOpen, dialogRef } = options
+  const { isOpen, dialogRef, getInitialFocus, returnFocusRef } = options
+
+  // The latest callback, without opening the dialog again each time it changes.
+  const getInitialFocusRef = useRef(getInitialFocus)
+  useEffect(() => {
+    getInitialFocusRef.current = getInitialFocus
+  })
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -69,7 +84,7 @@ export const useModalFocus = (options: UseModalFocusOptions): void => {
     const opener = document.activeElement
     const [first] = getTabbables(dialog)
     // The dialog itself takes focus when it holds nothing that can.
-    ;(first ?? dialog).focus()
+    ;(getInitialFocusRef.current?.(dialog) ?? first ?? dialog).focus()
 
     const onKeyDown = (e: KeyboardEvent): void => {
       if (e.key !== 'Tab') {
@@ -118,14 +133,17 @@ export const useModalFocus = (options: UseModalFocusOptions): void => {
       const active = document.activeElement
       const focusIsFree =
         !active || active === document.body || dialog.contains(active)
+      // The node as it is now: the trigger may have been re-rendered since.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      const target = returnFocusRef?.current ?? opener
       if (
         focusIsFree &&
-        opener instanceof HTMLElement &&
-        opener !== document.body &&
-        opener.isConnected
+        target instanceof HTMLElement &&
+        target !== document.body &&
+        target.isConnected
       ) {
-        opener.focus()
+        target.focus()
       }
     }
-  }, [isOpen, dialogRef])
+  }, [isOpen, dialogRef, returnFocusRef])
 }
