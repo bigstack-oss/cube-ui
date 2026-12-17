@@ -37,7 +37,10 @@ const FilterExample = (props: FilterExampleProps) => {
         ? mockOptions
             .filter((item) => matches(item.label, value))
             .map(({ label, option, description }) => (
-              <CubeSearchBarFilter.Item key={label}>
+              <CubeSearchBarFilter.Item
+                key={label}
+                onClick={() => setValue(label)}
+              >
                 <div className="grid grid-cols-4 gap-2">
                   <div className="col-span-2">{label}</div>
                   <div className="col-span-1">{option}</div>
@@ -71,7 +74,7 @@ const meta: Meta<CubeSearchBarFilterProps> = {
     docs: {
       description: {
         component:
-          'A search input for filtering a list or table. While it has a value, the `CubeSearchBarFilter.Item` children show in a menu below it; clicking outside closes the menu. Type in the Playground to see the menu. Other `<input>` props pass through.\n\n**Test IDs:** `data-testid` goes on the `<input>`; the parts get `<test-id>-clear`, `-menu` and `-option` (each with `data-key`). See Overview / Test IDs.',
+          'A search input for filtering a list or table. While it has a value, the `CubeSearchBarFilter.Item` children show in a menu below it; clicking outside closes the menu. Type in the Playground to see the menu.\n\n**Keyboard:** the input is a combobox and the menu a listbox. Focus stays in the input; Down and Up move through the items (Up from the first goes back to the text), Enter runs the active item, Escape closes the menu and then, when it is already closed, clears the text. With no active item, Enter does what it did before. Other `<input>` props pass through.\n\n**Test IDs:** `data-testid` goes on the `<input>`; the parts get `<test-id>-clear`, `-menu` and `-option` (each with `data-key`). See Overview / Test IDs.',
       },
       page: CubeSearchBarFilterDocs,
     },

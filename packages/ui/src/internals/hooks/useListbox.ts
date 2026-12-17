@@ -34,6 +34,17 @@ type UseListboxOptions = {
   preferSelected?: boolean
   /** The active option goes back to the start when this value changes. */
   resetKey?: unknown
+  /**
+   * For a text field that suggests options as you type. No option is active
+   * when the popup opens or the text changes, so Enter still submits the text;
+   * Down picks the first option, and Up from the first goes back to the text.
+   */
+  autocomplete?: boolean
+  /**
+   * Escape while the popup is closed. Return true when it did something, such
+   * as clearing the text; the key then goes no further (a modal stays open).
+   */
+  onEscapeWhenClosed?: () => boolean
 }
 
 /**
@@ -47,7 +58,16 @@ type UseListboxOptions = {
  * Options are found in the DOM, so filtering needs no help from the caller.
  */
 export const useListbox = (options: UseListboxOptions) => {
-  const { isOpen, open, close, popupRef, preferSelected, resetKey } = options
+  const {
+    isOpen,
+    open,
+    close,
+    popupRef,
+    preferSelected,
+    resetKey,
+    autocomplete = false,
+    onEscapeWhenClosed,
+  } = options
 
   const [activeId, setActiveId] = useState<string>()
   /** True while the popup was opened with the keyboard. */
@@ -57,6 +77,7 @@ export const useListbox = (options: UseListboxOptions) => {
   // The first enabled option, or the selected one. A popup with nothing to
   // choose makes its only row active, so it is announced.
   const getInitialId = useCallback((): string | undefined => {
+    if (autocomplete) return undefined
     const all = getOptions(popupRef.current)
     const enabled = all.filter((option) => !isDisabled(option))
     const selected = preferSelected
@@ -65,7 +86,7 @@ export const useListbox = (options: UseListboxOptions) => {
         )
       : undefined
     return (selected ?? enabled[0] ?? all[0])?.id || undefined
-  }, [popupRef, preferSelected])
+  }, [popupRef, preferSelected, autocomplete])
 
   const openByKeyboard = () => {
     openedByKeyboardRef.current = true
@@ -89,6 +110,10 @@ export const useListbox = (options: UseListboxOptions) => {
   const move = (key: string) => {
     const all = getOptions(popupRef.current)
     const current = all.findIndex((option) => option.id === activeId)
+    if (autocomplete && key === 'ArrowUp' && current === 0) {
+      setActiveId(undefined)
+      return
+    }
     const next = getNavigationIndex(key, current, all.length, false)
     if (next !== undefined) setActiveId(all[next]?.id)
   }
@@ -105,6 +130,10 @@ export const useListbox = (options: UseListboxOptions) => {
       if (key === 'ArrowDown' || key === 'ArrowUp') {
         event.preventDefault()
         openByKeyboard()
+      } else if (key === 'Escape' && onEscapeWhenClosed?.()) {
+        // Held, it would reach a modal once the text is gone.
+        event.stopPropagation()
+        ignoreHeldKey(key)
       }
       return
     }

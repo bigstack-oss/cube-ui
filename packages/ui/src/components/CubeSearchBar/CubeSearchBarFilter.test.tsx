@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react'
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import i18n from '@i18n/i18n'
+import { CubeModal } from '../CubeModal/CubeModal'
 import { CubeSearchBarFilter } from './CubeSearchBarFilter'
 import type { CubeSearchBarFilterProps } from './cubeSearchBarTypes'
 
@@ -42,7 +43,7 @@ const ControlledFilter = (props: FilterProps) => {
   )
 }
 
-const getInput = () => screen.getByRole('textbox')
+const getInput = () => screen.getByRole('combobox', { name: 'Search' })
 
 // The menu is portaled to `document.body` and hidden with
 // `visibility: hidden` while closed.
@@ -138,15 +139,19 @@ describe('CubeSearchBarFilter', () => {
       />,
     )
 
-    expect(getInput()).toHaveAttribute('placeholder', 'Find a node')
-    expect(getInput()).toHaveAttribute('id', 'node-search')
-    expect(getInput()).toHaveClass('w-[300px]')
+    // The placeholder is also the input's name, unless the app gives one.
+    const input = screen.getByRole('combobox', { name: 'Find a node' })
+    expect(input).toHaveAttribute('placeholder', 'Find a node')
+    expect(input).toHaveAttribute('id', 'node-search')
+    expect(input).toHaveClass('w-[300px]')
   })
 
   it('shows a skeleton while loading', () => {
     const { container } = render(<ControlledFilter isLoading />)
 
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('combobox', { name: 'Search' }),
+    ).not.toBeInTheDocument()
     expect(container.firstChild).toHaveClass(
       'cube-skeleton',
       'h-[34px]',
@@ -158,7 +163,8 @@ describe('CubeSearchBarFilter', () => {
     await act(() => i18n.changeLanguage('zh-TW'))
     render(<ControlledFilter />)
 
-    expect(getInput()).toHaveAttribute('placeholder', '搜尋')
+    const input = screen.getByRole('combobox', { name: '搜尋' })
+    expect(input).toHaveAttribute('placeholder', '搜尋')
 
     await act(() => i18n.changeLanguage('en-US'))
   })
@@ -213,7 +219,7 @@ describe('CubeSearchBarFilter test IDs', () => {
       const user = userEvent.setup()
       render(<Harness testId={testId} />)
 
-      await user.type(screen.getByRole('textbox'), 'net')
+      await user.type(screen.getByRole('combobox', { name: 'Search' }), 'net')
 
       expect(document.body.querySelector('[data-testid]')).toBeNull()
       expect(document.body.querySelector('[data-key]')).toBeNull()
@@ -226,7 +232,7 @@ describe('CubeSearchBarFilter keyboard', () => {
     const user = userEvent.setup()
     render(<ControlledFilter placeholder="Search" initialValue="app" />)
 
-    const input = screen.getByRole('textbox')
+    const input = screen.getByRole('combobox', { name: 'Search' })
     screen.getByRole('button', { name: 'Clear Search' }).focus()
     await user.keyboard('{Enter}')
 
@@ -241,7 +247,7 @@ describe('CubeSearchBarFilter keyboard', () => {
     screen.getByRole('button', { name: 'Clear Search' }).focus()
     await user.keyboard(' ')
 
-    expect(screen.getByRole('textbox')).toHaveValue('')
+    expect(screen.getByRole('combobox', { name: 'Search' })).toHaveValue('')
   })
 
   it('disables "Clear Search" when the search bar is disabled', () => {
@@ -260,7 +266,7 @@ describe('CubeSearchBarFilter keyboard', () => {
       <ControlledFilter placeholder="Search" ref={ref} />,
     )
 
-    await user.type(screen.getByRole('textbox'), 'ap')
+    await user.type(screen.getByRole('combobox', { name: 'Search' }), 'ap')
     expect(ref).toHaveBeenCalledOnce()
 
     unmount()
@@ -271,5 +277,174 @@ describe('CubeSearchBarFilter keyboard', () => {
     render(<ControlledFilter placeholder="Search" />)
 
     expect(document.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
+  })
+})
+
+describe('CubeSearchBarFilter suggestions as a listbox', () => {
+  const getCombobox = () => screen.getByRole('combobox', { name: 'Search' })
+  const activeOption = () => {
+    const id = getCombobox().getAttribute('aria-activedescendant')
+    return id ? document.getElementById(id) : null
+  }
+
+  it('is a named combobox that controls a listbox of items', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'false')
+    expect(getCombobox()).toHaveAttribute('aria-autocomplete', 'list')
+
+    await user.type(getCombobox(), 'e')
+
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'true')
+    const listbox = screen.getByRole('listbox', { name: 'Search' })
+    expect(getCombobox()).toHaveAttribute('aria-controls', listbox.id)
+    expect(
+      screen.getAllByRole('option').map((option) => option.textContent),
+    ).toEqual(options)
+  })
+
+  it('names the input after a custom placeholder or an aria-label', () => {
+    const { rerender } = render(<ControlledFilter placeholder="Filter rows" />)
+    expect(
+      screen.getByRole('combobox', { name: 'Filter rows' }),
+    ).toBeInTheDocument()
+
+    rerender(<ControlledFilter aria-label="Narrow the table" />)
+    expect(
+      screen.getByRole('combobox', { name: 'Narrow the table' }),
+    ).toBeInTheDocument()
+  })
+
+  it('picks the second item with Down, Down, Enter while focus stays in the input', async () => {
+    const user = userEvent.setup()
+    const onItemClick = vi.fn()
+    render(<ControlledFilter onItemClick={onItemClick} />)
+
+    await user.type(getCombobox(), 'e')
+    expect(getCombobox()).not.toHaveAttribute('aria-activedescendant')
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('Suggestion')
+    await user.keyboard('{ArrowDown}{Enter}')
+
+    expect(onItemClick).toHaveBeenCalledExactlyOnceWith('Recommendation')
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('moves back to the text with Up from the first item, and stops at the last', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{ArrowDown}{ArrowUp}')
+    expect(activeOption()).toBeNull()
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('Alternative')
+  })
+
+  it('does not choose anything with Enter while no item is active', async () => {
+    const user = userEvent.setup()
+    const onItemClick = vi.fn()
+    render(<ControlledFilter onItemClick={onItemClick} />)
+
+    await user.type(getCombobox(), 'e')
+    const notPrevented = fireEvent.keyDown(getCombobox(), { key: 'Enter' })
+
+    expect(notPrevented).toBe(true)
+    expect(onItemClick).not.toHaveBeenCalled()
+  })
+
+  it('closes the list with Escape, then clears the text with the next one', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{Escape}')
+    expect(isMenuOpen()).toBe(false)
+    expect(getCombobox()).toHaveValue('e')
+
+    await user.keyboard('{Escape}')
+    expect(getCombobox()).toHaveValue('')
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('reopens with Down after Escape', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{Escape}{ArrowDown}{ArrowDown}')
+
+    expect(isMenuOpen()).toBe(true)
+    expect(activeOption()).toHaveTextContent('Suggestion')
+  })
+
+  it('lets Escape reach a modal when there is nothing to close or clear', async () => {
+    const user = userEvent.setup()
+    const onCloseClick = vi.fn()
+    render(
+      <CubeModal title="Find" isOpen onCloseClick={onCloseClick}>
+        <ControlledFilter />
+      </CubeModal>,
+    )
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{Escape}{Escape}')
+    // Closing the list and clearing the text used up two presses.
+    expect(getCombobox()).toHaveFocus()
+
+    // The modal's own rule: Escape first leaves a focused field, then closes.
+    await user.keyboard('{Escape}')
+    expect(getCombobox()).not.toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(onCloseClick).toHaveBeenCalledOnce()
+  })
+
+  it('keeps focus in the input when an item is pressed with the mouse', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    const notPrevented = fireEvent.mouseDown(
+      screen.getByRole('option', { name: 'Suggestion' }),
+    )
+
+    expect(notPrevented).toBe(false)
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('keeps the keys of a consumer onKeyDown working, and lets it stop ours', async () => {
+    const user = userEvent.setup()
+    const onKeyDown = vi.fn((e: React.KeyboardEvent) => {
+      if (e.key === 'ArrowDown') e.preventDefault()
+    })
+    render(<ControlledFilter onKeyDown={onKeyDown} />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{ArrowDown}')
+
+    expect(onKeyDown).toHaveBeenCalled()
+    expect(activeOption()).toBeNull()
+  })
+
+  it('outlines the active item', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{ArrowDown}')
+
+    expect(activeOption()).toHaveClass('outline-2')
+  })
+
+  it('has no accessibility violations while the list is open', async () => {
+    const user = userEvent.setup()
+    render(<ControlledFilter />)
+    await user.type(getCombobox(), 'e')
+    await user.keyboard('{ArrowDown}')
+
+    expect(
+      await axe(document.body, { rules: { region: { enabled: false } } }),
+    ).toHaveNoViolations()
   })
 })

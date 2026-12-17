@@ -6,7 +6,6 @@ import {
   Primary,
   Title,
 } from '@storybook/addon-docs/blocks'
-import { noop } from 'lodash'
 import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
 import { CubeSearchBarGlobal } from '@components/CubeSearchBar/CubeSearchBarGlobal'
@@ -38,6 +37,9 @@ const GlobalExample = (props: GlobalExampleProps) => {
 
   const [value, setValue] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>()
+  const [recentSuggestions, setRecentSuggestions] = useState(
+    mockRecentSuggestions,
+  )
 
   const items = isNoData
     ? []
@@ -48,19 +50,23 @@ const GlobalExample = (props: GlobalExampleProps) => {
             <CubeSearchBarGlobal.Item
               key={suggestion}
               type="suggestion"
-              onClick={noop}
+              onClick={() => setValue(suggestion)}
             >
               {suggestion}
             </CubeSearchBarGlobal.Item>
           )),
-        ...mockRecentSuggestions
+        ...recentSuggestions
           .filter((suggestion) => matches(suggestion, value))
           .map((suggestion) => (
             <CubeSearchBarGlobal.Item
               key={suggestion}
               type="recentSuggestion"
-              onClick={noop}
-              onSuggestionClear={noop}
+              onClick={() => setValue(suggestion)}
+              onSuggestionClear={() =>
+                setRecentSuggestions((prev) =>
+                  prev.filter((recent) => recent !== suggestion),
+                )
+              }
             >
               {suggestion}
             </CubeSearchBarGlobal.Item>
@@ -129,7 +135,7 @@ const meta: Meta<CubeSearchBarGlobalStoryArgs> = {
     docs: {
       description: {
         component:
-          'A rounded search input for searching across the product. While it has a value, the `CubeSearchBarGlobal.Item` suggestions show in a menu below it. The `category` variant adds a category picker on the right; it is a combobox with a listbox, and works with the keyboard like the Dropdown (Enter, Space or the arrow keys open it, the arrows move, Enter chooses, Escape closes). Type in the Playground to see the suggestions. Other `<input>` props pass through.\n\n**Test IDs:** `data-testid` goes on the `<input>`; the parts get `<test-id>-clear`, `-menu`, `-option` (each with `data-key`) and `-option-clear`, and the category picker `-category-trigger`, `-category-menu`, `-category-option` and `-category-empty`. See Overview / Test IDs.',
+          'A rounded search input for searching across the product. While it has a value, the `CubeSearchBarGlobal.Item` suggestions show in a menu below it. The `category` variant adds a category picker on the right; it is a combobox with a listbox, and works with the keyboard like the Dropdown (Enter, Space or the arrow keys open it, the arrows move, Enter chooses, Escape closes). Type in the Playground to see the suggestions.\n\n**Keyboard:** the input is a combobox and the suggestions a listbox. Focus stays in the input; Down and Up move through the suggestions (Up from the first goes back to the text), Enter runs the active one, Shift+Delete removes an active recent suggestion, and Escape closes the list and then, when it is already closed, clears the text. With no active suggestion, Enter does what it did before. The × icon of a recent suggestion is for the mouse only. Other `<input>` props pass through.\n\n**Test IDs:** `data-testid` goes on the `<input>`; the parts get `<test-id>-clear`, `-menu`, `-option` (each with `data-key`) and `-option-clear`, and the category picker `-category-trigger`, `-category-menu`, `-category-option` and `-category-empty`. See Overview / Test IDs.',
       },
       page: CubeSearchBarGlobalDocs,
     },

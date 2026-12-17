@@ -54,6 +54,7 @@
   "component.searchBar.global.noCategory": "無類別",
   "component.searchBar.global.search": "搜尋",
   "component.searchBar.clear": "清除搜尋",
+  "component.searchBar.global.removeHint": "按 Shift+Delete 移除",
   "component.searchBar.global.removeSuggestion": "移除 {{suggestion}}",
   "component.sideBar.dataCenterTime": "資料中心時間：",
   "component.table.noResult": "無資料",

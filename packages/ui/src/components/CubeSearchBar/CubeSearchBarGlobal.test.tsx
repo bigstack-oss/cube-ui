@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import i18n from '@i18n/i18n'
+import { CubeModal } from '../CubeModal/CubeModal'
 import { CubeSearchBarGlobal } from './CubeSearchBarGlobal'
 import type { CubeSearchBarGlobalProps } from './cubeSearchBarTypes'
 
@@ -15,6 +16,9 @@ type GlobalProps = {
   onSuggestionClick?: (value: string) => void
   onSuggestionClear?: (value: string) => void
   onCategoryClick?: (category: string) => void
+  placeholder?: string
+  'aria-label'?: string
+  'aria-labelledby'?: string
 }
 
 // A controlled global search bar with one suggestion and one recent suggestion.
@@ -28,6 +32,7 @@ const ControlledGlobal = (props: GlobalProps) => {
     onSuggestionClick = () => {},
     onSuggestionClear = () => {},
     onCategoryClick = () => {},
+    ...inputProps
   } = props
 
   const [value, setValue] = useState(initialValue)
@@ -54,6 +59,7 @@ const ControlledGlobal = (props: GlobalProps) => {
     : []
 
   const common = {
+    ...inputProps,
     isLoading,
     value,
     onChange: (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -85,7 +91,7 @@ const ControlledGlobal = (props: GlobalProps) => {
   )
 }
 
-const getInput = () => screen.getByRole('textbox')
+const getInput = () => screen.getByRole('combobox', { name: 'Search' })
 
 // Portaled menus are hidden with `visibility: hidden` while closed.
 const getOpenMenus = () =>
@@ -378,7 +384,9 @@ describe('CubeSearchBarGlobal', () => {
   it('shows a rounded skeleton while loading', () => {
     const { container } = render(<ControlledGlobal isLoading />)
 
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('combobox', { name: 'Search' }),
+    ).not.toBeInTheDocument()
     expect(container.firstChild).toHaveClass('cube-skeleton', 'rounded-full')
   })
 
@@ -387,7 +395,10 @@ describe('CubeSearchBarGlobal', () => {
     await act(() => i18n.changeLanguage('zh-TW'))
     render(<ControlledGlobal variant="category" categories={[]} />)
 
-    expect(getInput()).toHaveAttribute('placeholder', '搜尋')
+    expect(screen.getByRole('combobox', { name: '搜尋' })).toHaveAttribute(
+      'placeholder',
+      '搜尋',
+    )
     await user.click(screen.getByText('類別'))
     expect(getOpenMenus()[0]).toHaveTextContent('無類別')
 
@@ -483,7 +494,7 @@ describe('CubeSearchBarGlobal test IDs', () => {
       const user = userEvent.setup()
       render(<Harness testId={testId} />)
 
-      await user.type(screen.getByRole('textbox'), 'net')
+      await user.type(screen.getByRole('combobox', { name: 'Search' }), 'net')
 
       expect(document.body.querySelector('[data-testid]')).toBeNull()
       expect(document.body.querySelector('[data-key]')).toBeNull()
@@ -496,7 +507,7 @@ describe('CubeSearchBarGlobal keyboard', () => {
     const user = userEvent.setup()
     render(<ControlledGlobal initialValue="node" withItems={false} />)
 
-    const input = screen.getByRole('textbox')
+    const input = screen.getByRole('combobox', { name: 'Search' })
     screen.getByRole('button', { name: 'Clear Search' }).focus()
     await user.keyboard('{Enter}')
 
@@ -536,24 +547,23 @@ describe('CubeSearchBarGlobal keyboard', () => {
     }
     const { unmount } = render(<Search />)
 
-    await user.type(screen.getByRole('textbox'), 'no')
+    await user.type(screen.getByRole('combobox', { name: 'Search' }), 'no')
     expect(ref).toHaveBeenCalledOnce()
 
     unmount()
     expect(cleanup).toHaveBeenCalledOnce()
   })
 
-  it('returns focus to the input after removing a recent suggestion', async () => {
+  it('returns focus to the input after removing a recent suggestion with the mouse', async () => {
     const user = userEvent.setup()
     render(<ControlledGlobal initialValue="node" />)
 
-    screen.getByRole('button', { name: 'Remove node-2' }).focus()
-    await user.keyboard('{Enter}')
+    await user.click(screen.getByTitle('Remove node-2'))
 
-    expect(screen.getByRole('textbox')).toHaveFocus()
+    expect(screen.getByRole('combobox', { name: 'Search' })).toHaveFocus()
   })
 
-  it('removes a recent suggestion with Enter and Space, without choosing it', async () => {
+  it('removes a recent suggestion with a click, without choosing it', async () => {
     const user = userEvent.setup()
     const onSuggestionClick = vi.fn()
     const onSuggestionClear = vi.fn()
@@ -565,15 +575,291 @@ describe('CubeSearchBarGlobal keyboard', () => {
       />,
     )
 
-    const button = screen.getByRole('button', { name: 'Remove node-2' })
-    button.focus()
-    await user.keyboard('{Enter}')
-    // Focus is back on the input after a remove; focus the button again.
-    button.focus()
-    await user.keyboard(' ')
+    await user.click(screen.getByTitle('Remove node-2'))
 
-    expect(onSuggestionClear).toHaveBeenCalledTimes(2)
-    expect(onSuggestionClear).toHaveBeenCalledWith('node-2')
+    expect(onSuggestionClear).toHaveBeenCalledExactlyOnceWith('node-2')
     expect(onSuggestionClick).not.toHaveBeenCalled()
+  })
+})
+
+describe('CubeSearchBarGlobal suggestions as a listbox', () => {
+  const getCombobox = () => screen.getByRole('combobox', { name: 'Search' })
+  const activeOption = () => {
+    const id = getCombobox().getAttribute('aria-activedescendant')
+    return id ? document.getElementById(id) : null
+  }
+
+  it('is a named combobox that controls a listbox of suggestions', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'false')
+    expect(getCombobox()).toHaveAttribute('aria-autocomplete', 'list')
+    expect(getCombobox()).toHaveAttribute('aria-haspopup', 'listbox')
+
+    await user.type(getCombobox(), 'no')
+
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'true')
+    const listbox = screen.getByRole('listbox', { name: 'Search' })
+    expect(getCombobox()).toHaveAttribute('aria-controls', listbox.id)
+    expect(screen.getAllByRole('option')).toHaveLength(2)
+    expect(screen.getByRole('option', { name: 'node-1' })).toBeInTheDocument()
+    expect(screen.getByRole('option', { name: 'node-2' })).toBeInTheDocument()
+  })
+
+  it('names the input after a custom placeholder, an aria-label or aria-labelledby', () => {
+    const { rerender } = render(<ControlledGlobal placeholder="Search nodes" />)
+    expect(
+      screen.getByRole('combobox', { name: 'Search nodes' }),
+    ).toBeInTheDocument()
+
+    rerender(<ControlledGlobal aria-label="Find anything" />)
+    expect(
+      screen.getByRole('combobox', { name: 'Find anything' }),
+    ).toBeInTheDocument()
+
+    rerender(
+      <>
+        <span id="heading">Global lookup</span>
+        <ControlledGlobal aria-labelledby="heading" />
+      </>,
+    )
+    expect(
+      screen.getByRole('combobox', { name: 'Global lookup' }),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps no suggestion active while typing, so Enter still submits the text', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClick = vi.fn()
+    render(<ControlledGlobal onSuggestionClick={onSuggestionClick} />)
+
+    await user.type(getCombobox(), 'no')
+    expect(getCombobox()).not.toHaveAttribute('aria-activedescendant')
+
+    const notPrevented = fireEvent.keyDown(getCombobox(), { key: 'Enter' })
+
+    expect(notPrevented).toBe(true)
+    expect(onSuggestionClick).not.toHaveBeenCalled()
+  })
+
+  it('moves with Down and Up while focus stays in the input, and Up from the first goes back to the text', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('node-1')
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('node-2')
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('node-2')
+    await user.keyboard('{ArrowUp}')
+    expect(activeOption()).toHaveTextContent('node-1')
+    await user.keyboard('{ArrowUp}')
+    expect(activeOption()).toBeNull()
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('chooses the active suggestion with Enter and keeps focus in the input', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClick = vi.fn()
+    render(<ControlledGlobal onSuggestionClick={onSuggestionClick} />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}{ArrowDown}{Enter}')
+
+    expect(onSuggestionClick).toHaveBeenCalledExactlyOnceWith('node-2')
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('keeps Space, Home and End for the text', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClick = vi.fn()
+    render(<ControlledGlobal onSuggestionClick={onSuggestionClick} />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown} {Home}{End}')
+
+    expect(getCombobox()).toHaveValue('no ')
+    expect(onSuggestionClick).not.toHaveBeenCalled()
+  })
+
+  it('goes back to no active suggestion when the text changes', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).not.toBeNull()
+    await user.keyboard('d')
+
+    expect(activeOption()).toBeNull()
+  })
+
+  it('closes the list with Escape, keeps the text, and Down opens it again', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{Escape}')
+
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'false')
+    expect(getCombobox()).toHaveValue('no')
+    expect(getCombobox()).toHaveFocus()
+
+    await user.keyboard('{ArrowDown}')
+    expect(getCombobox()).toHaveAttribute('aria-expanded', 'true')
+    expect(activeOption()).toBeNull()
+    await user.keyboard('{ArrowDown}')
+    expect(activeOption()).toHaveTextContent('node-1')
+  })
+
+  it('clears the text with Escape when the list is already closed', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{Escape}{Escape}')
+
+    expect(getCombobox()).toHaveValue('')
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('leaves a modal open for the Escape that closes the list or clears the text, but not for the next', async () => {
+    const user = userEvent.setup()
+    const onCloseClick = vi.fn()
+    render(
+      <CubeModal title="Find" isOpen onCloseClick={onCloseClick}>
+        <ControlledGlobal />
+      </CubeModal>,
+    )
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{Escape}')
+    await user.keyboard('{Escape}')
+    expect(getCombobox()).toHaveValue('')
+    // Closing the list and clearing the text used up two presses.
+    expect(getCombobox()).toHaveFocus()
+
+    // The modal's own rule: Escape first leaves a focused field, then closes.
+    await user.keyboard('{Escape}')
+    expect(getCombobox()).not.toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(onCloseClick).toHaveBeenCalledOnce()
+  })
+
+  it('does not let a held Escape that cleared the text reach a modal', async () => {
+    const user = userEvent.setup()
+    const onCloseClick = vi.fn()
+    render(
+      <CubeModal title="Find" isOpen onCloseClick={onCloseClick}>
+        <ControlledGlobal />
+      </CubeModal>,
+    )
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{Escape}')
+    fireEvent.keyDown(getCombobox(), { key: 'Escape' })
+    expect(getCombobox()).toHaveValue('')
+    fireEvent.keyDown(getCombobox(), { key: 'Escape', repeat: true })
+    fireEvent.keyUp(getCombobox(), { key: 'Escape' })
+
+    // The repeat did not reach the modal, which would have blurred the input.
+    expect(getCombobox()).toHaveFocus()
+    expect(onCloseClick).not.toHaveBeenCalled()
+  })
+
+  it('removes the active recent suggestion with Shift+Delete and stays in the input', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClear = vi.fn()
+    const onSuggestionClick = vi.fn()
+    render(
+      <ControlledGlobal
+        onSuggestionClear={onSuggestionClear}
+        onSuggestionClick={onSuggestionClick}
+      />,
+    )
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}{ArrowDown}{Shift>}{Delete}{/Shift}')
+
+    expect(onSuggestionClear).toHaveBeenCalledExactlyOnceWith('node-2')
+    expect(onSuggestionClick).not.toHaveBeenCalled()
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('ignores Shift+Delete on a plain suggestion, and Delete alone on any', async () => {
+    const user = userEvent.setup()
+    const onSuggestionClear = vi.fn()
+    render(<ControlledGlobal onSuggestionClear={onSuggestionClear} />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}{Shift>}{Delete}{/Shift}')
+    await user.keyboard('{ArrowDown}{Delete}')
+
+    expect(onSuggestionClear).not.toHaveBeenCalled()
+  })
+
+  it('describes a recent suggestion with the key that removes it', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+
+    expect(
+      screen.getByRole('option', { name: 'node-2' }),
+    ).toHaveAccessibleDescription('Press Shift+Delete to remove')
+    expect(
+      screen.getByRole('option', { name: 'node-1' }),
+    ).not.toHaveAccessibleDescription()
+  })
+
+  it('makes the remove icon a plain element, so an option holds no control', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    const remove = screen.getByTitle('Remove node-2')
+
+    expect(remove.tagName).toBe('SPAN')
+    expect(remove).toHaveAttribute('aria-hidden', 'true')
+    expect(
+      screen.queryByRole('button', { name: /Remove/, hidden: true }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('keeps focus in the input when a suggestion is pressed with the mouse', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    const notPrevented = fireEvent.mouseDown(
+      screen.getByRole('option', { name: 'node-1' }),
+    )
+
+    expect(notPrevented).toBe(false)
+    expect(getCombobox()).toHaveFocus()
+  })
+
+  it('outlines the active suggestion', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal />)
+
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}')
+
+    expect(activeOption()).toHaveClass('outline-2')
+  })
+
+  it('has no accessibility violations while the list is open', async () => {
+    const user = userEvent.setup()
+    render(<ControlledGlobal variant="category" />)
+    await user.type(getCombobox(), 'no')
+    await user.keyboard('{ArrowDown}')
+
+    expect(
+      await axe(document.body, { rules: { region: { enabled: false } } }),
+    ).toHaveNoViolations()
   })
 })

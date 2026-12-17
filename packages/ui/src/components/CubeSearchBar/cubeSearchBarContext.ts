@@ -12,6 +12,14 @@ export const CubeSearchBarFocusInputContext = createContext<() => void>(
   () => {},
 )
 
+/**
+ * The id of the suggestion that the keyboard is on, so each suggestion can
+ * show it. The input announces it with `aria-activedescendant`.
+ */
+export const CubeSearchBarActiveIdContext = createContext<string | undefined>(
+  undefined,
+)
+
 export const CubeSearchBarTestIdContext = createContext<string | undefined>(
   undefined,
 )

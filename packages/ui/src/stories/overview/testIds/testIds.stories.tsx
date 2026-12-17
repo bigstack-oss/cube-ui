@@ -133,7 +133,11 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
       { suffix: 'clear', element: 'the clear icon' },
       { suffix: 'menu', element: 'the suggestions, rendered in a portal' },
       { suffix: 'option', element: 'each suggestion, with data-key' },
-      { suffix: 'option-clear', element: "a recent suggestion's remove icon" },
+      {
+        suffix: 'option-clear',
+        element:
+          "a recent suggestion's remove icon (a plain element, not a button)",
+      },
       { suffix: 'category-trigger', element: 'the category picker' },
       { suffix: 'category-menu', element: 'its menu' },
       { suffix: 'category-option', element: 'each category, with data-key' },

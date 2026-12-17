@@ -1,6 +1,9 @@
-import { useContext } from 'react'
+import { useContext, useId } from 'react'
 import { testIdOf } from '@utils/testId'
-import { CubeSearchBarTestIdContext } from './cubeSearchBarContext'
+import {
+  CubeSearchBarActiveIdContext,
+  CubeSearchBarTestIdContext,
+} from './cubeSearchBarContext'
 import { filterItem } from './cubeSearchBarStyles'
 import type { CubeSearchBarFilterItemProps } from './cubeSearchBarTypes'
 
@@ -8,6 +11,9 @@ export const CubeSearchBarFilterItem = (
   props: CubeSearchBarFilterItemProps,
 ) => {
   const { children, onClick, 'data-key': keyProp } = props
+
+  const id = useId()
+  const isActive = useContext(CubeSearchBarActiveIdContext) === id
 
   const optionTestId = testIdOf(
     useContext(CubeSearchBarTestIdContext),
@@ -20,7 +26,10 @@ export const CubeSearchBarFilterItem = (
 
   return (
     <div
-      className={filterItem()}
+      id={id}
+      role="option"
+      aria-selected={false}
+      className={filterItem({ isActive })}
       data-testid={optionTestId}
       data-key={testKey}
       onClick={onClick}

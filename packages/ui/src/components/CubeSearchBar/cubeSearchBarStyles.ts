@@ -55,8 +55,18 @@ export const filterInput = cva(
   },
 )
 
+// The suggestion that the keyboard is on: the hover color, plus an outline so
+// it shows without a pointer.
+const activeSuggestion =
+  'bg-search-bar-item-hover outline outline-2 -outline-offset-2 outline-functional-hover-primary'
+
 export const filterItem = cva(
   'primary-body3 px-4 py-[10px] hover:bg-search-bar-item-hover',
+  {
+    variants: {
+      isActive: { true: activeSuggestion, false: '' },
+    },
+  },
 )
 
 export const globalContainer = cva([
@@ -91,6 +101,7 @@ export const globalItem = cva(
         true: 'flex items-center',
         false: '',
       },
+      isActive: { true: activeSuggestion, false: '' },
     },
   },
 )

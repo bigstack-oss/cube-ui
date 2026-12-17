@@ -54,6 +54,7 @@
   "component.searchBar.global.noCategory": "No Category",
   "component.searchBar.global.search": "Search",
   "component.searchBar.clear": "Clear Search",
+  "component.searchBar.global.removeHint": "Press Shift+Delete to remove",
   "component.searchBar.global.removeSuggestion": "Remove {{suggestion}}",
   "component.sideBar.dataCenterTime": "Data Center Time:",
   "component.table.noResult": "No Result",

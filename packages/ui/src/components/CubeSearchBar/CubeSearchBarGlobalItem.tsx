@@ -1,8 +1,9 @@
-import { useContext } from 'react'
+import { useContext, useId } from 'react'
 import { MonochromeRecently, MonochromeXSmall } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
 import {
+  CubeSearchBarActiveIdContext,
   CubeSearchBarFocusInputContext,
   CubeSearchBarTestIdContext,
 } from './cubeSearchBarContext'
@@ -23,6 +24,10 @@ export const CubeSearchBarGlobalItem = (
   const { t } = useCubeUiTranslation()
   const focusInput = useContext(CubeSearchBarFocusInputContext)
 
+  const id = useId()
+  const hintId = `${id}-hint`
+  const isActive = useContext(CubeSearchBarActiveIdContext) === id
+
   const optionTestId = testIdOf(
     useContext(CubeSearchBarTestIdContext),
     'option',
@@ -38,10 +43,14 @@ export const CubeSearchBarGlobalItem = (
     const { onSuggestionClear } = props
 
     return (
-      <button
-        type="button"
+      // The keyboard removes a suggestion with Shift+Delete on the input. A
+      // control inside an option is not valid, not even one that cannot be
+      // tabbed to, so this is a plain element for the mouse.
+      <span
+        aria-hidden
+        data-remove-suggestion=""
         className={clearButton()}
-        aria-label={t('component.searchBar.global.removeSuggestion', {
+        title={t('component.searchBar.global.removeSuggestion', {
           suggestion: children,
         })}
         data-testid={testIdOf(optionTestId, 'clear')}
@@ -52,7 +61,7 @@ export const CubeSearchBarGlobalItem = (
         }}
       >
         <MonochromeXSmall className={globalItemClearIcon()} aria-hidden />
-      </button>
+      </span>
     )
   }
 
@@ -60,7 +69,11 @@ export const CubeSearchBarGlobalItem = (
   // the text called it twice; only the outer element handles it now.
   return (
     <div
-      className={globalItem({ isRecent })}
+      id={id}
+      role="option"
+      aria-selected={false}
+      aria-describedby={isRecent ? hintId : undefined}
+      className={globalItem({ isRecent, isActive })}
       data-testid={optionTestId}
       data-key={testKey}
       onClick={onClick}
@@ -71,6 +84,11 @@ export const CubeSearchBarGlobalItem = (
         )}
         {children}
       </div>
+      {isRecent && (
+        <span id={hintId} hidden>
+          {t('component.searchBar.global.removeHint')}
+        </span>
+      )}
       {renderClearIcon()}
     </div>
   )
