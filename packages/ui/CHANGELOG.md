@@ -1,5 +1,55 @@
 # @bigstack-oss/cube-ui
 
+## 0.7.0
+
+### Minor Changes
+
+- c639cfd: The `CubeDatePicker` calendar is now a dialog that works with the keyboard and screen readers. The trigger reports `aria-haspopup="dialog"` and `aria-expanded`. Opening the calendar moves focus to the selected day (or today), Tab and Shift+Tab stay inside it, and Escape cancels, returns focus to the trigger, and leaves a modal around it open. The calendar opens on the month of the selected day, not on the month last browsed.
+
+  The days are a `grid` with column headers, and each day is a `gridcell` with `aria-selected` and `aria-current="date"` for today. The grid has one Tab stop: Left and Right move a day, Up and Down a week, Home and End to the start and end of the week, PageUp and PageDown a month; Enter or Space chooses the day. The month title is a live region, so a change of month is announced. Layout is unchanged.
+
+  What to check in your code:
+  - A day button is named by its full date (for example "Wednesday, November 25, 2026"), not by its number. Tests find a day with `getByRole('button', { name: 'Wednesday, November 25, 2026' })` or by its `<test-id>-day` ID.
+  - Each day button now sits inside a `gridcell`, and the calendar is `role="dialog"`: tests find it with `getByRole('dialog', { name: 'November 2026' })`.
+
+- 582cac9: `CubeDropdown` and the category picker of `CubeSearchBarGlobal` are now comboboxes with a listbox, and work with the keyboard and screen readers. Enter, Space or an arrow key opens the menu; Up, Down, Home and End move the active option; Enter or Space chooses it (a checkbox dropdown toggles it and stays open, "All" included); Escape closes the menu and keeps focus on the trigger; Tab closes it and moves on. With a search filter, focus moves into the field when the keyboard opens the menu, and typing narrows the list. The trigger reports `aria-expanded`, the menu is a `listbox` of `option`s with `aria-selected` and `aria-disabled`, the filter field has a name, and "No Data" is announced. Layout is unchanged; the option that the keyboard is on is outlined, and a checkbox option now shows a pointer cursor over its whole row.
+
+  `CubeHeader`'s language switcher and `CubePagination`'s page size use `CubeDropdown`, so they change the same way.
+
+  What to check in your code:
+  - Tests find the trigger with `getByRole('combobox', { name })`, not `button`.
+  - A checkbox option is an `option`, not a `checkbox`: use `getByRole('option', { name })` and `aria-selected`. The `<test-id>-option` ID moved from the checkbox's `<label>` to the option row, so a Playwright `.check()` on it becomes `.click()`.
+  - The category picker's trigger is a `<button>` now, not a `<div>`.
+
+- 7f7446d: `CubeOverflowMenu` is now a menu button that works with the keyboard and screen readers. Enter, Space or Down opens it on the first item; the arrows, Home, End and typing a title move; Enter or Space runs the item; Esc closes it and returns focus to the trigger; Tab closes it and moves on. It renders the `menu`, `menuitem`, `menuitemcheckbox` and `separator` roles and describes itself on the trigger. Layout is unchanged.
+
+  New: `CubeOverflowMenu.Group`, a title that names its items for screen readers, and `closeOnClick={false}` on an item, which keeps the menu open after a click.
+
+  What to check in your code:
+  - `triggerElement` must be a `<button>` with a name. A custom component must pass all its props to its `<button>`.
+  - `leading` and `trailing` content can no longer be clicked or hovered on its own, since a menu item cannot hold a control. A `CubeTooltip` there no longer opens; put the explanation in `subText`. For a `CubeToggle`, the whole item is now the switch: give the item `isSelected`, `onClick` and `closeOnClick={false}`.
+  - `children` and `footer` should hold only `CubeOverflowMenu` parts. The arrow keys do not reach another control, such as a `CubeButton` in the footer, and Tab closes the menu; use an item instead.
+  - `isSelected` now has no default. Set it to `true` or `false` on an item that can be selected, and leave it out for an action.
+  - Tests find an item with `getByRole('menuitem', { name })`, or `menuitemcheckbox` when it has `isSelected`.
+
+- f47a710: `CubePasswordInput`'s show / hide icon is now a button: Tab reaches it after the input, Enter and Space toggle it, and it is named for what a press does ("Show Password" / "Hide Password", translated). It is disabled with the input, and focus and the value stay put after a toggle. `<test-id>-toggle` is now on the button. To support it, `CubeInput` takes a new `trailingButton` (`{ icon, label, onClick, 'data-testid'? }`): a button in the trailing slot, with the icon styled like `trailingIcon` and hidden from screen readers. `trailingIcon` is unchanged and stays decorative. Layout is unchanged.
+- fee43bf: The inputs of `CubeSearchBarFilter` and `CubeSearchBarGlobal` are now comboboxes with a listbox of suggestions, and work with the keyboard and screen readers. Focus stays in the input. Down and Up move the active suggestion (Up from the first goes back to the text), Enter runs the active one, and Escape closes the list and, once it is closed, clears the text. Shift+Delete removes an active recent suggestion. With no suggestion active, Enter does what it did before. Typing opens the list again after Escape. The input reports `aria-expanded`, `aria-controls`, `aria-autocomplete` and `aria-activedescendant`, and has a default name: your `aria-label` or `aria-labelledby`, or else the placeholder. Layout is unchanged; the active suggestion is outlined. Both use the `useListbox` helper from the Dropdown.
+
+  What to check in your code:
+  - Tests find the input with `getByRole('combobox', { name })`, not `textbox`. In `CubeSearchBarGlobal` with categories, the category picker is a second combobox, so the name matters.
+  - A suggestion is an `option`. A recent suggestion's × icon is now a plain `<span>`, not a `<button>`: it works with the mouse (find it by its `<test-id>-option-clear` ID), and the keyboard uses Shift+Delete. A control inside an option is not valid ARIA.
+  - A suggestion is described by "Press Shift+Delete to remove" when it is a recent one (new i18n string `component.searchBar.global.removeHint`).
+  - The default `aria-label` replaces a `<label htmlFor>` that points at the input; pass `aria-labelledby` to the label's id instead.
+  - Pressing a suggestion with the mouse no longer takes focus from the input.
+
+### Patch Changes
+
+- 5914aed: `CubeCheckbox` and `CubeRadioButton` can now be used with the keyboard. Their native input was hidden with `display: none`, so Tab skipped them and screen readers could not find them; it is now visually hidden, and a focus ring shows on the box or dot when it has keyboard focus. Space toggles a checkbox; radio buttons that share a `name` move and select with the arrow keys. A `CubeCheckbox` with `checked={null}` is now reported as partially checked ("mixed") instead of unchecked. Nothing changes visually until a user tabs to the control.
+- 3543e69: CubeCMP: the Light button now has white text, and a secondary CubeHyperlink uses the brand secondary color (hover one step lighter). Other themes keep their colors; both now come from component tokens (`--cube-color-button-light-text`, `--cube-color-hyperlink-secondary`, `--cube-color-hyperlink-secondary-hover`).
+- 61d96b6: Form fields are now named and described for screen readers. `CubeTextarea` is named by its label without an `id` (it generates one, as `CubeInput` does), is marked invalid when it has an `errorMessage`, and is described by the error and then the character count. A `CubeDropdown` trigger with a `label` is named by the label, then its text ("Fruit Banana"). The DatePicker's Start and End inputs are named by their labels. `CubeInput`'s error icon is hidden from screen readers. Nothing changes visually.
+- 8ee5169: Clickable icons are now named buttons that work with the keyboard: Tag close, Nagging close, the inline and toast notification close, Upload file remove and progress cancel, Dropdown clear, SearchBar clear (Filter and Global), recent-suggestion remove, and DatePicker previous and next month. Each has a translated name ("Remove {tag}", "Clear Search", "Next Month", ...) and is disabled with its component. Clearing a SearchBar returns focus to its input. Decorative icons are hidden from screen readers. The Dropdown clear button is no longer nested in the trigger button: the trigger's box is now a `<div>` that holds both, and the trigger's `className` goes on that box. Layout is unchanged.
+- c81f40f: Table columns can now be sorted from the keyboard. In `CubeBasicTable` and `CubeBatchActionTable`, a sortable header's label and arrow are one button, so clicking the label sorts too, and Enter and Space work. Sortable headers carry `aria-sort` (`descending`, `ascending` or `none`). `<test-id>-sort` is now on the button instead of the arrow. When a sortable column's label is not text (an icon, or content with its own control), only the arrow is the button, named "Sort" and then the label's text. `onRowClick` is unchanged; its docs now say how to make a clickable row work from the keyboard: put a button or link in the row.
+
 ## 0.6.0
 
 ### Minor Changes
