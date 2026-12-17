@@ -104,8 +104,8 @@ export const CubeSearchBarGlobalInput = (
   const openDropdown = useCallback(() => setDropdownOpen(true), [])
   const closeDropdown = useCallback(() => setDropdownOpen(false), [])
   const clearOnEscape = () => {
-    if (!hasInputValue) return false
-    onInputClear?.()
+    if (!hasInputValue || !onInputClear) return false
+    onInputClear()
     return true
   }
 
@@ -148,7 +148,7 @@ export const CubeSearchBarGlobalInput = (
   // A name for the input and the list: the app's own, or else the placeholder.
   const nameProps = restProps['aria-labelledby']
     ? { 'aria-labelledby': restProps['aria-labelledby'] }
-    : { 'aria-label': restProps['aria-label'] ?? placeholder }
+    : { 'aria-label': restProps['aria-label'] || placeholder || undefined }
 
   const handleClickOutside = useCallback(
     (event: MouseEvent) => {

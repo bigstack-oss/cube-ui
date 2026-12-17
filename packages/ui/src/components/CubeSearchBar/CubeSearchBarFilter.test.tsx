@@ -146,6 +146,12 @@ describe('CubeSearchBarFilter', () => {
     expect(input).toHaveClass('w-[300px]')
   })
 
+  it('adds no empty name when there is no placeholder', () => {
+    render(<ControlledFilter placeholder="" />)
+
+    expect(screen.getByRole('combobox')).not.toHaveAttribute('aria-label')
+  })
+
   it('shows a skeleton while loading', () => {
     const { container } = render(<ControlledFilter isLoading />)
 

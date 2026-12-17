@@ -124,7 +124,7 @@ export const CubeSearchBarFilter = (props: CubeSearchBarFilterProps) => {
   // A name for the input and the list: the app's own, or else the placeholder.
   const nameProps = restProps['aria-labelledby']
     ? { 'aria-labelledby': restProps['aria-labelledby'] }
-    : { 'aria-label': restProps['aria-label'] ?? placeholder }
+    : { 'aria-label': restProps['aria-label'] || placeholder || undefined }
 
   const handleClickOutside = useCallback(
     (event: MouseEvent) => {

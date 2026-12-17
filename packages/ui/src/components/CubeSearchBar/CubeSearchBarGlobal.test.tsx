@@ -390,6 +390,12 @@ describe('CubeSearchBarGlobal', () => {
     expect(container.firstChild).toHaveClass('cube-skeleton', 'rounded-full')
   })
 
+  it('adds no empty name when there is no placeholder', () => {
+    render(<ControlledGlobal placeholder="" />)
+
+    expect(screen.getByRole('combobox')).not.toHaveAttribute('aria-label')
+  })
+
   it('translates the labels in zh-TW', async () => {
     const user = userEvent.setup()
     await act(() => i18n.changeLanguage('zh-TW'))
