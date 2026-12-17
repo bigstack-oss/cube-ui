@@ -97,6 +97,9 @@ export const useListbox = (options: UseListboxOptions) => {
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     const { key } = event
     const isTextField = event.target instanceof HTMLInputElement
+    // A new press: an earlier Space may have chosen an option whose keyup this
+    // element never got, such as when the choice moved focus elsewhere.
+    spaceChoseRef.current = false
 
     if (!isOpen) {
       if (key === 'ArrowDown' || key === 'ArrowUp') {

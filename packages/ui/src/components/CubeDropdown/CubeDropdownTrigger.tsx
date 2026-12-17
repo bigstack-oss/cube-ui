@@ -59,12 +59,12 @@ export const CubeDropdownTrigger = (props: CubeDropdownTriggerProps) => {
   const renderSelectedItemCount = () => {
     if (!hasCount) return null
     return (
-      <p
+      <span
         id={countId}
         className={twMerge(triggerCount({ variant, disabled }), 'shrink-0')}
       >
         {`(${selectedItems.length})`}
-      </p>
+      </span>
     )
   }
 

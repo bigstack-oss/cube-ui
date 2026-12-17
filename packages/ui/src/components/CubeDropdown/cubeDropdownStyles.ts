@@ -366,6 +366,11 @@ export const itemCheckbox = cva(
 
 export const itemNoData = cva('text-functional-text', {
   variants: {
+    // The row is announced as the active option, so it shows it too. It cannot
+    // be chosen, so it has no hover color to match.
+    isActive: {
+      true: 'outline outline-2 -outline-offset-2 outline-functional-hover-primary',
+    },
     size: {
       md: 'primary-body3',
       sm: 'primary-body4',

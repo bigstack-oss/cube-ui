@@ -5,13 +5,14 @@ import { itemNoData } from '../cubeDropdownStyles'
 
 type ItemNoDataProps = {
   id: string
+  isActive: boolean
   size: CubeDropdownSize
   type: CubeDropdownType
   testId?: string
 }
 
 export const ItemNoData = (props: ItemNoDataProps) => {
-  const { id, size, type, testId } = props
+  const { id, isActive, size, type, testId } = props
 
   const { t } = useCubeUiTranslation()
 
@@ -22,7 +23,7 @@ export const ItemNoData = (props: ItemNoDataProps) => {
       role="option"
       aria-selected={false}
       aria-disabled
-      className={twMerge(itemNoData({ size, type }))}
+      className={twMerge(itemNoData({ size, type, isActive }))}
       data-testid={testId}
     >
       {t('component.common.noData')}

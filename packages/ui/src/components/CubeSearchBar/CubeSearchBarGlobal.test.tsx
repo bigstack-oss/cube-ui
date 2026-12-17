@@ -321,6 +321,24 @@ describe('CubeSearchBarGlobal', () => {
       expect(onCategoryClick).not.toHaveBeenCalled()
     })
 
+    it('outlines "No Category" when it is the active option', async () => {
+      const user = userEvent.setup()
+      render(<ControlledGlobal variant="category" categories={[]} />)
+
+      getTrigger().focus()
+      await user.keyboard('{Enter}')
+
+      expect(screen.getByRole('option', { name: 'No Category' })).toHaveClass(
+        'outline-2',
+      )
+    })
+
+    it('puts only phrasing content inside the trigger button', () => {
+      render(<ControlledGlobal variant="category" />)
+
+      expect(getTrigger().querySelector('div, p')).toBeNull()
+    })
+
     it('keeps focus on the trigger when a category is pressed with the mouse', async () => {
       const user = userEvent.setup()
       render(<ControlledGlobal variant="category" />)

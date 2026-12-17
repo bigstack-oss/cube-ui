@@ -108,7 +108,10 @@ export const CubeSearchBarGlobalCategory = (
           role="option"
           aria-selected={false}
           aria-disabled
-          className={categoryItem({ hasData })}
+          className={categoryItem({
+            hasData,
+            isActive: activeId === `${listboxId}-empty`,
+          })}
           data-testid={testIdOf(categoryTestId, 'empty')}
         >
           {t('component.searchBar.global.noCategory')}
@@ -155,9 +158,9 @@ export const CubeSearchBarGlobalCategory = (
           onKeyDown={onKeyDown}
           onKeyUp={onKeyUp}
         >
-          <div id={triggerTextId} className={categoryTriggerLabel()}>
+          <span id={triggerTextId} className={categoryTriggerLabel()}>
             {selectedCategory ?? t('component.searchBar.global.category')}
-          </div>
+          </span>
           <MonochromeChevronDown
             className={categoryTriggerIcon({ isOpen: dropdownOpen })}
             aria-hidden

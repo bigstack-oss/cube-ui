@@ -744,6 +744,18 @@ describe('CubeDropdown listbox', () => {
     boxes.forEach((box) => expect(box.closest('[inert]')).not.toBeNull())
   })
 
+  it('outlines the "No Data" row when it is the active option', async () => {
+    const user = userEvent.setup()
+    render(<RadioHarness items={[]} />)
+
+    getTrigger().focus()
+    await user.keyboard('{Enter}')
+
+    expect(screen.getByRole('option', { name: 'No Data' })).toHaveClass(
+      'outline-2',
+    )
+  })
+
   it('announces the "No Data" row as a disabled option', async () => {
     const user = userEvent.setup()
     render(<RadioHarness items={[]} />)
@@ -840,6 +852,22 @@ describe('CubeDropdown listbox', () => {
 
       expect(getMenu()).toHaveClass('invisible')
       expect(getTrigger('Banana')).toHaveFocus()
+    })
+
+    it('opens with Space after an earlier Space chose an option and its keyup never arrived', async () => {
+      const user = userEvent.setup()
+      render(<RadioHarness />)
+
+      getTrigger().focus()
+      await user.keyboard('{Enter}')
+      // Space chooses on keydown; the keyup went elsewhere (focus moved, or the
+      // window lost it), so the trigger never saw it.
+      fireEvent.keyDown(getTrigger(), { key: ' ' })
+      expect(getMenu()).toHaveClass('invisible')
+
+      await user.keyboard(' ')
+
+      expect(getMenu()).not.toHaveClass('invisible')
     })
 
     it('closes with Escape and keeps focus on the trigger', async () => {
@@ -1007,6 +1035,12 @@ describe('CubeDropdown listbox', () => {
 
       expect(screen.getByText('(1)')).toBeInTheDocument()
     })
+  })
+
+  it('puts only phrasing content inside the trigger button', async () => {
+    render(<CheckboxHarness initialSelected={[apple]} />)
+
+    expect(getTrigger(/Apple/).querySelector('div, p')).toBeNull()
   })
 
   describe('with a filter', () => {

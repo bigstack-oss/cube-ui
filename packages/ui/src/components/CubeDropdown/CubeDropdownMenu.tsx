@@ -99,6 +99,7 @@ export const CubeDropdownMenu = (props: CubeDropdownMenuProps) => {
       return (
         <ItemNoData
           id={noDataId}
+          isActive={activeId === noDataId}
           size={size}
           type={type}
           testId={testIdOf(testId, 'empty')}
