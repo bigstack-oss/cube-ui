@@ -43,6 +43,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
     offsets: {
       y: 8,
     },
+    capHeightToRoom: true,
   })
 
   const closeMenu = useCallback(() => {

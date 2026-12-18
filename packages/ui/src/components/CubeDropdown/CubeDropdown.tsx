@@ -53,6 +53,7 @@ export const CubeDropdown = <Item,>(props: CubeDropdownProps<Item>) => {
     offsets: {
       y: 8,
     },
+    capHeightToRoom: true,
   })
 
   const { anchorRef, elementRef } = floatingProps

@@ -28,6 +28,12 @@ export type UseFloatingOptions<Anchor extends HTMLElement> = {
    * @default 0
    */
   mouseX?: number
+  /**
+   * Set it for an element that caps its height to `--cube-floating-max-height`,
+   * so a top placement is positioned from the capped height.
+   * @default false
+   */
+  capHeightToRoom?: boolean
 }
 
 const createInvisibleFloatingStyles = (
@@ -55,6 +61,7 @@ export const useFloating = <
     placement,
     offsets,
     mouseX = 0,
+    capHeightToRoom = false,
   } = options
 
   const anchorRef = useRef<Anchor>(null)
@@ -82,10 +89,19 @@ export const useFloating = <
       placement,
       offsets,
       mouseX,
+      capHeightToRoom,
     })
 
     return floatingRect.resolveStyles()
-  }, [isOpen, anchorRect, elementRect, placement, offsets, mouseX])
+  }, [
+    isOpen,
+    anchorRect,
+    elementRect,
+    placement,
+    offsets,
+    mouseX,
+    capHeightToRoom,
+  ])
 
   return {
     anchorRef,

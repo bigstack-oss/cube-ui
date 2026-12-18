@@ -375,7 +375,9 @@ describe('CubeOverflowMenu footer', () => {
     const list = screen.getByText('Event 1').closest('.overflow-y-auto')!
     const footer = screen.getByText('See all events')
 
-    expect(menu).toHaveClass('max-h-[442px]')
+    expect(menu).toHaveClass(
+      'max-h-[min(442px,var(--cube-floating-max-height,442px))]',
+    )
     expect(menu).toContainElement(list as HTMLElement)
     expect(list).not.toContainElement(footer)
     expect(
