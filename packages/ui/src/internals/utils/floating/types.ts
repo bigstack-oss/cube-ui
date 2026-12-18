@@ -14,7 +14,19 @@ export type Offsets = {
 export type FloatingStyle = Pick<
   CSSProperties,
   'position' | 'visibility' | 'top' | 'left'
->
+> & {
+  /** Room on the chosen side; a floating element may cap its height to it. */
+  '--cube-floating-max-height'?: string
+}
+
+/** Room for the floating element above and below its anchor, in px. */
+export type VerticalSpace = {
+  above: number
+  below: number
+}
+
+/** The room around the anchor and the height of the floating element. */
+export type VerticalFit = VerticalSpace & { height: number }
 
 export type XBoundary = {
   left: number

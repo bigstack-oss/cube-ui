@@ -1,10 +1,10 @@
 import { splitPlacements } from '../splitPlacements'
-import type { Placement, XYBoundary } from '../types'
+import type { Placement, XBoundary } from '../types'
 
 // TODO: Add unit tests.
 export const computeTranslateX = (
   placement: Placement,
-  overflowPx: XYBoundary,
+  overflowPx: XBoundary,
 ): number => {
   const [, horizontalPlacement] = splitPlacements(placement)
 

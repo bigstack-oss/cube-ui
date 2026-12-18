@@ -237,8 +237,8 @@ export const menu = cva(
   {
     variants: {
       size: {
-        md: 'max-h-[442px] min-w-[116px] max-w-[360px]',
-        sm: 'max-h-[390px] min-w-[80px] max-w-[240px]',
+        md: 'max-h-[min(442px,var(--cube-floating-max-height,442px))] min-w-[116px] max-w-[360px]',
+        sm: 'max-h-[min(390px,var(--cube-floating-max-height,390px))] min-w-[80px] max-w-[240px]',
       },
       dropdownOpen: { false: 'invisible' },
     },
