@@ -1,5 +1,5 @@
 import { twMerge } from 'tailwind-merge'
-import { NumberSpan } from '../CubeTabs/NumberSpan/NumberSpan'
+import { CubeBadge } from '../CubeBadge/CubeBadge'
 import { option, optionIcon, optionLabel } from './cubeSideBarStyles'
 import type { CubeSideBarComboboxOptionProps } from './cubeSideBarTypes'
 
@@ -33,7 +33,9 @@ export const CubeSideBarComboboxOption = (
         <Icon className={optionIcon()} />
         <span>{label}</span>
       </div>
-      {notificationCount !== 0 && <NumberSpan number={notificationCount} />}
+      {notificationCount !== 0 && (
+        <CubeBadge count={notificationCount} className="ml-1" />
+      )}
     </div>
   )
 }

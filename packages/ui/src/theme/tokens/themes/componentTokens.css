@@ -29,6 +29,10 @@
 
 :root,
 [data-cube-theme] {
+  /* CubeBadge: the count's text, and when the badge is disabled. */
+  --cube-color-badge-text: var(--cube-color-functional-text);
+  --cube-color-badge-disabled-text: var(--cube-color-functional-text-light);
+
   /* CubeButton type="light": text. */
   --cube-color-button-light-text: var(--cube-color-dark-400);
 

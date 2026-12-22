@@ -3,7 +3,7 @@ import { testIdOf } from '@utils/testId'
 import { twJoin, twMerge } from 'tailwind-merge'
 import type { CubeTabProps } from './cubeTabsTypes'
 import { tab, innerContainer } from './cubeTabsStyles'
-import { NumberSpan } from './NumberSpan/NumberSpan'
+import { CubeBadge } from '../CubeBadge/CubeBadge'
 import { DotSpan } from './DotSpan/DotSpan'
 import { CubeTabsTestIdContext } from './cubeTabsContext'
 
@@ -44,7 +44,7 @@ export const CubeTab = (props: CubeTabProps) => {
 
   const renderDecoration = () => {
     if (number !== undefined) {
-      return <NumberSpan number={number} disabled={disabled} />
+      return <CubeBadge count={number} disabled={disabled} className="ml-1" />
     } else if (dot) {
       return <DotSpan disabled={disabled} />
     } else {

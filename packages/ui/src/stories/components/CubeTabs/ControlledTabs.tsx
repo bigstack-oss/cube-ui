@@ -10,7 +10,7 @@ type Tab = {
 const tabs: Tab[] = [
   { label: 'Label 1', number: 2 },
   { label: 'Label 2', number: 99 },
-  { label: 'Label 3', number: 100 },
+  { label: 'Label 3', number: 1000 },
   { label: 'Label with Long Text Label with Long Text', number: 2 },
 ]
 
@@ -28,7 +28,7 @@ export const ControlledTabs = (props: ControlledTabsProps) => {
     <CubeTabs>
       {tabs.map((tab, index) => {
         const label =
-          number && tab.number > 99 ? `${tab.label} (over 99)` : tab.label
+          number && tab.number > 999 ? `${tab.label} (over 999)` : tab.label
 
         const decoration = number
           ? { number: tab.number }

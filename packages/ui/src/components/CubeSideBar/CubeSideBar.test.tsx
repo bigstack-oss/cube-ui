@@ -22,7 +22,7 @@ const makeProps = (
     {
       Icon: MonochromeNode,
       label: 'Nodes',
-      notificationCount: 100,
+      notificationCount: 1000,
       onClick: vi.fn(),
     },
     { Icon: MonochromeSettings, label: 'Settings', onClick: vi.fn() },
@@ -103,7 +103,7 @@ describe('CubeSideBar', () => {
     )
     expect(getOption('Home')).toHaveTextContent('Home1')
     expect(getOption('Nodes')).toHaveClass('hover:bg-functional-hover-grey')
-    expect(getOption('Nodes')).toHaveTextContent('NodesN')
+    expect(getOption('Nodes')).toHaveTextContent('Nodes999+')
     expect(getOption('Settings')).toHaveTextContent(/^Settings$/)
 
     await user.click(screen.getByText('Nodes'))

@@ -30,7 +30,7 @@ export const mockRequiredProps: CubeSideBarProps = {
     {
       Icon: MonochromeIntegration,
       label: 'Integrations',
-      notificationCount: 100,
+      notificationCount: 1000,
       onClick: noop,
     },
     {

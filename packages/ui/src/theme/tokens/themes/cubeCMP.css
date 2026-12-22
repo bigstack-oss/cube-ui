@@ -85,6 +85,11 @@
 
   /* Component tokens (see componentTokens.css). */
 
+  /* CubeBadge: white text on the orange secondary background; the disabled
+     text is the disabled-surface grey. */
+  --cube-color-badge-text: var(--cube-color-scene-white);
+  --cube-color-badge-disabled-text: var(--cube-color-functional-disable);
+
   /* CubeButton type="light": white text on the secondary background. */
   --cube-color-button-light-text: var(--cube-color-scene-white);
 

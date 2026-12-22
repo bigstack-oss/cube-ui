@@ -28,17 +28,21 @@ describe('CubeTabs', () => {
     expect(screen.getByText('2')).toBeInTheDocument()
   })
 
-  it('caps the displayed number at 99', () => {
+  it('shows a number above 999 as 999+', () => {
     render(
       <CubeTabs>
-        <CubeTabs.Tab isActive number={100}>
+        <CubeTabs.Tab isActive number={1000}>
           Label 1
+        </CubeTabs.Tab>
+        <CubeTabs.Tab isActive={false} number={999}>
+          Label 2
         </CubeTabs.Tab>
       </CubeTabs>,
     )
 
-    expect(screen.getByText('N')).toBeInTheDocument()
-    expect(screen.queryByText('100')).not.toBeInTheDocument()
+    expect(screen.getByText('999+')).toBeInTheDocument()
+    expect(screen.getByText('999')).toBeInTheDocument()
+    expect(screen.queryByText('1000')).not.toBeInTheDocument()
   })
 
   it('renders as a link when href is given', () => {

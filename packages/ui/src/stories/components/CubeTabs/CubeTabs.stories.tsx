@@ -73,7 +73,7 @@ const meta: Meta<CubeTabsStoryArgs> = {
     },
     number: {
       description:
-        'An optional count badge. Takes precedence over `dot` if both are set. Values over 99 display as N.',
+        'An optional count badge. Takes precedence over `dot` if both are set. Values over 999 display as 999+.',
       table: { type: { summary: 'number' } },
       control: 'number',
     },

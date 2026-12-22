@@ -9,6 +9,10 @@ import { cubeAnimations } from './utils/animations'
 // Tailwind gets them through `cubeTheme.colors`, but the public color class
 // types below leave them out: they belong to one component and may be removed.
 const cubeComponentColors = {
+  badge: {
+    text: 'var(--cube-color-badge-text)',
+    'disabled-text': 'var(--cube-color-badge-disabled-text)',
+  },
   button: {
     'light-text': 'var(--cube-color-button-light-text)',
   },
