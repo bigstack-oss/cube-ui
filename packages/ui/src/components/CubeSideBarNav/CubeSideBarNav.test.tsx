@@ -615,6 +615,93 @@ describe('CubeSideBarNav.Flyout', () => {
     expect(onClick).toHaveBeenCalledOnce()
     expect(getList()).toBeNull()
   })
+
+  it('puts focus back on the row when a link is chosen with the keyboard', async () => {
+    const user = userEvent.setup()
+    renderFlyout()
+    getRow().focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('link', { name: 'Model Inbox' })).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+
+    expect(getList()).toBeNull()
+    expect(getRow()).toHaveFocus()
+  })
+
+  it('puts focus back on the row when a button is chosen with the keyboard', async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    renderNav(
+      <CubeSideBarNav.Flyout label="Model & Catalog">
+        <CubeSideBarNav.FlyoutItem label="Offering" onClick={onClick} />
+      </CubeSideBarNav.Flyout>,
+    )
+    getRow().focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('button', { name: 'Offering' })).toHaveFocus()
+
+    await user.keyboard('{Enter}')
+
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(getList()).toBeNull()
+    expect(getRow()).toHaveFocus()
+  })
+
+  it('leaves focus in a field when an item is chosen with the pointer', async () => {
+    const user = userEvent.setup()
+    renderNav(
+      <>
+        <input aria-label="Search" />
+        <CubeSideBarNav.Flyout label="Model & Catalog">
+          <CubeSideBarNav.FlyoutItem label="Offering" />
+        </CubeSideBarNav.Flyout>
+      </>,
+    )
+    const field = screen.getByLabelText('Search')
+    await user.hover(getRow())
+    field.focus()
+    // `fireEvent` does not move focus, as a click on a link may not in Safari.
+    fireEvent.click(screen.getByRole('button', { name: 'Offering' }))
+
+    expect(getList()).toBeNull()
+    expect(field).toHaveFocus()
+  })
+
+  it('points the row at its list only while the list is open', async () => {
+    const user = userEvent.setup()
+    renderFlyout()
+    expect(getRow()).not.toHaveAttribute('aria-controls')
+
+    await user.click(getRow())
+
+    const list = screen.getByRole('group', { name: 'Model & Catalog' })
+    expect(list.id).not.toBe('')
+    expect(getRow()).toHaveAttribute('aria-controls', list.id)
+
+    await user.click(getRow())
+
+    expect(getRow()).not.toHaveAttribute('aria-controls')
+  })
+
+  it('marks a current item that is a button as the current page, like a link', async () => {
+    const user = userEvent.setup()
+    renderNav(
+      <CubeSideBarNav.Flyout label="Model & Catalog">
+        <CubeSideBarNav.FlyoutItem label="Offering" isCurrent />
+        <CubeSideBarNav.FlyoutItem label="Datasets" />
+      </CubeSideBarNav.Flyout>,
+    )
+    await user.click(getRow())
+
+    expect(screen.getByRole('button', { name: 'Offering' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    expect(
+      screen.getByRole('button', { name: 'Datasets' }),
+    ).not.toHaveAttribute('aria-current')
+  })
 })
 
 describe('CubeSideBarNav test IDs', () => {

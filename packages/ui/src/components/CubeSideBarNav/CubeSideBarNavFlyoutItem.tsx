@@ -69,7 +69,7 @@ export const CubeSideBarNavFlyoutItem = (
     <button
       {...shared}
       type="button"
-      aria-current={isCurrent ? 'true' : undefined}
+      aria-current={isCurrent ? 'page' : undefined}
       onClick={(event) => {
         closeFlyout()
         onClick?.(event)

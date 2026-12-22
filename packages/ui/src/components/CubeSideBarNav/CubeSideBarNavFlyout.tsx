@@ -3,6 +3,8 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useId,
+  useMemo,
   useRef,
   useState,
   type PropsWithChildren,
@@ -24,6 +26,8 @@ import type { CubeSideBarNavFlyoutProps } from './cubeSideBarNavTypes'
 const CLOSE_DELAY_MS = 150
 
 type FlyoutMenuProps = PropsWithChildren<{
+  /** Lets the row point at the list (`aria-controls`). */
+  id: string
   anchorRef: RefObject<HTMLElement | null>
   /** What the list is, for screen readers. */
   label: string
@@ -41,6 +45,7 @@ type FlyoutMenuProps = PropsWithChildren<{
  */
 const FlyoutMenu = (props: FlyoutMenuProps) => {
   const {
+    id,
     anchorRef,
     label,
     focusOnOpen,
@@ -63,6 +68,25 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
     capHeightToRoom: true,
   })
 
+  // Closes the list. If focus was on the row or in the list, it goes back to
+  // the row first: a list that unmounts with focus inside it drops focus to the
+  // page. A list the pointer opened does not own the focus: if it is in a field
+  // elsewhere, it stays there.
+  const closeKeepingFocus = useCallback(() => {
+    const active = document.activeElement
+    const hadFocus =
+      elementRef.current?.contains(active) ||
+      anchorRef.current?.contains(active)
+    onClose()
+    if (hadFocus) anchorRef.current?.focus()
+  }, [anchorRef, elementRef, onClose])
+
+  // Items close the list through this, so choosing one keeps the place.
+  const flyoutContext = useMemo(
+    () => ({ closeFlyout: closeKeepingFocus }),
+    [closeKeepingFocus],
+  )
+
   useEffect(() => {
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node
@@ -74,16 +98,7 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
       }
     }
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      // Focus goes back to the row only if it was on the row or in the list.
-      // A list the pointer opened does not own the focus: if it is in a field
-      // elsewhere, it stays there.
-      const active = document.activeElement
-      const hadFocus =
-        elementRef.current?.contains(active) ||
-        anchorRef.current?.contains(active)
-      onClose()
-      if (hadFocus) anchorRef.current?.focus()
+      if (event.key === 'Escape') closeKeepingFocus()
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -91,7 +106,7 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
       document.removeEventListener('pointerdown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [anchorRef, elementRef, onClose])
+  }, [anchorRef, elementRef, onClose, closeKeepingFocus])
 
   // Focus waits for the list to be placed: until then it is invisible, and an
   // invisible element cannot take focus.
@@ -105,6 +120,7 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
   return createPortal(
     <div
       ref={elementRef}
+      id={id}
       role="group"
       aria-label={label}
       // Until it is placed, it is measured but not seen.
@@ -114,7 +130,9 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <div className={menuList()}>{children}</div>
+      <CubeSideBarNavFlyoutContext.Provider value={flyoutContext}>
+        <div className={menuList()}>{children}</div>
+      </CubeSideBarNavFlyoutContext.Provider>
     </div>,
     document.body,
   )
@@ -143,6 +161,7 @@ export const CubeSideBarNavFlyout = (props: CubeSideBarNavFlyoutProps) => {
 
   const { testId } = useContext(CubeSideBarNavContext)
 
+  const listId = useId()
   const rowRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
   const [mode, setMode] = useState<FlyoutMode>('closed')
@@ -174,13 +193,14 @@ export const CubeSideBarNavFlyout = (props: CubeSideBarNavFlyoutProps) => {
   useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
   return (
-    <CubeSideBarNavFlyoutContext.Provider value={{ closeFlyout: close }}>
+    <>
       <CubeSideBarNavRow
         variant="subParent"
         label={label}
         isCurrent={isCurrent}
         notificationCount={notificationCount}
         aria-expanded={isOpen}
+        aria-controls={isOpen ? listId : undefined}
         ref={rowRef}
         onClick={(event) => {
           cancelClose()
@@ -195,6 +215,7 @@ export const CubeSideBarNavFlyout = (props: CubeSideBarNavFlyoutProps) => {
       />
       {isOpen && (
         <FlyoutMenu
+          id={listId}
           anchorRef={rowRef}
           label={label}
           focusOnOpen={isOpenedByKeyboard}
@@ -206,6 +227,6 @@ export const CubeSideBarNavFlyout = (props: CubeSideBarNavFlyoutProps) => {
           {children}
         </FlyoutMenu>
       )}
-    </CubeSideBarNavFlyoutContext.Provider>
+    </>
   )
 }
