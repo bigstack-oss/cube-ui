@@ -30,28 +30,6 @@ export const userNameTag = cva(
   'primary-body5 flex items-center justify-center rounded border border-primary px-[5px] font-medium text-primary',
 )
 
-export const options = cva('py-4')
-
-export const option = cva(
-  [
-    'flex items-center justify-between',
-    'w-[200px] bg-transparent px-[22px] py-[7px]',
-    'secondary-body2 cursor-pointer font-medium text-functional-text transition',
-  ],
-  {
-    variants: {
-      isSelected: {
-        true: 'bg-functional-hover-secondary font-semibold text-primary',
-        false: 'hover:bg-functional-hover-grey',
-      },
-    },
-  },
-)
-
-export const optionLabel = cva('flex items-center gap-x-3')
-
-export const optionIcon = cva('icon-md')
-
 export const bottom = cva('flex w-full flex-1 flex-col justify-end')
 
 export const timeZone = cva('flex flex-col px-[22px] py-4')

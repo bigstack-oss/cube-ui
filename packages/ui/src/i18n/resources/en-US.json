@@ -57,6 +57,7 @@
   "component.searchBar.global.removeHint": "Press Shift+Delete to remove",
   "component.searchBar.global.removeSuggestion": "Remove {{suggestion}}",
   "component.sideBar.dataCenterTime": "Data Center Time:",
+  "component.sideBar.navigation": "Main navigation",
   "component.table.noResult": "No Result",
   "component.table.rowDetails": "Row Details",
   "component.table.sort": "Sort",

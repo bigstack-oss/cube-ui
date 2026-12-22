@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import i18n from '@i18n/i18n'
@@ -91,10 +91,11 @@ describe('CubeSideBar', () => {
     const props = makeProps()
     render(<CubeSideBar {...props} />)
 
+    // The colors of the current row and of a hovered row are theme tokens.
     expect(getOption('Home')).toHaveClass(
-      'bg-functional-hover-secondary',
+      'bg-side-nav-current',
       'font-semibold',
-      'text-primary',
+      'text-side-nav-current-text',
     )
     expect(getOption('Home')).not.toHaveClass(
       'bg-transparent',
@@ -102,7 +103,7 @@ describe('CubeSideBar', () => {
       'text-functional-text',
     )
     expect(getOption('Home')).toHaveTextContent('Home1')
-    expect(getOption('Nodes')).toHaveClass('hover:bg-functional-hover-grey')
+    expect(getOption('Nodes')).toHaveClass('hover:bg-side-nav-hover')
     expect(getOption('Nodes')).toHaveTextContent('Nodes999+')
     // The caller spaces the badge from the label.
     expect(screen.getByText('999+')).toHaveClass('ml-1')
@@ -150,11 +151,32 @@ describe('CubeSideBar', () => {
     expect(screen.getByText('Home')).toBeInTheDocument()
   })
 
+  it('lists the options in a named nav, as buttons a keyboard can use', async () => {
+    const user = userEvent.setup()
+    const props = makeProps()
+    render(<CubeSideBar {...props} />)
+
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
+    expect(within(nav).getAllByRole('button')).toHaveLength(
+      props.options.length,
+    )
+
+    const nodes = within(nav).getByRole('button', { name: /^Nodes/ })
+    await user.tab()
+    nodes.focus()
+    expect(nodes).toHaveFocus()
+    await user.keyboard('{Enter}')
+    expect(props.options[1]!.onClick).toHaveBeenCalledTimes(1)
+  })
+
   it('translates the data center time label in zh-TW', async () => {
     await act(() => i18n.changeLanguage('zh-TW'))
     render(<CubeSideBar {...makeProps()} />)
 
     expect(screen.getByText('資料中心時間：')).toBeInTheDocument()
+    expect(
+      screen.getByRole('navigation', { name: '主要導覽' }),
+    ).toBeInTheDocument()
 
     await act(() => i18n.changeLanguage('en-US'))
   })

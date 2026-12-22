@@ -70,6 +70,11 @@ const cubeComponentColors = {
   'search-bar': {
     'item-hover': 'var(--cube-color-search-bar-item-hover)',
   },
+  'side-nav': {
+    current: 'var(--cube-color-side-nav-current-bg)',
+    'current-text': 'var(--cube-color-side-nav-current-text)',
+    hover: 'var(--cube-color-side-nav-hover-bg)',
+  },
   table: {
     'row-selected': 'var(--cube-color-table-row-selected)',
     'row-selected-hover': 'var(--cube-color-table-row-selected-hover)',

@@ -98,6 +98,14 @@
     --cube-color-functional-hover-secondary
   );
 
+  /* CubeSideNav, light tone: the current area (and the picker), and a hovered
+     row. CubeSideBar draws its options with CubeSideNav. */
+  --cube-color-side-nav-current-bg: var(
+    --cube-color-functional-hover-secondary
+  );
+  --cube-color-side-nav-current-text: var(--cube-color-primary-DEFAULT);
+  --cube-color-side-nav-hover-bg: var(--cube-color-functional-hover-grey);
+
   /* Selected table rows (CubeBatchActionTable, CubeViewDetailsTable). */
   --cube-color-table-row-selected: var(--cube-color-functional-hover-secondary);
   --cube-color-table-row-selected-hover: #ecf1ff; /* Kept from the hard-coded hover color; no CubeCOS token has it. */

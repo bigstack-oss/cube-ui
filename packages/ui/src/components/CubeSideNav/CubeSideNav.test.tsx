@@ -100,7 +100,7 @@ describe('CubeSideNav.Option', () => {
     const current = screen.getByRole('link', { name: 'Summary' })
     expect(current).toHaveAttribute('href', '/summary')
     expect(current).toHaveAttribute('aria-current', 'page')
-    expect(current).toHaveClass('bg-primary', 'font-semibold')
+    expect(current).toHaveClass('bg-side-nav-current', 'font-semibold')
     const other = screen.getByRole('link', { name: 'Projects' })
     expect(other).not.toHaveAttribute('aria-current')
     expect(other).toHaveClass('font-medium')
@@ -262,11 +262,11 @@ describe('CubeSideNav.Group', () => {
     expect(screen.queryByRole('link', { name: 'Overview' })).toBeNull()
   })
 
-  it('is in the primary color when the user is in one of its pages', () => {
+  it('shows the current color when the user is in one of its pages', () => {
     renderGroup({ isCurrent: true })
 
     expect(screen.getByRole('button', { name: 'AI Services' })).toHaveClass(
-      'bg-primary',
+      'bg-side-nav-current',
     )
   })
 

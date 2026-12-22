@@ -57,6 +57,7 @@
   "component.searchBar.global.removeHint": "按 Shift+Delete 移除",
   "component.searchBar.global.removeSuggestion": "移除 {{suggestion}}",
   "component.sideBar.dataCenterTime": "資料中心時間：",
+  "component.sideBar.navigation": "主要導覽",
   "component.table.noResult": "無資料",
   "component.table.rowDetails": "詳細資訊",
   "component.table.sort": "排序",

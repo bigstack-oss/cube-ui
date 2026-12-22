@@ -93,6 +93,12 @@
   /* CubeButton type="light": white text on the secondary background. */
   --cube-color-button-light-text: var(--cube-color-scene-white);
 
+  /* CubeSideNav, light tone: the current area is a solid primary fill with
+     white text, and a hovered row is the lightest primary tint. */
+  --cube-color-side-nav-current-bg: var(--cube-color-primary-DEFAULT);
+  --cube-color-side-nav-current-text: var(--cube-color-scene-white);
+  --cube-color-side-nav-hover-bg: var(--cube-color-primary-0);
+
   /* CubeHyperlink color="secondary": the brand secondary color; hover is one
      step lighter, like the date picker trigger. */
   --cube-color-hyperlink-secondary: var(--cube-color-secondary-DEFAULT);
