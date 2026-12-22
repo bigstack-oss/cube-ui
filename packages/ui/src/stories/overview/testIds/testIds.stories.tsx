@@ -233,6 +233,19 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     ],
   },
   {
+    component: 'CubeSideNav',
+    target: 'the nav',
+    parts: [
+      {
+        suffix: 'option',
+        element:
+          'each row (option, group, sub option, flyout and picker), with data-key',
+      },
+      { suffix: 'menu', element: 'the list of a flyout' },
+      { suffix: 'item', element: 'each item of a flyout, with data-key' },
+    ],
+  },
+  {
     component: 'CubeHeader',
     target: 'the header',
     parts: [
