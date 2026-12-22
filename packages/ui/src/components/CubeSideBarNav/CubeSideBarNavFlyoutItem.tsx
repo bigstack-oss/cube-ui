@@ -5,23 +5,25 @@ import {
   itemContainer,
   itemTitle,
 } from '../CubeOverflowMenu/cubeOverflowMenuStyles'
-import { CubeSideNavContext } from './cubeSideNavContext'
-import { CubeSideNavFlyoutContext } from './cubeSideNavFlyoutContext'
-import type { CubeSideNavFlyoutItemProps } from './cubeSideNavTypes'
-import { isPlainLeftClick } from './cubeSideNavUtils'
+import { CubeSideBarNavContext } from './cubeSideBarNavContext'
+import { CubeSideBarNavFlyoutContext } from './cubeSideBarNavFlyoutContext'
+import type { CubeSideBarNavFlyoutItemProps } from './cubeSideBarNavTypes'
+import { isPlainLeftClick } from './cubeSideBarNavUtils'
 
 const control =
   'w-full text-left focus-visible:outline-2 focus-visible:outline-primary-300'
 
 /**
- * A page in a `CubeSideNav.Flyout`. It is a link when it has an `href`, and a
+ * A page in a `CubeSideBarNav.Flyout`. It is a link when it has an `href`, and a
  * button otherwise.
  */
-export const CubeSideNavFlyoutItem = (props: CubeSideNavFlyoutItemProps) => {
+export const CubeSideBarNavFlyoutItem = (
+  props: CubeSideBarNavFlyoutItemProps,
+) => {
   const { label, isCurrent = false, href, onClick, 'data-key': dataKey } = props
 
-  const { testId } = useContext(CubeSideNavContext)
-  const { closeFlyout } = useContext(CubeSideNavFlyoutContext)
+  const { testId } = useContext(CubeSideBarNavContext)
+  const { closeFlyout } = useContext(CubeSideBarNavFlyoutContext)
 
   const itemTestId = testIdOf(testId, 'item')
 

@@ -8,8 +8,8 @@ import {
   MonochromeSettings,
 } from '@icons'
 import { CubeOverflowMenu } from '@components/CubeOverflowMenu/CubeOverflowMenu'
-import { CubeSideNav } from '@components/CubeSideNav/CubeSideNav'
-import type { CubeSideNavTone } from '@components/CubeSideNav/cubeSideNavTypes'
+import { CubeSideBarNav } from '@components/CubeSideBarNav/CubeSideBarNav'
+import type { CubeSideBarNavTone } from '@components/CubeSideBarNav/cubeSideBarNavTypes'
 
 const projectGroups = [
   { title: 'Admin', projects: ['Project 1', 'Project 2'] },
@@ -25,7 +25,7 @@ export const ProjectPicker = () => {
 
   return (
     <CubeOverflowMenu
-      triggerElement={<CubeSideNav.Picker label={project} isCurrent />}
+      triggerElement={<CubeSideBarNav.Picker label={project} isCurrent />}
       placement="right-top"
     >
       {projectGroups.map((group, index) => (
@@ -55,68 +55,72 @@ export const ProjectPicker = () => {
  * beside their rows.
  */
 export const AiServicesGroup = () => (
-  <CubeSideNav.Group
+  <CubeSideBarNav.Group
     label="AI Services"
     Icon={MonochromeIntegration}
     isCurrent
     defaultExpanded
   >
-    <CubeSideNav.SubOption label="AI Overview" href="#ai-overview" />
-    <CubeSideNav.Flyout label="Model & Catalog" isCurrent notificationCount={2}>
-      <CubeSideNav.FlyoutItem label="Model Inbox" isCurrent />
-      <CubeSideNav.FlyoutItem label="Offering" />
-      <CubeSideNav.FlyoutItem label="Hugging Face" />
-      <CubeSideNav.FlyoutItem label="Admission Settings" />
-    </CubeSideNav.Flyout>
-    <CubeSideNav.Flyout label="Serving">
-      <CubeSideNav.FlyoutItem label="Endpoints" />
-      <CubeSideNav.FlyoutItem label="Autoscaling" />
-    </CubeSideNav.Flyout>
-    <CubeSideNav.SubOption label="Agents" href="#agents" />
-  </CubeSideNav.Group>
+    <CubeSideBarNav.SubOption label="AI Overview" href="#ai-overview" />
+    <CubeSideBarNav.Flyout
+      label="Model & Catalog"
+      isCurrent
+      notificationCount={2}
+    >
+      <CubeSideBarNav.FlyoutItem label="Model Inbox" isCurrent />
+      <CubeSideBarNav.FlyoutItem label="Offering" />
+      <CubeSideBarNav.FlyoutItem label="Hugging Face" />
+      <CubeSideBarNav.FlyoutItem label="Admission Settings" />
+    </CubeSideBarNav.Flyout>
+    <CubeSideBarNav.Flyout label="Serving">
+      <CubeSideBarNav.FlyoutItem label="Endpoints" />
+      <CubeSideBarNav.FlyoutItem label="Autoscaling" />
+    </CubeSideBarNav.Flyout>
+    <CubeSideBarNav.SubOption label="Agents" href="#agents" />
+  </CubeSideBarNav.Group>
 )
 
 /**
  * The navigation of a whole sidebar, as the design draws it: the pickers, the
  * areas in two sections, and a group.
  */
-export const SideNavExample = ({ tone }: { tone: CubeSideNavTone }) => (
+export const SideBarNavExample = ({ tone }: { tone: CubeSideBarNavTone }) => (
   <div className="w-[200px]">
-    <CubeSideNav aria-label={`Main, ${tone}`} tone={tone}>
-      <CubeSideNav.Section>
+    <CubeSideBarNav aria-label={`Main, ${tone}`} tone={tone}>
+      <CubeSideBarNav.Section>
         <ProjectPicker />
-      </CubeSideNav.Section>
-      <CubeSideNav.Section>
-        <CubeSideNav.Option
+      </CubeSideBarNav.Section>
+      <CubeSideBarNav.Section>
+        <CubeSideBarNav.Option
           Icon={MonochromeHome01}
           label="Summary"
           href="#summary"
         />
-        <CubeSideNav.Option
+        <CubeSideBarNav.Option
           Icon={MonochromeNode}
           label="Nodes"
           href="#nodes"
           notificationCount={3}
         />
-        <CubeSideNav.Option
+        <CubeSideBarNav.Option
           Icon={MonochromeEvent}
           label="Alerts"
           href="#alerts"
         />
-      </CubeSideNav.Section>
-      <CubeSideNav.Section>
-        <CubeSideNav.Option
+      </CubeSideBarNav.Section>
+      <CubeSideBarNav.Section>
+        <CubeSideBarNav.Option
           Icon={MonochromeMaintenance}
           label="Maintenance"
           href="#maintenance"
         />
         <AiServicesGroup />
-        <CubeSideNav.Option
+        <CubeSideBarNav.Option
           Icon={MonochromeSettings}
           label="Settings"
           href="#settings"
         />
-      </CubeSideNav.Section>
-    </CubeSideNav>
+      </CubeSideBarNav.Section>
+    </CubeSideBarNav>
   </div>
 )

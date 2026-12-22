@@ -1,9 +1,9 @@
 import { useMemo } from 'react'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
-import { CubeSideNavContext } from '../CubeSideNav/cubeSideNavContext'
-import { CubeSideNavOption } from '../CubeSideNav/CubeSideNavOption'
-import { CubeSideNavSection } from '../CubeSideNav/CubeSideNavSection'
-import { nav } from '../CubeSideNav/cubeSideNavStyles'
+import { CubeSideBarNavContext } from '../CubeSideBarNav/cubeSideBarNavContext'
+import { CubeSideBarNavOption } from '../CubeSideBarNav/CubeSideBarNavOption'
+import { CubeSideBarNavSection } from '../CubeSideBarNav/CubeSideBarNavSection'
+import { nav } from '../CubeSideBarNav/cubeSideBarNavStyles'
 import type { CubeSideBarProps } from './cubeSideBarTypes'
 
 type CubeSideBarComboboxProps = Pick<CubeSideBarProps, 'options'> & {
@@ -11,7 +11,7 @@ type CubeSideBarComboboxProps = Pick<CubeSideBarProps, 'options'> & {
 }
 
 /**
- * The options of the bar are the rows of a light `CubeSideNav`, so a bar and a
+ * The options of the bar are the rows of a light `CubeSideBarNav`, so a bar and a
  * nav share one row (a button, with a focus ring) and one set of colors.
  *
  * The `<nav>` takes no test ID of its own: the bar's root has the ID, and the
@@ -25,14 +25,14 @@ export const CubeSideBarCombobox = (props: CubeSideBarComboboxProps) => {
   const context = useMemo(() => ({ tone: 'light' as const, testId }), [testId])
 
   return (
-    <CubeSideNavContext.Provider value={context}>
+    <CubeSideBarNavContext.Provider value={context}>
       <nav
         aria-label={t('component.sideBar.navigation')}
         className={nav({ tone: 'light' })}
       >
-        <CubeSideNavSection>
+        <CubeSideBarNavSection>
           {options.map((option) => (
-            <CubeSideNavOption
+            <CubeSideBarNavOption
               key={option.label}
               label={option.label}
               Icon={option.Icon}
@@ -42,8 +42,8 @@ export const CubeSideBarCombobox = (props: CubeSideBarComboboxProps) => {
               data-key={option['data-key']}
             />
           ))}
-        </CubeSideNavSection>
+        </CubeSideBarNavSection>
       </nav>
-    </CubeSideNavContext.Provider>
+    </CubeSideBarNavContext.Provider>
   )
 }

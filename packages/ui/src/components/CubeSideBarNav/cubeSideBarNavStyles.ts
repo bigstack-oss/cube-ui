@@ -44,7 +44,7 @@ export const option = cva(
       {
         tone: 'light',
         isCurrent: false,
-        class: 'text-functional-text hover:bg-side-nav-hover',
+        class: 'text-functional-text hover:bg-side-bar-nav-hover',
       },
       // The light tone's current area follows the theme: a tint with primary
       // text in CubeCOS, a solid primary fill with white text in CubeCMP.
@@ -52,7 +52,7 @@ export const option = cva(
         tone: 'light',
         variant: ['top', 'picker'],
         isCurrent: true,
-        class: 'bg-side-nav-current text-side-nav-current-text',
+        class: 'bg-side-bar-nav-current text-side-bar-nav-current-text',
       },
       {
         tone: 'dark',

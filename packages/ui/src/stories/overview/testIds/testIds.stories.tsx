@@ -233,7 +233,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     ],
   },
   {
-    component: 'CubeSideNav',
+    component: 'CubeSideBarNav',
     target: 'the nav',
     parts: [
       {

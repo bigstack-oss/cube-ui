@@ -1,12 +1,12 @@
 import { useId, useState } from 'react'
-import { CubeSideNavRow } from './CubeSideNavRow'
-import type { CubeSideNavGroupProps } from './cubeSideNavTypes'
+import { CubeSideBarNavRow } from './CubeSideBarNavRow'
+import type { CubeSideBarNavGroupProps } from './cubeSideBarNavTypes'
 
 /**
- * An area that opens in place to show its pages. Put `CubeSideNav.SubOption`
- * and `CubeSideNav.Flyout` in it.
+ * An area that opens in place to show its pages. Put `CubeSideBarNav.SubOption`
+ * and `CubeSideBarNav.Flyout` in it.
  */
-export const CubeSideNavGroup = (props: CubeSideNavGroupProps) => {
+export const CubeSideBarNavGroup = (props: CubeSideBarNavGroupProps) => {
   const {
     label,
     Icon,
@@ -31,7 +31,7 @@ export const CubeSideNavGroup = (props: CubeSideNavGroupProps) => {
 
   return (
     <>
-      <CubeSideNavRow
+      <CubeSideBarNavRow
         variant="top"
         Icon={Icon}
         label={label}

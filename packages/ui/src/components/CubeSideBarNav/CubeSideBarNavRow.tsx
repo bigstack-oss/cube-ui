@@ -7,14 +7,14 @@ import {
 import { testIdOf } from '@utils/testId'
 import { CubeBadge } from '../CubeBadge/CubeBadge'
 import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
-import { CubeSideNavContext } from './cubeSideNavContext'
-import { option, optionLabel, optionLeading } from './cubeSideNavStyles'
-import type { CubeSideNavSubOptionProps } from './cubeSideNavTypes'
-import { isPlainLeftClick } from './cubeSideNavUtils'
+import { CubeSideBarNavContext } from './cubeSideBarNavContext'
+import { option, optionLabel, optionLeading } from './cubeSideBarNavStyles'
+import type { CubeSideBarNavSubOptionProps } from './cubeSideBarNavTypes'
+import { isPlainLeftClick } from './cubeSideBarNavUtils'
 
 type Variant = 'top' | 'sub' | 'subParent' | 'picker'
 
-type CubeSideNavRowProps = Omit<CubeSideNavSubOptionProps, 'ref'> & {
+type CubeSideBarNavRowProps = Omit<CubeSideBarNavSubOptionProps, 'ref'> & {
   variant: Variant
   /** The icon of an area, in a `top` row. */
   Icon?: SvgComponent
@@ -27,7 +27,7 @@ type CubeSideNavRowProps = Omit<CubeSideNavSubOptionProps, 'ref'> & {
  * One row of the navigation, shared by every part that draws one. It is a link
  * when it has an `href`, and a button otherwise.
  */
-export const CubeSideNavRow = (props: CubeSideNavRowProps) => {
+export const CubeSideBarNavRow = (props: CubeSideBarNavRowProps) => {
   const {
     variant,
     Icon,
@@ -42,7 +42,7 @@ export const CubeSideNavRow = (props: CubeSideNavRowProps) => {
     ...rest
   } = props
 
-  const { tone, testId } = useContext(CubeSideNavContext)
+  const { tone, testId } = useContext(CubeSideBarNavContext)
 
   const optionTestId = testIdOf(testId, 'option')
 

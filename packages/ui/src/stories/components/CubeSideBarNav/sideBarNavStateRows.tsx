@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { noop } from 'lodash'
 import { MonochromeHome01, MonochromeIntegration, MonochromeNode } from '@icons'
-import { CubeSideNav } from '@components/CubeSideNav/CubeSideNav'
+import { CubeSideBarNav } from '@components/CubeSideBarNav/CubeSideBarNav'
 
 /**
  * One row of each kind, in both states, for the States section.
@@ -13,7 +13,7 @@ export const stateRows: {
   {
     title: 'Option',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         isCurrent={isCurrent}
@@ -24,7 +24,7 @@ export const stateRows: {
   {
     title: 'Option, with a count',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeNode}
         label="Nodes"
         notificationCount={1000}
@@ -36,7 +36,7 @@ export const stateRows: {
   {
     title: 'Group, closed',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Group
+      <CubeSideBarNav.Group
         label="AI Services"
         Icon={MonochromeIntegration}
         isCurrent={isCurrent}
@@ -46,7 +46,7 @@ export const stateRows: {
   {
     title: 'Group, open',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Group
+      <CubeSideBarNav.Group
         label="AI Services"
         Icon={MonochromeIntegration}
         isCurrent={isCurrent}
@@ -57,7 +57,7 @@ export const stateRows: {
   {
     title: 'Sub option',
     render: ({ isCurrent }) => (
-      <CubeSideNav.SubOption
+      <CubeSideBarNav.SubOption
         label="AI Overview"
         isCurrent={isCurrent}
         onClick={noop}
@@ -67,20 +67,20 @@ export const stateRows: {
   {
     title: 'Flyout, with a count',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Flyout
+      <CubeSideBarNav.Flyout
         label="Model & Catalog"
         notificationCount={2}
         isCurrent={isCurrent}
       >
-        <CubeSideNav.FlyoutItem label="Model Inbox" isCurrent />
-        <CubeSideNav.FlyoutItem label="Offering" />
-      </CubeSideNav.Flyout>
+        <CubeSideBarNav.FlyoutItem label="Model Inbox" isCurrent />
+        <CubeSideBarNav.FlyoutItem label="Offering" />
+      </CubeSideBarNav.Flyout>
     ),
   },
   {
     title: 'Picker',
     render: ({ isCurrent }) => (
-      <CubeSideNav.Picker label="Project 1" isCurrent={isCurrent} />
+      <CubeSideBarNav.Picker label="Project 1" isCurrent={isCurrent} />
     ),
   },
 ]

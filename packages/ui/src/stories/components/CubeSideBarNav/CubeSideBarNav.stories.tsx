@@ -14,17 +14,17 @@ import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
 import { formatUnionType } from '@internals/utils/formatType'
 import type { SvgComponent } from '@components/CubeIcon/cubeIconTypes'
-import { CubeSideNav } from '@components/CubeSideNav/CubeSideNav'
+import { CubeSideBarNav } from '@components/CubeSideBarNav/CubeSideBarNav'
 import {
-  cubeSideNavTones,
-  type CubeSideNavProps,
-} from '@components/CubeSideNav/cubeSideNavTypes'
+  cubeSideBarNavTones,
+  type CubeSideBarNavProps,
+} from '@components/CubeSideBarNav/cubeSideBarNavTypes'
 import {
   AiServicesGroup,
   ProjectPicker,
-  SideNavExample,
-} from './SideNavExamples'
-import { stateRows } from './sideNavStateRows'
+  SideBarNavExample,
+} from './SideBarNavExamples'
+import { stateRows } from './sideBarNavStateRows'
 
 const rootArgs = ['aria-label', 'tone', 'children']
 const rowArgs = [
@@ -37,26 +37,26 @@ const rowArgs = [
 ]
 const groupArgs = ['isExpanded', 'defaultExpanded', 'onExpandedChange']
 
-const CubeSideNavDocs = () => (
+const CubeSideBarNavDocs = () => (
   <>
     <Title />
     <Description />
     <Primary />
-    <Subheading>CubeSideNav</Subheading>
+    <Subheading>CubeSideBarNav</Subheading>
     <Controls include={rootArgs} />
     <Subheading>
-      CubeSideNav.Option, .SubOption, .Picker, .Flyout and .FlyoutItem
+      CubeSideBarNav.Option, .SubOption, .Picker, .Flyout and .FlyoutItem
     </Subheading>
     <Controls include={rowArgs} />
-    <Subheading>CubeSideNav.Group</Subheading>
+    <Subheading>CubeSideBarNav.Group</Subheading>
     <Controls include={groupArgs} />
   </>
 )
 
-// Args follow the compound hierarchy: `CubeSideNav`'s props, then the props
-// the rows share, then `CubeSideNav.Group`'s. `Icon` is for `Option` and
+// Args follow the compound hierarchy: `CubeSideBarNav`'s props, then the props
+// the rows share, then `CubeSideBarNav.Group`'s. `Icon` is for `Option` and
 // `Group`; the other parts take the rest.
-type CubeSideNavStoryArgs = CubeSideNavProps & {
+type CubeSideBarNavStoryArgs = CubeSideBarNavProps & {
   label: string
   Icon?: SvgComponent
   isCurrent?: boolean
@@ -68,18 +68,18 @@ type CubeSideNavStoryArgs = CubeSideNavProps & {
   onExpandedChange?: (isExpanded: boolean) => void
 }
 
-const meta: Meta<CubeSideNavStoryArgs> = {
-  title: 'Organisms/Side Nav',
-  component: CubeSideNav as ComponentType<CubeSideNavStoryArgs>,
+const meta: Meta<CubeSideBarNavStoryArgs> = {
+  title: 'Molecules/Side Bar Nav',
+  component: CubeSideBarNav as ComponentType<CubeSideBarNavStoryArgs>,
   tags: ['autodocs'],
   parameters: {
     controls: { expanded: true },
     docs: {
       description: {
         component:
-          'The navigation inside a sidebar, as the CMP Design System 2026 draws it. Put `CubeSideNav.Section` blocks in it, split by a line, and in them: `CubeSideNav.Option` (an area, with its icon), `CubeSideNav.Group` (an area that opens in place to show `CubeSideNav.SubOption` pages and `CubeSideNav.Flyout` rows), and `CubeSideNav.Picker`. The sidebar around it (logo, time, links) is yours. It is 200px wide in the design; the navigation fills the width it is given.\n\n**Links:** a row with an `href` is a link, so it opens in a new tab with a modified click. With an `onClick` as well, a plain click calls it instead of following the link, so a router can navigate.\n\n**Flyout:** `CubeSideNav.Flyout` is a row that opens a short list of pages beside it, 8px away. The list opens while the pointer is over the row or the list, and on a click or Enter, which keeps it open until Esc, a press elsewhere, or a second click. Opened with the keyboard, focus moves to its first item.\n\n**Picker:** `CubeSideNav.Picker` is the row whose label is what is chosen now. Use it as the `triggerElement` of a `CubeOverflowMenu` with `placement="right-top"`; the menu brings the list, the check marks and the keyboard handling.\n\n**Tones:** `tone="dark"` is for the dark grey sidebar, `tone="light"` (the default) for white.\n\n**Test IDs:** `data-testid` goes on the `<nav>`; its parts get `<test-id>-option` (every row, with `data-key`: the label, unless it passes one), `-menu` (a flyout list) and `-item` (a flyout item, with `data-key`). See Overview / Test IDs.',
+          'The navigation inside a sidebar, as the CMP Design System 2026 draws it. Put `CubeSideBarNav.Section` blocks in it, split by a line, and in them: `CubeSideBarNav.Option` (an area, with its icon), `CubeSideBarNav.Group` (an area that opens in place to show `CubeSideBarNav.SubOption` pages and `CubeSideBarNav.Flyout` rows), and `CubeSideBarNav.Picker`. The sidebar around it (logo, time, links) is yours. It is 200px wide in the design; the navigation fills the width it is given.\n\n**Links:** a row with an `href` is a link, so it opens in a new tab with a modified click. With an `onClick` as well, a plain click calls it instead of following the link, so a router can navigate.\n\n**Flyout:** `CubeSideBarNav.Flyout` is a row that opens a short list of pages beside it, 8px away. The list opens while the pointer is over the row or the list, and on a click or Enter, which keeps it open until Esc, a press elsewhere, or a second click. Opened with the keyboard, focus moves to its first item.\n\n**Picker:** `CubeSideBarNav.Picker` is the row whose label is what is chosen now. Use it as the `triggerElement` of a `CubeOverflowMenu` with `placement="right-top"`; the menu brings the list, the check marks and the keyboard handling.\n\n**Tones:** `tone="dark"` is for the dark grey sidebar, `tone="light"` (the default) for white.\n\n**Test IDs:** `data-testid` goes on the `<nav>`; its parts get `<test-id>-option` (every row, with `data-key`: the label, unless it passes one), `-menu` (a flyout list) and `-item` (a flyout item, with `data-key`). See Overview / Test IDs.',
       },
-      page: CubeSideNavDocs,
+      page: CubeSideBarNavDocs,
     },
   },
   argTypes: {
@@ -92,13 +92,13 @@ const meta: Meta<CubeSideNavStoryArgs> = {
     tone: {
       description:
         '`dark` for a sidebar on the dark grey, `light` for one on white.',
-      table: { type: { summary: formatUnionType(cubeSideNavTones) } },
+      table: { type: { summary: formatUnionType(cubeSideBarNavTones) } },
       defaultValue: { summary: 'light' },
       control: 'select',
-      options: cubeSideNavTones,
+      options: cubeSideBarNavTones,
     },
     children: {
-      description: '`CubeSideNav.Section` blocks, or rows directly.',
+      description: '`CubeSideBarNav.Section` blocks, or rows directly.',
       table: { type: { summary: 'ReactNode' } },
       control: { disable: true },
     },
@@ -109,7 +109,7 @@ const meta: Meta<CubeSideNavStoryArgs> = {
     },
     Icon: {
       description:
-        'The icon of an area, in `CubeSideNav.Option` and `CubeSideNav.Group`. The other rows take none.',
+        'The icon of an area, in `CubeSideBarNav.Option` and `CubeSideBarNav.Group`. The other rows take none.',
       table: { type: { summary: 'SvgComponent' } },
       control: { disable: true },
     },
@@ -162,7 +162,7 @@ const meta: Meta<CubeSideNavStoryArgs> = {
 
 export default meta
 
-type Story = StoryObj<CubeSideNavStoryArgs>
+type Story = StoryObj<CubeSideBarNavStoryArgs>
 
 export const Playground: Story = {
   tags: ['!dev'],
@@ -186,12 +186,12 @@ export const Playground: Story = {
   render: function Render(args) {
     return (
       <div className="w-[200px]">
-        <CubeSideNav aria-label={args['aria-label']} tone={args.tone}>
-          <CubeSideNav.Section>
+        <CubeSideBarNav aria-label={args['aria-label']} tone={args.tone}>
+          <CubeSideBarNav.Section>
             <ProjectPicker />
-          </CubeSideNav.Section>
-          <CubeSideNav.Section>
-            <CubeSideNav.Option
+          </CubeSideBarNav.Section>
+          <CubeSideBarNav.Section>
+            <CubeSideBarNav.Option
               Icon={MonochromeHome01}
               label={args.label}
               isCurrent={args.isCurrent}
@@ -199,21 +199,21 @@ export const Playground: Story = {
               href={args.href || undefined}
               onClick={args.onClick}
             />
-            <CubeSideNav.Group
+            <CubeSideBarNav.Group
               label="AI Services"
               Icon={MonochromeHome01}
               isExpanded={args.isExpanded}
               defaultExpanded={args.defaultExpanded}
               onExpandedChange={args.onExpandedChange}
             >
-              <CubeSideNav.SubOption label="AI Overview" />
-              <CubeSideNav.Flyout label="Model & Catalog">
-                <CubeSideNav.FlyoutItem label="Model Inbox" />
-                <CubeSideNav.FlyoutItem label="Offering" />
-              </CubeSideNav.Flyout>
-            </CubeSideNav.Group>
-          </CubeSideNav.Section>
-        </CubeSideNav>
+              <CubeSideBarNav.SubOption label="AI Overview" />
+              <CubeSideBarNav.Flyout label="Model & Catalog">
+                <CubeSideBarNav.FlyoutItem label="Model Inbox" />
+                <CubeSideBarNav.FlyoutItem label="Offering" />
+              </CubeSideBarNav.Flyout>
+            </CubeSideBarNav.Group>
+          </CubeSideBarNav.Section>
+        </CubeSideBarNav>
       </div>
     )
   },
@@ -232,13 +232,13 @@ export const Gallery: Story = {
   },
   render: () => {
     return (
-      <StoryLayout title="Side Nav">
+      <StoryLayout title="Side Bar Nav">
         <StoryLayout.Section title="Tones">
           <div className="flex gap-x-12">
-            {cubeSideNavTones.map((tone) => (
+            {cubeSideBarNavTones.map((tone) => (
               <div key={tone} className="flex flex-col gap-y-3">
                 <SubHeading>{tone}</SubHeading>
-                <SideNavExample tone={tone} />
+                <SideBarNavExample tone={tone} />
               </div>
             ))}
           </div>
@@ -263,21 +263,21 @@ export const Gallery: Story = {
             <div className="flex flex-col gap-y-3">
               <SubHeading>Group with flyouts</SubHeading>
               <div className="w-[200px] bg-functional-text">
-                <CubeSideNav aria-label="Group" tone="dark">
-                  <CubeSideNav.Section>
+                <CubeSideBarNav aria-label="Group" tone="dark">
+                  <CubeSideBarNav.Section>
                     <AiServicesGroup />
-                  </CubeSideNav.Section>
-                </CubeSideNav>
+                  </CubeSideBarNav.Section>
+                </CubeSideBarNav>
               </div>
             </div>
             <div className="flex flex-col gap-y-3">
               <SubHeading>Picker</SubHeading>
               <div className="w-[200px]">
-                <CubeSideNav aria-label="Picker" tone="dark">
-                  <CubeSideNav.Section>
+                <CubeSideBarNav aria-label="Picker" tone="dark">
+                  <CubeSideBarNav.Section>
                     <ProjectPicker />
-                  </CubeSideNav.Section>
-                </CubeSideNav>
+                  </CubeSideBarNav.Section>
+                </CubeSideBarNav>
               </div>
             </div>
           </div>
@@ -298,12 +298,12 @@ const StateRows = (props: {
       <SubHeading>{title}</SubHeading>
       {([false, true] as const).map((isCurrent) => (
         <div key={String(isCurrent)} className="flex">
-          <CubeSideNav
+          <CubeSideBarNav
             aria-label={`${title}, ${isCurrent ? 'current' : 'default'}`}
             tone="dark"
           >
             {children({ isCurrent })}
-          </CubeSideNav>
+          </CubeSideBarNav>
         </div>
       ))}
     </>

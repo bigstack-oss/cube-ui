@@ -5,15 +5,15 @@ import type {
 } from '@shared-types/test-id-types'
 import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
 
-export const cubeSideNavTones = ['light', 'dark'] as const
+export const cubeSideBarNavTones = ['light', 'dark'] as const
 
 /**
  * `dark` is for a sidebar on the dark grey of the CMP Design System 2026,
  * `light` for one on white.
  */
-export type CubeSideNavTone = (typeof cubeSideNavTones)[number]
+export type CubeSideBarNavTone = (typeof cubeSideBarNavTones)[number]
 
-export type CubeSideNavProps = PropsWithChildren<
+export type CubeSideBarNavProps = PropsWithChildren<
   CubeTestIdProps & {
     /**
      * Names the navigation for screen readers, for example "Main".
@@ -22,7 +22,7 @@ export type CubeSideNavProps = PropsWithChildren<
     /**
      * @default 'light'
      */
-    tone?: CubeSideNavTone
+    tone?: CubeSideBarNavTone
   }
 >
 
@@ -30,7 +30,7 @@ export type CubeSideNavProps = PropsWithChildren<
  * What every row of the navigation takes. A row is a link when it has an
  * `href` (so it can be opened in a new tab), and a button otherwise.
  */
-type CubeSideNavRowProps = CubeTestKeyProps &
+type CubeSideBarNavRowProps = CubeTestKeyProps &
   Omit<HTMLAttributes<HTMLElement>, 'children' | 'className' | 'onClick'> & {
     label: string
     /**
@@ -58,25 +58,25 @@ type CubeSideNavRowProps = CubeTestKeyProps &
 /**
  * An area of the product, with its icon.
  */
-export type CubeSideNavOptionProps = CubeSideNavRowProps & {
+export type CubeSideBarNavOptionProps = CubeSideBarNavRowProps & {
   Icon: SvgComponent
 }
 
 /**
- * A page inside a `CubeSideNav.Group`.
+ * A page inside a `CubeSideBarNav.Group`.
  */
-export type CubeSideNavSubOptionProps = CubeSideNavRowProps
+export type CubeSideBarNavSubOptionProps = CubeSideBarNavRowProps
 
 /**
  * The row that opens a list beside it, as the trigger of a `CubeOverflowMenu`
  * with `placement="right-top"`. Its label is what is chosen now.
  */
-export type CubeSideNavPickerProps = Omit<
-  CubeSideNavRowProps,
+export type CubeSideBarNavPickerProps = Omit<
+  CubeSideBarNavRowProps,
   'href' | 'notificationCount'
 >
 
-export type CubeSideNavGroupProps = PropsWithChildren<
+export type CubeSideBarNavGroupProps = PropsWithChildren<
   CubeTestKeyProps & {
     label: string
     Icon: SvgComponent
@@ -99,7 +99,7 @@ export type CubeSideNavGroupProps = PropsWithChildren<
   }
 >
 
-export type CubeSideNavFlyoutProps = PropsWithChildren<
+export type CubeSideBarNavFlyoutProps = PropsWithChildren<
   CubeTestKeyProps & {
     label: string
     /**
@@ -116,7 +116,7 @@ export type CubeSideNavFlyoutProps = PropsWithChildren<
   }
 >
 
-export type CubeSideNavFlyoutItemProps = CubeTestKeyProps & {
+export type CubeSideBarNavFlyoutItemProps = CubeTestKeyProps & {
   label: string
   /**
    * @default false

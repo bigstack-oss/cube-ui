@@ -93,9 +93,9 @@ describe('CubeSideBar', () => {
 
     // The colors of the current row and of a hovered row are theme tokens.
     expect(getOption('Home')).toHaveClass(
-      'bg-side-nav-current',
+      'bg-side-bar-nav-current',
       'font-semibold',
-      'text-side-nav-current-text',
+      'text-side-bar-nav-current-text',
     )
     expect(getOption('Home')).not.toHaveClass(
       'bg-transparent',
@@ -106,7 +106,7 @@ describe('CubeSideBar', () => {
     // The selected option is the current page for assistive technology too.
     expect(getOption('Home')).toHaveAttribute('aria-current', 'page')
     expect(getOption('Nodes')).not.toHaveAttribute('aria-current')
-    expect(getOption('Nodes')).toHaveClass('hover:bg-side-nav-hover')
+    expect(getOption('Nodes')).toHaveClass('hover:bg-side-bar-nav-hover')
     expect(getOption('Nodes')).toHaveTextContent('Nodes999+')
     // The caller spaces the badge from the label.
     expect(screen.getByText('999+')).toHaveClass('ml-1')

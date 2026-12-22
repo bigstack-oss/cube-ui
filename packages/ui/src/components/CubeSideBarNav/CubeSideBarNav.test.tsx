@@ -3,38 +3,38 @@ import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { MonochromeHome01 } from '@icons'
 import { CubeOverflowMenu } from '../CubeOverflowMenu/CubeOverflowMenu'
-import { CubeSideNav } from './CubeSideNav'
-import type { CubeSideNavProps } from './cubeSideNavTypes'
+import { CubeSideBarNav } from './CubeSideBarNav'
+import type { CubeSideBarNavProps } from './cubeSideBarNavTypes'
 
 const renderNav = (
-  children: CubeSideNavProps['children'],
-  props: Partial<CubeSideNavProps> = {},
+  children: CubeSideBarNavProps['children'],
+  props: Partial<CubeSideBarNavProps> = {},
 ) =>
   render(
-    <CubeSideNav aria-label="Main" {...props}>
+    <CubeSideBarNav aria-label="Main" {...props}>
       {children}
-    </CubeSideNav>,
+    </CubeSideBarNav>,
   )
 
-describe('CubeSideNav', () => {
+describe('CubeSideBarNav', () => {
   it('is a navigation landmark with a name', () => {
-    renderNav(<CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />)
+    renderNav(<CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />)
 
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
   })
 
   it('is light unless it is told it is dark', () => {
     const { rerender } = renderNav(
-      <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />,
+      <CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />,
     )
     const nav = screen.getByRole('navigation')
     expect(nav).toHaveAttribute('data-tone', 'light')
     expect(nav).toHaveClass('bg-scene-white')
 
     rerender(
-      <CubeSideNav aria-label="Main" tone="dark">
-        <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />
-      </CubeSideNav>,
+      <CubeSideBarNav aria-label="Main" tone="dark">
+        <CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />
+      </CubeSideBarNav>,
     )
     expect(nav).toHaveAttribute('data-tone', 'dark')
     expect(nav).toHaveClass('bg-functional-text')
@@ -46,12 +46,12 @@ describe('CubeSideNav', () => {
   it('splits sections with a line, except after the last', () => {
     renderNav(
       <>
-        <CubeSideNav.Section>
-          <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />
-        </CubeSideNav.Section>
-        <CubeSideNav.Section>
-          <CubeSideNav.Option Icon={MonochromeHome01} label="Projects" />
-        </CubeSideNav.Section>
+        <CubeSideBarNav.Section>
+          <CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />
+        </CubeSideBarNav.Section>
+        <CubeSideBarNav.Section>
+          <CubeSideBarNav.Option Icon={MonochromeHome01} label="Projects" />
+        </CubeSideBarNav.Section>
       </>,
     )
 
@@ -63,12 +63,12 @@ describe('CubeSideNav', () => {
   })
 })
 
-describe('CubeSideNav.Option', () => {
+describe('CubeSideBarNav.Option', () => {
   it('is a button without an href, and runs its click', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
     renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         onClick={onClick}
@@ -83,13 +83,13 @@ describe('CubeSideNav.Option', () => {
   it('is a link with an href, and marks the current page', () => {
     renderNav(
       <>
-        <CubeSideNav.Option
+        <CubeSideBarNav.Option
           Icon={MonochromeHome01}
           label="Summary"
           href="/summary"
           isCurrent
         />
-        <CubeSideNav.Option
+        <CubeSideBarNav.Option
           Icon={MonochromeHome01}
           label="Projects"
           href="/projects"
@@ -100,7 +100,7 @@ describe('CubeSideNav.Option', () => {
     const current = screen.getByRole('link', { name: 'Summary' })
     expect(current).toHaveAttribute('href', '/summary')
     expect(current).toHaveAttribute('aria-current', 'page')
-    expect(current).toHaveClass('bg-side-nav-current', 'font-semibold')
+    expect(current).toHaveClass('bg-side-bar-nav-current', 'font-semibold')
     const other = screen.getByRole('link', { name: 'Projects' })
     expect(other).not.toHaveAttribute('aria-current')
     expect(other).toHaveClass('font-medium')
@@ -109,8 +109,12 @@ describe('CubeSideNav.Option', () => {
   it('marks the current page on a button row too, and leaves the others alone', () => {
     renderNav(
       <>
-        <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" isCurrent />
-        <CubeSideNav.Option Icon={MonochromeHome01} label="Projects" />
+        <CubeSideBarNav.Option
+          Icon={MonochromeHome01}
+          label="Summary"
+          isCurrent
+        />
+        <CubeSideBarNav.Option Icon={MonochromeHome01} label="Projects" />
       </>,
     )
 
@@ -125,7 +129,7 @@ describe('CubeSideNav.Option', () => {
 
   it('keeps an aria-current the caller sets', () => {
     renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         href="/summary"
@@ -143,7 +147,7 @@ describe('CubeSideNav.Option', () => {
   it('hands a plain click on a link to onClick instead of following it', () => {
     const onClick = vi.fn()
     renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         href="/summary"
@@ -167,7 +171,7 @@ describe('CubeSideNav.Option', () => {
   ])('leaves a click with %s to the browser', (_name, init) => {
     const onClick = vi.fn()
     renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         href="/summary"
@@ -183,7 +187,7 @@ describe('CubeSideNav.Option', () => {
 
   it('follows a link that has no onClick', () => {
     renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Summary"
         href="/summary"
@@ -195,7 +199,7 @@ describe('CubeSideNav.Option', () => {
 
   it('shows no badge for 0, the count up to 999, and 999+ above', () => {
     const { rerender } = renderNav(
-      <CubeSideNav.Option
+      <CubeSideBarNav.Option
         Icon={MonochromeHome01}
         label="Alerts"
         notificationCount={0}
@@ -206,13 +210,13 @@ describe('CubeSideNav.Option', () => {
     )
 
     const withCount = (count: number) => (
-      <CubeSideNav aria-label="Main">
-        <CubeSideNav.Option
+      <CubeSideBarNav aria-label="Main">
+        <CubeSideBarNav.Option
           Icon={MonochromeHome01}
           label="Alerts"
           notificationCount={count}
         />
-      </CubeSideNav>
+      </CubeSideBarNav>
     )
     rerender(withCount(7))
     expect(screen.getByRole('button')).toHaveTextContent('Alerts7')
@@ -225,8 +229,8 @@ describe('CubeSideNav.Option', () => {
   it('draws a sub option in the light tint when it is current', () => {
     renderNav(
       <>
-        <CubeSideNav.SubOption label="Overview" isCurrent href="/overview" />
-        <CubeSideNav.SubOption label="Serving" href="/serving" />
+        <CubeSideBarNav.SubOption label="Overview" isCurrent href="/overview" />
+        <CubeSideBarNav.SubOption label="Serving" href="/serving" />
       </>,
     )
 
@@ -239,12 +243,16 @@ describe('CubeSideNav.Option', () => {
   })
 })
 
-describe('CubeSideNav.Group', () => {
+describe('CubeSideBarNav.Group', () => {
   const renderGroup = (props: Record<string, unknown> = {}) =>
     renderNav(
-      <CubeSideNav.Group label="AI Services" Icon={MonochromeHome01} {...props}>
-        <CubeSideNav.SubOption label="Overview" href="/overview" />
-      </CubeSideNav.Group>,
+      <CubeSideBarNav.Group
+        label="AI Services"
+        Icon={MonochromeHome01}
+        {...props}
+      >
+        <CubeSideBarNav.SubOption label="Overview" href="/overview" />
+      </CubeSideBarNav.Group>,
     )
 
   it('starts closed and shows its pages only when open', async () => {
@@ -300,7 +308,7 @@ describe('CubeSideNav.Group', () => {
     renderGroup({ isCurrent: true })
 
     const header = screen.getByRole('button', { name: 'AI Services' })
-    expect(header).toHaveClass('bg-side-nav-current')
+    expect(header).toHaveClass('bg-side-bar-nav-current')
     // It is marked by `aria-expanded`, not as the page.
     expect(header).not.toHaveAttribute('aria-current')
   })
@@ -308,13 +316,13 @@ describe('CubeSideNav.Group', () => {
   it('keeps the state of a page while the group is closed', async () => {
     const user = userEvent.setup()
     renderNav(
-      <CubeSideNav.Group
+      <CubeSideBarNav.Group
         label="AI Services"
         Icon={MonochromeHome01}
         defaultExpanded
       >
         <input aria-label="Filter" />
-      </CubeSideNav.Group>,
+      </CubeSideBarNav.Group>,
     )
     await user.type(screen.getByLabelText('Filter'), 'abc')
 
@@ -325,11 +333,11 @@ describe('CubeSideNav.Group', () => {
   })
 })
 
-describe('CubeSideNav.Picker', () => {
+describe('CubeSideBarNav.Picker', () => {
   const renderPicker = () =>
     renderNav(
       <CubeOverflowMenu
-        triggerElement={<CubeSideNav.Picker label="Project 1" />}
+        triggerElement={<CubeSideBarNav.Picker label="Project 1" />}
         placement="right-top"
       >
         <CubeOverflowMenu.Item title="Project 1" isSelected />
@@ -371,18 +379,18 @@ describe('CubeSideNav.Picker', () => {
   })
 })
 
-describe('CubeSideNav.Flyout', () => {
+describe('CubeSideBarNav.Flyout', () => {
   const renderFlyout = (onClick = vi.fn()) =>
     renderNav(
-      <CubeSideNav.Flyout label="Model & Catalog" notificationCount={2}>
-        <CubeSideNav.FlyoutItem
+      <CubeSideBarNav.Flyout label="Model & Catalog" notificationCount={2}>
+        <CubeSideBarNav.FlyoutItem
           label="Model Inbox"
           href="/models/inbox"
           isCurrent
           onClick={onClick}
         />
-        <CubeSideNav.FlyoutItem label="Offering" />
-      </CubeSideNav.Flyout>,
+        <CubeSideBarNav.FlyoutItem label="Offering" />
+      </CubeSideBarNav.Flyout>,
     )
 
   const getRow = () => screen.getByRole('button', { name: /Model & Catalog/ })
@@ -469,11 +477,11 @@ describe('CubeSideNav.Flyout', () => {
     render(
       <>
         <button>Outside</button>
-        <CubeSideNav aria-label="Main">
-          <CubeSideNav.Flyout label="Model & Catalog">
-            <CubeSideNav.FlyoutItem label="Offering" />
-          </CubeSideNav.Flyout>
-        </CubeSideNav>
+        <CubeSideBarNav aria-label="Main">
+          <CubeSideBarNav.Flyout label="Model & Catalog">
+            <CubeSideBarNav.FlyoutItem label="Offering" />
+          </CubeSideBarNav.Flyout>
+        </CubeSideBarNav>
       </>,
     )
     await user.click(getRow())
@@ -556,9 +564,9 @@ describe('CubeSideNav.Flyout', () => {
     renderNav(
       <>
         <input aria-label="Search" />
-        <CubeSideNav.Flyout label="Model & Catalog">
-          <CubeSideNav.FlyoutItem label="Offering" />
-        </CubeSideNav.Flyout>
+        <CubeSideBarNav.Flyout label="Model & Catalog">
+          <CubeSideBarNav.FlyoutItem label="Offering" />
+        </CubeSideBarNav.Flyout>
       </>,
     )
     const field = screen.getByRole('textbox', { name: 'Search' })
@@ -574,9 +582,9 @@ describe('CubeSideNav.Flyout', () => {
 
   it('is not the current page itself, even when it holds the current one', () => {
     renderNav(
-      <CubeSideNav.Flyout label="Model & Catalog" isCurrent>
-        <CubeSideNav.FlyoutItem label="Offering" isCurrent />
-      </CubeSideNav.Flyout>,
+      <CubeSideBarNav.Flyout label="Model & Catalog" isCurrent>
+        <CubeSideBarNav.FlyoutItem label="Offering" isCurrent />
+      </CubeSideBarNav.Flyout>,
     )
 
     expect(getRow()).not.toHaveAttribute('aria-current')
@@ -609,19 +617,23 @@ describe('CubeSideNav.Flyout', () => {
   })
 })
 
-describe('CubeSideNav test IDs', () => {
+describe('CubeSideBarNav test IDs', () => {
   it('names the nav, and keys each option, flyout list and flyout item', async () => {
     const user = userEvent.setup()
     render(
-      <CubeSideNav aria-label="Main" data-testid="nav">
-        <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />
-        <CubeSideNav.Group label="AI" Icon={MonochromeHome01} defaultExpanded>
-          <CubeSideNav.SubOption label="Overview" data-key="ai-overview" />
-          <CubeSideNav.Flyout label="Models">
-            <CubeSideNav.FlyoutItem label="Inbox" />
-          </CubeSideNav.Flyout>
-        </CubeSideNav.Group>
-      </CubeSideNav>,
+      <CubeSideBarNav aria-label="Main" data-testid="nav">
+        <CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />
+        <CubeSideBarNav.Group
+          label="AI"
+          Icon={MonochromeHome01}
+          defaultExpanded
+        >
+          <CubeSideBarNav.SubOption label="Overview" data-key="ai-overview" />
+          <CubeSideBarNav.Flyout label="Models">
+            <CubeSideBarNav.FlyoutItem label="Inbox" />
+          </CubeSideBarNav.Flyout>
+        </CubeSideBarNav.Group>
+      </CubeSideBarNav>,
     )
     await user.click(screen.getByRole('button', { name: 'Models' }))
 
@@ -635,7 +647,7 @@ describe('CubeSideNav test IDs', () => {
   })
 
   it('renders no test ID attribute when none is set', () => {
-    renderNav(<CubeSideNav.Option Icon={MonochromeHome01} label="Summary" />)
+    renderNav(<CubeSideBarNav.Option Icon={MonochromeHome01} label="Summary" />)
 
     expect(screen.getByRole('navigation')).not.toHaveAttribute('data-testid')
     expect(screen.getByRole('button')).not.toHaveAttribute('data-testid')
@@ -643,30 +655,30 @@ describe('CubeSideNav test IDs', () => {
   })
 })
 
-describe('CubeSideNav accessibility', () => {
+describe('CubeSideBarNav accessibility', () => {
   it.each(['light', 'dark'] as const)('has no violations, %s', async (tone) => {
     const { container } = render(
-      <CubeSideNav aria-label="Main" tone={tone}>
-        <CubeSideNav.Section>
-          <CubeSideNav.Option
+      <CubeSideBarNav aria-label="Main" tone={tone}>
+        <CubeSideBarNav.Section>
+          <CubeSideBarNav.Option
             Icon={MonochromeHome01}
             label="Summary"
             href="/summary"
             isCurrent
             notificationCount={3}
           />
-          <CubeSideNav.Group
+          <CubeSideBarNav.Group
             label="AI Services"
             Icon={MonochromeHome01}
             defaultExpanded
           >
-            <CubeSideNav.SubOption label="Overview" href="/overview" />
-            <CubeSideNav.Flyout label="Models">
-              <CubeSideNav.FlyoutItem label="Inbox" href="/inbox" />
-            </CubeSideNav.Flyout>
-          </CubeSideNav.Group>
-        </CubeSideNav.Section>
-      </CubeSideNav>,
+            <CubeSideBarNav.SubOption label="Overview" href="/overview" />
+            <CubeSideBarNav.Flyout label="Models">
+              <CubeSideBarNav.FlyoutItem label="Inbox" href="/inbox" />
+            </CubeSideBarNav.Flyout>
+          </CubeSideBarNav.Group>
+        </CubeSideBarNav.Section>
+      </CubeSideBarNav>,
     )
 
     expect(await axe(container)).toHaveNoViolations()

@@ -12,10 +12,10 @@ import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { menu, menuList } from '../CubeOverflowMenu/cubeOverflowMenuStyles'
-import { CubeSideNavContext } from './cubeSideNavContext'
-import { CubeSideNavFlyoutContext } from './cubeSideNavFlyoutContext'
-import { CubeSideNavRow } from './CubeSideNavRow'
-import type { CubeSideNavFlyoutProps } from './cubeSideNavTypes'
+import { CubeSideBarNavContext } from './cubeSideBarNavContext'
+import { CubeSideBarNavFlyoutContext } from './cubeSideBarNavFlyoutContext'
+import { CubeSideBarNavRow } from './CubeSideBarNavRow'
+import type { CubeSideBarNavFlyoutProps } from './cubeSideBarNavTypes'
 
 /**
  * How long the pointer may be between the row and its list (a gap of 8px)
@@ -130,9 +130,9 @@ type FlyoutMode = 'closed' | 'hover' | 'pinned'
  * A page that opens a short list of pages beside it. The list opens while the
  * pointer is over the row or the list. A click or Enter opens it and keeps it
  * open, until the row is clicked again, Esc is pressed, or something else is
- * pressed. Put `CubeSideNav.FlyoutItem` in it.
+ * pressed. Put `CubeSideBarNav.FlyoutItem` in it.
  */
-export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
+export const CubeSideBarNavFlyout = (props: CubeSideBarNavFlyoutProps) => {
   const {
     label,
     isCurrent = false,
@@ -141,7 +141,7 @@ export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
     'data-key': dataKey,
   } = props
 
-  const { testId } = useContext(CubeSideNavContext)
+  const { testId } = useContext(CubeSideBarNavContext)
 
   const rowRef = useRef<HTMLElement>(null)
   const closeTimer = useRef<number | undefined>(undefined)
@@ -174,8 +174,8 @@ export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
   useEffect(() => () => window.clearTimeout(closeTimer.current), [])
 
   return (
-    <CubeSideNavFlyoutContext.Provider value={{ closeFlyout: close }}>
-      <CubeSideNavRow
+    <CubeSideBarNavFlyoutContext.Provider value={{ closeFlyout: close }}>
+      <CubeSideBarNavRow
         variant="subParent"
         label={label}
         isCurrent={isCurrent}
@@ -206,6 +206,6 @@ export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
           {children}
         </FlyoutMenu>
       )}
-    </CubeSideNavFlyoutContext.Provider>
+    </CubeSideBarNavFlyoutContext.Provider>
   )
 }
