@@ -10,6 +10,7 @@ import {
   useState,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { isSidePlacement } from '@internals/utils/floating/splitPlacements'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { testIdOf } from '@utils/testId'
 import { assignRefValue } from '../CubeTextarea/cubeTextareaUtils'
@@ -25,7 +26,13 @@ import type { CubeOverflowMenuProps } from './cubeOverflowMenuTypes'
 import { useOverflowMenuKeyboard } from './useOverflowMenuKeyboard'
 
 export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
-  const { triggerElement, children, footer, 'data-testid': testIdProp } = props
+  const {
+    triggerElement,
+    children,
+    footer,
+    placement = 'bottom-left',
+    'data-testid': testIdProp,
+  } = props
 
   const testId = testIdProp || undefined
 
@@ -39,10 +46,9 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
 
   const { anchorRef, elementRef, resolvedStyles } = useFloating({
     isOpen,
-    placement: 'bottom-left',
-    offsets: {
-      y: 8,
-    },
+    placement,
+    // The design's 8px gap, below or above the trigger, or beside it.
+    offsets: isSidePlacement(placement) ? { x: 8 } : { y: 8 },
     capHeightToRoom: true,
   })
 

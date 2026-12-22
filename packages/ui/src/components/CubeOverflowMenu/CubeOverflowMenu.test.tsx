@@ -14,6 +14,7 @@ import { CubeModal } from '../CubeModal/CubeModal'
 import { CubeToggle } from '../CubeToggle/CubeToggle'
 import { CubeOverflowMenu } from './CubeOverflowMenu'
 import { CubeOverflowMenuContext } from './cubeOverflowMenuContext'
+import type { CubeOverflowMenuPlacement } from './cubeOverflowMenuTypes'
 
 // The menu is always portaled into document.body; `useFloating` hides it with
 // `visibility: hidden` while closed.
@@ -1200,5 +1201,122 @@ describe('CubeOverflowMenu keyboard in unusual states', () => {
     await user.keyboard('{ArrowDown}')
 
     expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus()
+  })
+})
+
+describe('CubeOverflowMenu placement', () => {
+  const VIEWPORT = { width: 1511, height: 760 }
+
+  const rect = (left: number, top: number, width: number, height: number) =>
+    ({
+      left,
+      top,
+      width,
+      height,
+      right: left + width,
+      bottom: top + height,
+      x: left,
+      y: top,
+    }) as DOMRect
+
+  // jsdom has no layout: the trigger sits at (400, 300) and is 34 x 34, and
+  // the menu is 160 x 100, in a 1511 x 760 window.
+  const mockLayout = (trigger = rect(400, 300, 34, 34)) => {
+    Object.defineProperty(document.documentElement, 'clientWidth', {
+      configurable: true,
+      value: VIEWPORT.width,
+    })
+    Object.defineProperty(document.documentElement, 'clientHeight', {
+      configurable: true,
+      value: VIEWPORT.height,
+    })
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(
+      function (this: HTMLElement) {
+        return this.getAttribute('role') === 'menu'
+          ? rect(0, 0, 160, 100)
+          : trigger
+      },
+    )
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+    Reflect.deleteProperty(document.documentElement, 'clientWidth')
+    Reflect.deleteProperty(document.documentElement, 'clientHeight')
+  })
+
+  const openAt = async (
+    placement?: CubeOverflowMenuPlacement,
+    trigger?: DOMRect,
+  ) => {
+    mockLayout(trigger)
+    const user = userEvent.setup()
+    render(
+      <CubeOverflowMenu
+        triggerElement={<button>Open menu</button>}
+        placement={placement}
+      >
+        <CubeOverflowMenu.Item title="Rename" />
+      </CubeOverflowMenu>,
+    )
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    return getMenu()
+  }
+
+  it('opens below the trigger by default, lined up with its left edge', async () => {
+    const menu = await openAt()
+
+    expect(menu.style.left).toBe('400px')
+    expect(menu.style.top).toBe('342px')
+  })
+
+  it.each<[CubeOverflowMenuPlacement, string, string]>([
+    ['bottom-right', '274px', '342px'],
+    ['top-left', '400px', '192px'],
+    ['top-right', '274px', '192px'],
+    ['right-top', '442px', '300px'],
+    ['right-bottom', '442px', '234px'],
+    ['left-top', '232px', '300px'],
+    ['left-bottom', '232px', '234px'],
+  ])('puts a %s menu at left %s, top %s', async (placement, left, top) => {
+    const menu = await openAt(placement)
+
+    expect(menu.style.left).toBe(left)
+    expect(menu.style.top).toBe(top)
+  })
+
+  it('leaves 8px between the trigger and a menu beside it', async () => {
+    const menu = await openAt('right-top')
+
+    // The trigger's right edge is 434.
+    expect(parseFloat(menu.style.left) - 434).toBe(8)
+  })
+
+  it('opens on the other side when there is no room', async () => {
+    // The trigger is 34px from the right edge of the window.
+    const menu = await openAt('right-top', rect(1443, 300, 34, 34))
+
+    expect(menu.style.left).toBe('1275px')
+  })
+
+  it('keeps the menu a menu: it stays reachable from the keyboard', async () => {
+    const user = userEvent.setup()
+    mockLayout()
+    render(
+      <CubeOverflowMenu
+        triggerElement={<button>Open menu</button>}
+        placement="right-top"
+      >
+        <CubeOverflowMenu.Item title="Rename" onClick={vi.fn()} />
+      </CubeOverflowMenu>,
+    )
+    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    trigger.focus()
+    await user.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('menuitem', { name: 'Rename' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(trigger).toHaveFocus()
+    expect(isMenuOpen()).toBe(false)
   })
 })

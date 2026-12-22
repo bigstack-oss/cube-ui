@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react'
+import { Fragment, type ComponentType, type ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { twMerge } from 'tailwind-merge'
 import { useState } from 'storybook/preview-api'
@@ -16,12 +16,15 @@ import {
 } from '@icons'
 import { CaptionText } from '@internals/components/CaptionText'
 import { SubHeading } from '@internals/components/SubHeading'
+import { formatUnionType } from '@internals/utils/formatType'
 import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
 import { CubeOverflowMenu } from '@components/CubeOverflowMenu/CubeOverflowMenu'
-import type {
-  CubeOverflowMenuProps,
-  CubeOverflowMenuSkeletonProps,
+import {
+  type CubeOverflowMenuPlacement,
+  type CubeOverflowMenuProps,
+  type CubeOverflowMenuSkeletonProps,
+  cubeOverflowMenuPlacements,
 } from '@components/CubeOverflowMenu/cubeOverflowMenuTypes'
 import { CubeToggle } from '@components/CubeToggle/CubeToggle'
 import { CloudProviderOverflowMenu } from './CloudProviderOverflowMenu'
@@ -38,7 +41,7 @@ import { ProjectOverflowMenu } from './ProjectOverflowMenu'
 import { SettingsOverflowMenu } from './SettingsOverflowMenu'
 import { UserOverflowMenu } from './UserOverflowMenu'
 
-const rootArgs = ['triggerElement', 'children', 'footer']
+const rootArgs = ['triggerElement', 'children', 'footer', 'placement']
 const itemArgs = [
   'title',
   'subText',
@@ -96,6 +99,7 @@ type CubeOverflowMenuStoryArgs = {
   triggerElement: CubeOverflowMenuProps['triggerElement']
   children: ReactNode
   footer?: FooterOption
+  placement?: CubeOverflowMenuPlacement
   // CubeOverflowMenu.Item
   title: string
   subText?: string
@@ -122,7 +126,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     docs: {
       description: {
         component:
-          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
+          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. `placement` sets where it opens: below or above the trigger, or beside it for a trigger in a sidebar. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
       },
       page: CubeOverflowMenuDocs,
     },
@@ -146,6 +150,16 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: footerOptions,
+    },
+    placement: {
+      description:
+        'Where the menu opens. `bottom-left`, `bottom-right`, `top-left` and `top-right` open below or above the trigger, lined up with its left or right edge. `right-top`, `right-bottom`, `left-top` and `left-bottom` open beside it, 8px away, lined up with its top or bottom edge: use them for a trigger in a sidebar. A menu that does not fit opens on the other side, or lines up with the other edge, where there is more room.',
+      table: {
+        type: { summary: formatUnionType(cubeOverflowMenuPlacements) },
+      },
+      defaultValue: { summary: 'bottom-left' },
+      control: 'select',
+      options: cubeOverflowMenuPlacements,
     },
     title: {
       description: 'The item text.',
@@ -240,6 +254,7 @@ export const Playground: Story = {
   args: {
     triggerElement: <OverflowMenuTrigger aria-label="Open menu" />,
     footer: 'see all events',
+    placement: 'bottom-left',
     title: 'Option Title 1',
     subText: 'Subtext',
     isSelected: true,
@@ -291,6 +306,7 @@ export const Playground: Story = {
     return (
       <CubeOverflowMenu
         triggerElement={args.triggerElement}
+        placement={args.placement}
         footer={
           args.footer === 'see all events' ? (
             <CubeOverflowMenu.Item
@@ -356,6 +372,18 @@ const skeletonExamples: {
 ]
 
 const skeletonRowClassName = 'grid grid-cols-5 items-center gap-x-12'
+
+// The eight positions, as the design's Popover lays them out: above or below
+// the trigger, then beside it.
+const placementGroups: {
+  title: string
+  placements: CubeOverflowMenuPlacement[]
+}[] = [
+  { title: 'Below', placements: ['bottom-left', 'bottom-right'] },
+  { title: 'Above', placements: ['top-left', 'top-right'] },
+  { title: 'Right', placements: ['right-top', 'right-bottom'] },
+  { title: 'Left', placements: ['left-top', 'left-bottom'] },
+]
 
 // Complete menus from the design's usage examples; each opens from its trigger.
 const composedMenus = [
@@ -478,6 +506,30 @@ export const Gallery: Story = {
                   <Menu />
                 </div>
               </div>
+            ))}
+          </div>
+        </StoryLayout.Section>
+        <StoryLayout.Section title="Placements">
+          <div className="grid grid-cols-[96px_repeat(2,240px)] items-center gap-x-12 gap-y-6 pb-32">
+            {placementGroups.map(({ title, placements }) => (
+              <Fragment key={title}>
+                <SubHeading>{title}</SubHeading>
+                {placements.map((placement) => (
+                  <div key={placement} className="flex items-center gap-x-2">
+                    <CubeOverflowMenu
+                      triggerElement={
+                        <OverflowMenuTrigger aria-label={placement} />
+                      }
+                      placement={placement}
+                    >
+                      <CubeOverflowMenu.Item title="Option Title 1" />
+                      <CubeOverflowMenu.Item title="Option Title 2" />
+                      <CubeOverflowMenu.Item title="Option Title 3" />
+                    </CubeOverflowMenu>
+                    <CaptionText>{placement}</CaptionText>
+                  </div>
+                ))}
+              </Fragment>
             ))}
           </div>
         </StoryLayout.Section>

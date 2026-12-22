@@ -1,26 +1,40 @@
 import { type RefObject, useContext, useMemo, useRef } from 'react'
 import { UseFloatingExternalContext } from './externalContext'
 import { FloatingRect, type ResolvedFloatingStyles } from './rect/FloatingRect'
+import { SideFloatingRect } from './rect/SideFloatingRect'
 import { useElementDomRect } from './rect/useElementDomRect'
-import type { Offsets, Placement } from './types'
+import { isSidePlacement } from './splitPlacements'
+import type {
+  FloatingPlacement,
+  Offsets,
+  Placement,
+  SidePlacement,
+} from './types'
 
 export type UseFloating<
   Anchor extends HTMLElement,
   Element extends HTMLElement,
+  P extends FloatingPlacement = Placement,
 > = {
   anchorRef: RefObject<Anchor | null>
   elementRef: RefObject<Element | null>
-  resolvedStyles: ResolvedFloatingStyles | undefined
+  resolvedStyles: ResolvedFloatingStyles<P> | undefined
 }
 
-export type UseFloatingOptions<Anchor extends HTMLElement> = {
+export type UseFloatingOptions<
+  Anchor extends HTMLElement,
+  P extends FloatingPlacement = Placement,
+> = {
   isOpen: boolean
   /**
    * A controlled anchor reference for cases where the anchor element
    * and the floating element are not in the same hierarchy.
    */
   anchorRef?: RefObject<Anchor | null>
-  placement: Placement
+  /**
+   * Above or below the anchor (`bottom-left`), or beside it (`right-top`).
+   */
+  placement: P
   offsets?: Offsets
   /**
    * Used to calculate the X-position of the floating element when
@@ -37,8 +51,8 @@ export type UseFloatingOptions<Anchor extends HTMLElement> = {
 }
 
 const createInvisibleFloatingStyles = (
-  originalPlacement: Placement,
-): ResolvedFloatingStyles => ({
+  originalPlacement: FloatingPlacement,
+): ResolvedFloatingStyles<FloatingPlacement> => ({
   idealPlacement: originalPlacement,
   floatingStyle: {
     position: 'absolute',
@@ -49,12 +63,32 @@ const createInvisibleFloatingStyles = (
   translateX: 0,
 })
 
-export const useFloating = <
+// The overloads keep `idealPlacement` precise: an edge placement in gives an
+// edge placement out, so a tooltip never has to handle a side placement.
+export function useFloating<
   Anchor extends HTMLElement = HTMLDivElement,
   Element extends HTMLElement = HTMLDivElement,
 >(
-  options: UseFloatingOptions<Anchor>,
-): UseFloating<Anchor, Element> => {
+  options: UseFloatingOptions<Anchor, Placement>,
+): UseFloating<Anchor, Element, Placement>
+export function useFloating<
+  Anchor extends HTMLElement = HTMLDivElement,
+  Element extends HTMLElement = HTMLDivElement,
+>(
+  options: UseFloatingOptions<Anchor, SidePlacement>,
+): UseFloating<Anchor, Element, SidePlacement>
+export function useFloating<
+  Anchor extends HTMLElement = HTMLDivElement,
+  Element extends HTMLElement = HTMLDivElement,
+>(
+  options: UseFloatingOptions<Anchor, FloatingPlacement>,
+): UseFloating<Anchor, Element, FloatingPlacement>
+export function useFloating<
+  Anchor extends HTMLElement = HTMLDivElement,
+  Element extends HTMLElement = HTMLDivElement,
+>(
+  options: UseFloatingOptions<Anchor, FloatingPlacement>,
+): UseFloating<Anchor, Element, FloatingPlacement> {
   const {
     isOpen,
     anchorRef: anchorRefOption,
@@ -75,17 +109,31 @@ export const useFloating = <
   )
   const elementRect = useElementDomRect(elementRef, scrollableRootSelector)
 
-  const resolvedStyles = useMemo<ResolvedFloatingStyles | undefined>(() => {
+  const resolvedStyles = useMemo<
+    ResolvedFloatingStyles<FloatingPlacement> | undefined
+  >(() => {
     if (!anchorRect || !elementRect) return undefined
 
     if (!isOpen) return createInvisibleFloatingStyles(placement)
 
+    const size = {
+      width: elementRect.width,
+      height: elementRect.height,
+    }
+
+    if (isSidePlacement(placement)) {
+      return new SideFloatingRect({
+        anchorDomRect: anchorRect,
+        size,
+        placement,
+        offsets,
+        capHeightToRoom,
+      }).resolveStyles()
+    }
+
     const floatingRect = new FloatingRect({
       anchorDomRect: anchorRect,
-      size: {
-        width: elementRect.width,
-        height: elementRect.height,
-      },
+      size,
       placement,
       offsets,
       mouseX,

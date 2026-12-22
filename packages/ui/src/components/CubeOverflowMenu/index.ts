@@ -2,6 +2,7 @@ export type {
   CubeOverflowMenuCheckMarkProps,
   CubeOverflowMenuGroupProps,
   CubeOverflowMenuItemProps,
+  CubeOverflowMenuPlacement,
   CubeOverflowMenuProps,
   CubeOverflowMenuSkeletonProps,
   CubeOverflowMenuTitleProps,

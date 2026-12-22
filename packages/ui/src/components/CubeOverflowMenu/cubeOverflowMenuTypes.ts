@@ -6,10 +6,30 @@ import type {
   ReactNode,
   Ref,
 } from 'react'
+import type { FloatingPlacement } from '@internals/utils/floating/types'
 import type {
   CubeTestIdProps,
   CubeTestKeyProps,
 } from '@shared-types/test-id-types'
+
+/**
+ * The positions of the design's Popover: above or below the trigger, lined up
+ * with its left or right edge, or beside it, lined up with its top or bottom
+ * edge.
+ */
+export const cubeOverflowMenuPlacements = [
+  'bottom-left',
+  'bottom-right',
+  'top-left',
+  'top-right',
+  'right-top',
+  'right-bottom',
+  'left-top',
+  'left-bottom',
+] as const satisfies readonly FloatingPlacement[]
+
+export type CubeOverflowMenuPlacement =
+  (typeof cubeOverflowMenuPlacements)[number]
 
 export type CubeOverflowMenuTriggerProps = {
   id?: string
@@ -40,6 +60,16 @@ export type CubeOverflowMenuProps = {
    * than a button, which the arrow keys do not reach.
    */
   footer?: ReactNode
+  /**
+   * Where the menu opens. `bottom-left` and the other `top-` and `bottom-`
+   * values open above or below the trigger, lined up with its left or right
+   * edge. `right-top`, `right-bottom`, `left-top` and `left-bottom` open beside
+   * it, lined up with its top or bottom edge: use them for a trigger in a
+   * sidebar. A menu that does not fit opens on the other side, or lines up with
+   * the other edge, where there is more room.
+   * @default 'bottom-left'
+   */
+  placement?: CubeOverflowMenuPlacement
 } & CubeTestIdProps
 
 export type CubeOverflowMenuItemProps = {

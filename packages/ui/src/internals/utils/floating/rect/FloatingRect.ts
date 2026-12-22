@@ -1,6 +1,7 @@
 import { computeIdealPlacement } from '../autoPlacement/computeIdealPlacement'
 import { splitPlacements } from '../splitPlacements'
 import type {
+  FloatingPlacement,
   FloatingStyle,
   Offsets,
   Placement,
@@ -29,8 +30,8 @@ type FloatingRectArgs = {
   capHeightToRoom?: boolean
 }
 
-export type ResolvedFloatingStyles = {
-  idealPlacement: Placement
+export type ResolvedFloatingStyles<P extends FloatingPlacement = Placement> = {
+  idealPlacement: P
   floatingStyle: FloatingStyle
   translateX: number
 }
