@@ -103,6 +103,9 @@ describe('CubeSideBar', () => {
       'text-functional-text',
     )
     expect(getOption('Home')).toHaveTextContent('Home1')
+    // The selected option is the current page for assistive technology too.
+    expect(getOption('Home')).toHaveAttribute('aria-current', 'page')
+    expect(getOption('Nodes')).not.toHaveAttribute('aria-current')
     expect(getOption('Nodes')).toHaveClass('hover:bg-side-nav-hover')
     expect(getOption('Nodes')).toHaveTextContent('Nodes999+')
     // The caller spaces the badge from the label.

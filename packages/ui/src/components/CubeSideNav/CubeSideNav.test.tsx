@@ -106,6 +106,40 @@ describe('CubeSideNav.Option', () => {
     expect(other).toHaveClass('font-medium')
   })
 
+  it('marks the current page on a button row too, and leaves the others alone', () => {
+    renderNav(
+      <>
+        <CubeSideNav.Option Icon={MonochromeHome01} label="Summary" isCurrent />
+        <CubeSideNav.Option Icon={MonochromeHome01} label="Projects" />
+      </>,
+    )
+
+    expect(screen.getByRole('button', { name: 'Summary' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+    expect(
+      screen.getByRole('button', { name: 'Projects' }),
+    ).not.toHaveAttribute('aria-current')
+  })
+
+  it('keeps an aria-current the caller sets', () => {
+    renderNav(
+      <CubeSideNav.Option
+        Icon={MonochromeHome01}
+        label="Summary"
+        href="/summary"
+        isCurrent
+        aria-current="location"
+      />,
+    )
+
+    expect(screen.getByRole('link', { name: 'Summary' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    )
+  })
+
   it('hands a plain click on a link to onClick instead of following it', () => {
     const onClick = vi.fn()
     renderNav(
@@ -265,9 +299,10 @@ describe('CubeSideNav.Group', () => {
   it('shows the current color when the user is in one of its pages', () => {
     renderGroup({ isCurrent: true })
 
-    expect(screen.getByRole('button', { name: 'AI Services' })).toHaveClass(
-      'bg-side-nav-current',
-    )
+    const header = screen.getByRole('button', { name: 'AI Services' })
+    expect(header).toHaveClass('bg-side-nav-current')
+    // It is marked by `aria-expanded`, not as the page.
+    expect(header).not.toHaveAttribute('aria-current')
   })
 
   it('keeps the state of a page while the group is closed', async () => {
@@ -308,6 +343,7 @@ describe('CubeSideNav.Picker', () => {
 
     const picker = screen.getByRole('button', { name: 'Project 1' })
     expect(picker).toHaveAttribute('aria-haspopup')
+    expect(picker).not.toHaveAttribute('aria-current')
     expect(picker).toHaveAttribute('aria-expanded', 'false')
 
     await user.click(picker)
@@ -356,10 +392,12 @@ describe('CubeSideNav.Flyout', () => {
     vi.useRealTimers()
   })
 
-  it('is closed, and says it has a list', () => {
+  it('is closed, and says it is collapsed, not that it is a menu', () => {
     renderFlyout()
 
-    expect(getRow()).toHaveAttribute('aria-haspopup', 'true')
+    // The list is a group of links, so `aria-haspopup` ("menu") would promise
+    // a menu role it does not have.
+    expect(getRow()).not.toHaveAttribute('aria-haspopup')
     expect(getRow()).toHaveAttribute('aria-expanded', 'false')
     expect(getList()).toBeNull()
     expect(getRow()).toHaveTextContent('2')
@@ -492,6 +530,56 @@ describe('CubeSideNav.Flyout', () => {
     expect(current).toHaveClass('bg-functional-hover-grey')
     expect(other).not.toHaveClass('bg-functional-hover-grey')
     expect(other).toHaveClass('hover:bg-functional-hover-grey')
+  })
+
+  it('does not take focus when the pointer opens it after a keyboard open', async () => {
+    const user = userEvent.setup()
+    renderFlyout()
+    getRow().focus()
+    await user.keyboard('{Enter}')
+    expect(screen.getByRole('link', { name: 'Model Inbox' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(getList()).toBeNull()
+    expect(getRow()).toHaveFocus()
+    getRow().blur()
+
+    await user.hover(getRow())
+
+    const item = await screen.findByRole('link', { name: 'Model Inbox' })
+    // Focus is moved after the list is placed, so give it the time to.
+    await act(() => new Promise((resolve) => setTimeout(resolve, 50)))
+    expect(item).not.toHaveFocus()
+  })
+
+  it('leaves focus in a field when Escape closes a list the pointer opened', async () => {
+    const user = userEvent.setup()
+    renderNav(
+      <>
+        <input aria-label="Search" />
+        <CubeSideNav.Flyout label="Model & Catalog">
+          <CubeSideNav.FlyoutItem label="Offering" />
+        </CubeSideNav.Flyout>
+      </>,
+    )
+    const field = screen.getByRole('textbox', { name: 'Search' })
+    await user.click(field)
+    await user.hover(getRow())
+    await screen.findByRole('button', { name: 'Offering' })
+
+    await user.keyboard('{Escape}')
+
+    expect(getList()).toBeNull()
+    expect(field).toHaveFocus()
+  })
+
+  it('is not the current page itself, even when it holds the current one', () => {
+    renderNav(
+      <CubeSideNav.Flyout label="Model & Catalog" isCurrent>
+        <CubeSideNav.FlyoutItem label="Offering" isCurrent />
+      </CubeSideNav.Flyout>,
+    )
+
+    expect(getRow()).not.toHaveAttribute('aria-current')
   })
 
   it('keeps focus on the row when it is opened with the pointer', async () => {

@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { CubeSideNavContext } from '../CubeSideNav/cubeSideNavContext'
 import { CubeSideNavOption } from '../CubeSideNav/CubeSideNavOption'
@@ -21,8 +22,10 @@ export const CubeSideBarCombobox = (props: CubeSideBarComboboxProps) => {
 
   const { t } = useCubeUiTranslation()
 
+  const context = useMemo(() => ({ tone: 'light' as const, testId }), [testId])
+
   return (
-    <CubeSideNavContext.Provider value={{ tone: 'light', testId }}>
+    <CubeSideNavContext.Provider value={context}>
       <nav
         aria-label={t('component.sideBar.navigation')}
         className={nav({ tone: 'light' })}

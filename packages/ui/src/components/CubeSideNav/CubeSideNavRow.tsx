@@ -78,9 +78,19 @@ export const CubeSideNavRow = (props: CubeSideNavRowProps) => {
     </>
   )
 
+  // A row that opens a group, a list or a menu is marked by `aria-expanded`,
+  // not as the page. Any other current row is the page, link or button. A
+  // value the caller sets wins.
+  const marksPage =
+    isCurrent &&
+    variant !== 'picker' &&
+    isExpanded === undefined &&
+    rest['aria-expanded'] === undefined
+
   const shared = {
     ...rest,
     className,
+    'aria-current': rest['aria-current'] ?? (marksPage ? 'page' : undefined),
     'aria-expanded': rest['aria-expanded'] ?? isExpanded,
     'data-testid': optionTestId,
     'data-key': optionTestId ? (dataKey ?? label) : undefined,
@@ -91,10 +101,6 @@ export const CubeSideNavRow = (props: CubeSideNavRowProps) => {
       <a
         {...shared}
         href={href}
-        // A group header is marked by `aria-expanded`, not as the page.
-        aria-current={
-          isCurrent && isExpanded === undefined ? 'page' : undefined
-        }
         ref={ref as Ref<HTMLAnchorElement>}
         onClick={(event) => {
           // A click that opens the link elsewhere is the browser's.

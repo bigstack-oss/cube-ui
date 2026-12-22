@@ -1,6 +1,7 @@
 import {
   type RefObject,
   useCallback,
+  useContext,
   useEffect,
   useRef,
   useState,
@@ -11,7 +12,6 @@ import { twMerge } from 'tailwind-merge'
 import { testIdOf } from '@utils/testId'
 import { useFloating } from '@internals/utils/floating/useFloating'
 import { menu, menuList } from '../CubeOverflowMenu/cubeOverflowMenuStyles'
-import { useContext } from 'react'
 import { CubeSideNavContext } from './cubeSideNavContext'
 import { CubeSideNavFlyoutContext } from './cubeSideNavFlyoutContext'
 import { CubeSideNavRow } from './CubeSideNavRow'
@@ -75,8 +75,15 @@ const FlyoutMenu = (props: FlyoutMenuProps) => {
     }
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return
+      // Focus goes back to the row only if it was on the row or in the list.
+      // A list the pointer opened does not own the focus: if it is in a field
+      // elsewhere, it stays there.
+      const active = document.activeElement
+      const hadFocus =
+        elementRef.current?.contains(active) ||
+        anchorRef.current?.contains(active)
       onClose()
-      anchorRef.current?.focus()
+      if (hadFocus) anchorRef.current?.focus()
     }
     document.addEventListener('pointerdown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -148,6 +155,9 @@ export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
   // A pinned flyout stays pinned while the pointer comes and goes.
   const openOnHover = () => {
     cancelClose()
+    // A list the pointer opens does not take the focus, even if the last one
+    // was opened with the keyboard.
+    if (mode === 'closed') setIsOpenedByKeyboard(false)
     setMode((was) => (was === 'closed' ? 'hover' : was))
   }
 
@@ -170,7 +180,6 @@ export const CubeSideNavFlyout = (props: CubeSideNavFlyoutProps) => {
         label={label}
         isCurrent={isCurrent}
         notificationCount={notificationCount}
-        aria-haspopup="true"
         aria-expanded={isOpen}
         ref={rowRef}
         onClick={(event) => {
