@@ -87,7 +87,7 @@ const meta: Meta<CubeSideBarProps> = {
     },
     options: {
       description:
-        'The page options. A count above 99 shows "N"; 0 shows nothing.',
+        'The page options. A count above 999 shows "999+"; 0 shows nothing.',
       table: {
         type: {
           summary: 'CubeSideBarComboboxOptionProps[]',

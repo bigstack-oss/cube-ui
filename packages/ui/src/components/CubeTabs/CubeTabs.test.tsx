@@ -28,6 +28,27 @@ describe('CubeTabs', () => {
     expect(screen.getByText('2')).toBeInTheDocument()
   })
 
+  it('spaces the number from the label and mutes it on a disabled tab', () => {
+    render(
+      <CubeTabs>
+        <CubeTabs.Tab isActive number={2}>
+          Label 1
+        </CubeTabs.Tab>
+        <CubeTabs.Tab isActive={false} disabled number={3}>
+          Label 2
+        </CubeTabs.Tab>
+      </CubeTabs>,
+    )
+
+    expect(screen.getByText('2')).toHaveClass('ml-1', 'bg-secondary')
+    expect(screen.getByText('3')).toHaveClass(
+      'ml-1',
+      'bg-secondary-150',
+      'text-badge-disabled-text',
+    )
+    expect(screen.getByText('3')).not.toHaveClass('bg-secondary')
+  })
+
   it('shows a number above 999 as 999+', () => {
     render(
       <CubeTabs>

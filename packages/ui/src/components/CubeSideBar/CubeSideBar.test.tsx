@@ -104,6 +104,8 @@ describe('CubeSideBar', () => {
     expect(getOption('Home')).toHaveTextContent('Home1')
     expect(getOption('Nodes')).toHaveClass('hover:bg-functional-hover-grey')
     expect(getOption('Nodes')).toHaveTextContent('Nodes999+')
+    // The caller spaces the badge from the label.
+    expect(screen.getByText('999+')).toHaveClass('ml-1')
     expect(getOption('Settings')).toHaveTextContent(/^Settings$/)
 
     await user.click(screen.getByText('Nodes'))

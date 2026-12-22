@@ -14,7 +14,8 @@ export type CubeSideBarComboboxOptionProps = {
    */
   isSelected?: boolean
   /**
-   * Shown as a badge when not 0; above 99 it shows "N".
+   * Shown as a badge when not 0; above 999 it shows "999+".
+   * Use a non-negative integer.
    * @default 0
    */
   notificationCount?: number
