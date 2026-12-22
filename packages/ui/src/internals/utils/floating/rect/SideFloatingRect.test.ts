@@ -56,6 +56,22 @@ const setViewport = ({ width, height }: { width: number; height: number }) => {
   })
 }
 
+// Scroll the page, and return a function that puts the scroll position back.
+const scrollPage = (x: number, y: number) => {
+  const originals = {
+    scrollX: Object.getOwnPropertyDescriptor(window, 'scrollX'),
+    scrollY: Object.getOwnPropertyDescriptor(window, 'scrollY'),
+  }
+  Object.defineProperty(window, 'scrollX', { configurable: true, value: x })
+  Object.defineProperty(window, 'scrollY', { configurable: true, value: y })
+  return () => {
+    for (const [key, descriptor] of Object.entries(originals)) {
+      if (descriptor) Object.defineProperty(window, key, descriptor)
+      else Reflect.deleteProperty(window, key)
+    }
+  }
+}
+
 // Remove the overrides, so the getters of the document come back.
 const resetViewport = () => {
   Reflect.deleteProperty(document.documentElement, 'clientWidth')
@@ -196,5 +212,19 @@ describe('SideFloatingRect', () => {
 
     expect(second.idealPlacement).toBe(first.idealPlacement)
     expect(second.floatingStyle.top).toBe(first.floatingStyle.top)
+  })
+
+  it('places the element in document coordinates on a scrolled page', () => {
+    const restoreScroll = scrollPage(30, 400)
+    try {
+      // The anchor rect is relative to the window; the element is positioned
+      // relative to the document, so the scroll position is added.
+      const { floatingStyle } = resolve('right-top')
+
+      expect(floatingStyle.left).toBe(142 + 30)
+      expect(floatingStyle.top).toBe(200 + 400)
+    } finally {
+      restoreScroll()
+    }
   })
 })
