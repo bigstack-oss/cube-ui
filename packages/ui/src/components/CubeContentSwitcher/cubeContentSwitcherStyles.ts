@@ -82,8 +82,7 @@ export const radiusItem = cva(
       {
         isActive: true,
         disabled: false,
-        class:
-          'bg-secondary-300 text-functional-text [box-shadow:0px_0px_2px_0px_rgba(0,_0,_0,_0.20)]',
+        class: 'bg-secondary-300 text-functional-text shadow-xs',
       },
       { disabled: true, class: 'bg-scene-white text-functional-disable-text' },
     ],

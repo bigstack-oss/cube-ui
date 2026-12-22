@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const menu = cva([
   'z-10 flex max-h-[min(442px,var(--cube-floating-max-height,442px))] flex-col overflow-hidden',
   'rounded-[5px] border border-functional-border-divider bg-scene-white',
-  'shadow-[0px_0px_2px_0px_rgba(0,_0,_0,_0.20)]',
+  'shadow-xs',
 ])
 
 /**

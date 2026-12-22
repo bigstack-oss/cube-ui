@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const sideBar = cva(
-  'flex min-h-svh w-[200px] shrink-0 flex-col bg-scene-white',
+  'flex min-h-svh w-[200px] shrink-0 flex-col bg-scene-white shadow-xs',
 )
 
 export const block = cva(

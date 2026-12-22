@@ -572,4 +572,20 @@ describe('CubeModal focus management', () => {
       expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
     })
   })
+
+  it('has the shared shadow, which `className` can replace', () => {
+    const { unmount } = renderModal()
+
+    expect(getPanel()).toHaveClass('shadow-xs')
+    expect(getPanel()).not.toHaveAttribute(
+      'style',
+      expect.stringContaining('box-shadow'),
+    )
+    unmount()
+
+    renderModal({ className: 'shadow-none' })
+
+    expect(getPanel()).toHaveClass('shadow-none')
+    expect(getPanel()).not.toHaveClass('shadow-xs')
+  })
 })

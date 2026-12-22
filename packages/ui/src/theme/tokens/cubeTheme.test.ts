@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { twMerge } from 'tailwind-merge'
 import { cubeTheme } from './cubeTheme'
 import type {
   BackgroundColorClass,
@@ -45,5 +46,23 @@ describe('cubeTheme colors', () => {
 
     expect([border, fill, bg]).toHaveLength(3)
     expect(cubeTheme.colors).toHaveProperty('toggle.checked')
+  })
+})
+
+describe('cubeTheme boxShadow', () => {
+  it('has one shared shadow, `shadow-xs`', () => {
+    expect(cubeTheme.boxShadow).toEqual({ xs: '0 0 2px 0 rgba(0, 0, 0, 0.2)' })
+  })
+
+  it('is a shadow to tailwind-merge, so a `className` can replace it', () => {
+    // A name outside Tailwind's size scale would not conflict, and the later
+    // rule in the stylesheet would win. (The classes sit in variables because
+    // the Tailwind lint rule reads `twMerge` arguments as one class list.)
+    const base = 'shadow-xs'
+    const none = 'shadow-none'
+    const medium = 'shadow-md'
+
+    expect(twMerge(base, none)).toBe(none)
+    expect(twMerge(base, medium)).toBe(medium)
   })
 })

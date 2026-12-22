@@ -42,7 +42,7 @@ export const track = cva(
 )
 
 export const thumb = cva(
-  'size-[18px] rounded-full bg-scene-white shadow-[0_0_2px_0_rgba(0,0,0,0.2)] transition-transform',
+  'size-[18px] rounded-full bg-scene-white shadow-xs transition-transform',
   {
     variants: {
       checked: {

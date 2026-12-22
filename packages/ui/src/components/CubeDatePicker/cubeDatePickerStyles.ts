@@ -62,7 +62,7 @@ export const triggerIcon = cva('icon-md shrink-0')
 
 export const menu = cva([
   'z-10 flex w-fit flex-col gap-4 border p-4',
-  'rounded-[5px] border-functional-border-divider bg-white shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+  'rounded-[5px] border-functional-border-divider bg-white shadow-xs',
 ])
 
 export const menuInputs = cva('flex gap-4')

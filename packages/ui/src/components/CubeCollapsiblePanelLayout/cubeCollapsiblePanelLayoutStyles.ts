@@ -9,10 +9,7 @@ export const layout = cva('flex items-start', {
 })
 
 export const rightPanelContainer = cva(
-  [
-    'overflow-hidden rounded-[5px] transition-all duration-300',
-    'shadow-[0_0_2px_rgba(0,0,0,0.2)]',
-  ],
+  ['overflow-hidden rounded-[5px] transition-all duration-300', 'shadow-xs'],
   {
     variants: {
       isOpen: {

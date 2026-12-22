@@ -19,11 +19,7 @@ export const CubeDashboardPanel = (props: CubeDashboardPanelProps) => {
   const className = twMerge(dashboardPanel(), classNameProp)
 
   return (
-    <div
-      className={className}
-      style={{ boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)' }}
-      data-testid={testId || undefined}
-    >
+    <div className={className} data-testid={testId || undefined}>
       <CubeDashboardPanelHeader data-testid={testId} {...headerProps} />
       {useContentWrapper ? (
         <CubeDashboardPanelContentBox>{children}</CubeDashboardPanelContentBox>

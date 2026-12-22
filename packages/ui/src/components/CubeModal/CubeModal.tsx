@@ -69,9 +69,6 @@ export const CubeModal = (props: CubeModalProps) => {
         aria-labelledby={title ? titleId : undefined}
         className={twMerge(modal({ size, isOpen }), classNameProp)}
         data-testid={testId || undefined}
-        style={{
-          boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)',
-        }}
       >
         <MemoChildren shouldUpdate={isOpen}>
           <div className="flex items-center justify-between border-b border-functional-border-divider px-7 py-4 pr-5">

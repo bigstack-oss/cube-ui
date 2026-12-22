@@ -282,6 +282,15 @@ export const cubeTheme = {
       32: 'var(--cube-color-chart-32)',
     },
   },
+  // One shadow, the same in every theme: a 2px halo that lifts a surface off
+  // the page (menus, panels, cards, toasts, the toggle thumb). It is named on
+  // Tailwind's size scale so that tailwind-merge sees `shadow-xs` as a shadow:
+  // a `className="shadow-none"` passed to a component still replaces it. A
+  // name outside that scale (`shadow-raised`) would not conflict, and the
+  // later rule in the stylesheet would win.
+  boxShadow: {
+    xs: '0 0 2px 0 rgba(0, 0, 0, 0.2)',
+  },
   fontFamily: {
     // Fallback to Noto Sans TC for Traditional Chinese.
     urbanist: ['Urbanist', 'Noto Sans TC', ...defaultTheme.fontFamily.sans],

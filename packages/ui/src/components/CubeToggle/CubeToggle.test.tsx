@@ -71,7 +71,7 @@ describe('CubeToggle', () => {
     expect(toggle.firstElementChild).toHaveClass(
       'size-[18px]',
       'translate-x-0',
-      'shadow-[0_0_2px_0_rgba(0,0,0,0.2)]',
+      'shadow-xs',
     )
   })
 

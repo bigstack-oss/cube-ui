@@ -201,4 +201,21 @@ describe('CubeGeneralPanel test IDs', () => {
       expect(container.querySelector('[data-testid]')).toBeNull()
     },
   )
+
+  it('has the shared shadow, which `className` can replace', () => {
+    const { container, rerender } = render(
+      <CubeGeneralPanel>Content Text</CubeGeneralPanel>,
+    )
+    const panel = () => container.firstChild?.firstChild as HTMLElement
+
+    expect(panel()).toHaveClass('shadow-xs')
+    expect(panel()).not.toHaveAttribute('style')
+
+    rerender(
+      <CubeGeneralPanel className="shadow-none">Content Text</CubeGeneralPanel>,
+    )
+
+    expect(panel()).toHaveClass('shadow-none')
+    expect(panel()).not.toHaveClass('shadow-xs')
+  })
 })

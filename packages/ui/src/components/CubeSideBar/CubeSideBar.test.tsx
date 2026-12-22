@@ -284,4 +284,12 @@ describe('CubeSideBar test IDs', () => {
       expect(container.querySelector('[data-key]')).toBeNull()
     },
   )
+
+  it('has the shared shadow as a class, not an inline style', () => {
+    const { container } = render(<CubeSideBar {...makeProps()} />)
+    const sideBar = container.firstChild as HTMLElement
+
+    expect(sideBar).toHaveClass('shadow-xs')
+    expect(sideBar).not.toHaveAttribute('style')
+  })
 })

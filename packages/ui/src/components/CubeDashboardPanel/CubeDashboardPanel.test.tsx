@@ -313,4 +313,23 @@ describe('CubeDashboardPanel test IDs', () => {
       expect(container.querySelector('[data-testid]')).toBeNull()
     },
   )
+
+  it('has the shared shadow, which `className` can replace', () => {
+    const { container, rerender } = render(
+      <CubeDashboardPanel title="Panel Title">Content Text</CubeDashboardPanel>,
+    )
+    const panel = () => container.firstChild as HTMLElement
+
+    expect(panel()).toHaveClass('shadow-xs')
+    expect(panel()).not.toHaveAttribute('style')
+
+    rerender(
+      <CubeDashboardPanel title="Panel Title" className="shadow-none">
+        Content Text
+      </CubeDashboardPanel>,
+    )
+
+    expect(panel()).toHaveClass('shadow-none')
+    expect(panel()).not.toHaveClass('shadow-xs')
+  })
 })

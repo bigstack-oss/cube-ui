@@ -22,11 +22,7 @@ export const CubeSideBar = (props: CubeSideBarProps) => {
   const testId = testIdProp || undefined
 
   return (
-    <div
-      className={sideBar()}
-      style={{ boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)' }}
-      data-testid={testId}
-    >
+    <div className={sideBar()} data-testid={testId}>
       <CubeSideBarTitle LogoContainer={LogoContainer} testId={testId} />
       <CubeSideBarDivider />
       <CubeSideBarUserInfo

@@ -50,10 +50,7 @@ export const CubeGeneralPanel = (props: CubeGeneralPanelProps) => {
           {...titleBarProps}
         />
       )}
-      <div
-        className={twMerge(generalPanel(), classNameProps)}
-        style={{ boxShadow: '0px 0px 2px 0px rgba(0, 0, 0, 0.20)' }}
-      >
+      <div className={twMerge(generalPanel(), classNameProps)}>
         {renderHeader()}
         {subtext && (
           <span
