@@ -1,5 +1,35 @@
 # @bigstack-oss/cube-ui
 
+## 0.8.0
+
+### Minor Changes
+
+- b5da4ea: Add `CubeBadge`: a small pill that shows a count, from the Number component of the CMP Design System 2026 in Figma. It takes `count`, `max` (default `999`; a larger number shows as `999+`) and `disabled`. It has no margin of its own; set one with `className`.
+
+  `CubeTabs.Tab`'s `number` and the `notificationCount` of a `CubeSideBar` option now draw a `CubeBadge` instead of a private copy, so they follow the design: a pill that grows with its digits (it was a fixed circle), and a number above 999 shows as `999+` (it was `N` above 99). The text color is a component token, `badge-text` (and `badge-disabled-text`): CubeCMP uses white, as designed, and the other themes keep the dark text they had.
+
+  What to check in your code: a test that looked for `N` in a tab or option with a count above 99 should now look for the number itself, up to 999, or `999+` above that.
+
+- 181a5e3: Add monochrome icons `MonochromeUserFilled`, `MonochromeTrendDown01`, `MonochromeCheckmarkCircle` and `MonochromeWarningCircle`, from the Icons page of the CMP Design System 2026 in Figma. All use `currentColor`, so they follow the text color. `MonochromeCheckmarkCircle` is the outline of `MonochromeCheckmarkCircleFill`, and `MonochromeWarningCircle` is the outline of `MonochromeWarningFilled`. For a rising trend, flip `MonochromeTrendDown01` vertically (`-scale-y-100`), as the design does.
+- cf34e46: Add a `placement` prop to `CubeOverflowMenu`. Besides `bottom-left` (the default), `bottom-right`, `top-left` and `top-right`, a menu can open beside its trigger with `right-top`, `right-bottom`, `left-top` and `left-bottom`, for a trigger in a sidebar. A menu that does not fit opens on the other side, or lines up with the other edge.
+- 5806b45: Add a shared shadow token, `shadow-xs` (`0 0 2px 0 rgba(0, 0, 0, 0.2)`), to the Tailwind preset. Components that wrote this shadow out by hand now use it: `CubeDatePicker`, `CubeStackCard`, `CubeToast`, `CubeInlineNotification`, `CubeDropdown`, `CubeToggle`, `CubeOverflowMenu`, `CubeCollapsiblePanelLayout`, `CubeSearchBar`, `CubeNagging` and the selected `CubeContentSwitcher` item. Nothing changes visually.
+
+  `CubeModal`, `CubeDashboardPanel`, `CubeGeneralPanel` and `CubeSideBar` set the shadow with an inline `style`, which a `className` could not override. It is now the `shadow-xs` class, so `className="shadow-none"` (or another `shadow-*`) replaces it. A `shadow-*` already passed in `className` to one of these components, which used to have no effect, now applies.
+
+  In your own code, use `shadow-xs` instead of an arbitrary value if your Tailwind build uses the cube-ui preset. A project that only loads the compiled cube-ui CSS also gets the class, but a build with its own Tailwind and no preset does not know it (Tailwind v4 has a different `shadow-xs`). It is named on Tailwind's size scale so that `tailwind-merge` treats it as a shadow.
+
+- 717963c: Add `CubeSideBarNav`, the navigation inside a sidebar as the CMP Design System 2026 draws it, in a light and a dark tone. It has `CubeSideBarNav.Section` (a block split from the next by a line), `Option` (an area, with its icon, a count and a link), `Group` (an area that opens in place to show its pages), `SubOption`, `Flyout` and `FlyoutItem` (a page that opens a short list beside it, on hover or a click), and `Picker` (the row that opens a list beside it, as the trigger of a `CubeOverflowMenu` with `placement="right-top"`). A row with an `href` is a link; with an `onClick` as well, a plain click calls it instead of following the link, so a router can navigate. `CubeSideBar` is unchanged.
+- 717963c: `CubeSideBar` now draws its options with `CubeSideBarNav`. Its props do not change. Each option is a real `button` (reachable with the keyboard, with a focus ring) inside a `nav` named "Main navigation" (`主要導覽` in zh-TW), instead of a clickable `div`. The icon is 14 px, not 16 px, and the gap to the label is 10 px, so the label stays where it was. The color of the current option and of a hovered option are the new component tokens `--cube-color-side-bar-nav-current-bg`, `--cube-color-side-bar-nav-current-text` and `--cube-color-side-bar-nav-hover-bg`: CubeCOS, CubeEMP and CubeAIR keep the tinted current row, CubeCMP gets the solid primary one. The same tokens set the light `CubeSideBarNav`, so in CubeCOS, CubeEMP and CubeAIR its current area is the tint with primary text, not a solid fill.
+
+### Patch Changes
+
+- 2ca7d30: A floating menu that fits neither below nor above its trigger no longer flips upward and leaves the window. It flips only when the other side has more room, and `CubeDropdown` and `CubeOverflowMenu` menus cap their height to the room on the side they open on and scroll inside. In a 760 px window with 16 options, a dropdown menu used to start 166 px above the top of the window; it now fits.
+
+  The flip rule applies to every floating element: tooltips, the date picker and the search bar menus now also stay on the side with more room when neither side fits, instead of flipping to the smaller side. Only the two menus cap their height. Floating elements publish the room on the chosen side as the CSS variable `--cube-floating-max-height`, and the other elements ignore it.
+
+- d4c6e05: Fix the focus and the labels of the `CubeSideBarNav` flyout. Choosing an item now puts focus back on the flyout row if it was on the row or in the list, so it no longer drops to the page when the list closes; focus in a field elsewhere stays there. A flyout row has `aria-controls` that points at its list while the list is open. A current `FlyoutItem` that is a button now has `aria-current="page"`, like a link.
+- 717963c: Fix `CubeSideBarNav` after review. A flyout the pointer opens no longer takes focus after one that was opened with the keyboard. Escape on such a flyout moves focus back to the row only if it was on the row or in the list, so it no longer pulls focus out of a field elsewhere. A current row that is a button (every `CubeSideBar` option, and an `Option` without an `href`) now has `aria-current="page"`, and an `aria-current` the caller sets is kept. The flyout row no longer has `aria-haspopup`, as its list is a group of links, not a menu.
+
 ## 0.7.0
 
 ### Minor Changes

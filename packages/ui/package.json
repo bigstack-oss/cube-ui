@@ -2,7 +2,7 @@
   "name": "@bigstack-oss/cube-ui",
   "private": false,
   "license": "Apache-2.0",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Cube UI Library",
   "type": "module",
   "main": "./dist/index.cjs",
