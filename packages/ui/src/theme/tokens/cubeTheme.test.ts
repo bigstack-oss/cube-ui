@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
+import postcss from 'postcss'
+import tailwindcss from 'tailwindcss'
 import { twMerge } from 'tailwind-merge'
+import { cubePreset } from './cubePreset'
 import { cubeTheme } from './cubeTheme'
 import type {
   BackgroundColorClass,
@@ -49,9 +52,32 @@ describe('cubeTheme colors', () => {
   })
 })
 
+/** The CSS Tailwind writes for these classes, with the cube-ui preset. */
+const generateCss = async (classes: string) => {
+  const result = await postcss([
+    tailwindcss({
+      presets: [cubePreset],
+      content: [{ raw: classes }],
+      corePlugins: { preflight: false },
+    }),
+  ]).process('@tailwind utilities;', { from: undefined })
+  return result.css
+}
+
 describe('cubeTheme boxShadow', () => {
-  it('has one shared shadow, `shadow-xs`', () => {
-    expect(cubeTheme.boxShadow).toEqual({ xs: '0 0 2px 0 rgba(0, 0, 0, 0.2)' })
+  it('makes `shadow-xs` a class with the shared shadow', async () => {
+    const css = await generateCss('shadow-xs')
+
+    expect(css).toMatch(
+      /\.shadow-xs\s*\{[^}]*--tw-shadow:\s*0 0 2px 0 rgba\(0, 0, 0, 0\.2\)/,
+    )
+  })
+
+  it('adds to the default shadows, so `shadow-md` still exists', async () => {
+    const css = await generateCss('shadow-md shadow-none')
+
+    expect(css).toContain('.shadow-md')
+    expect(css).toContain('.shadow-none')
   })
 
   it('is a shadow to tailwind-merge, so a `className` can replace it', () => {

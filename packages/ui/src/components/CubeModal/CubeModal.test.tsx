@@ -577,10 +577,8 @@ describe('CubeModal focus management', () => {
     const { unmount } = renderModal()
 
     expect(getPanel()).toHaveClass('shadow-xs')
-    expect(getPanel()).not.toHaveAttribute(
-      'style',
-      expect.stringContaining('box-shadow'),
-    )
+    // The panel has no inline style, which a `className` could not replace.
+    expect(getPanel()).not.toHaveAttribute('style')
     unmount()
 
     renderModal({ className: 'shadow-none' })
