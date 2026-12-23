@@ -78,3 +78,43 @@ export const optionLeading = cva(
 )
 
 export const optionLabel = cva('min-w-0 flex-1 break-words')
+
+// The motion of a group opening and closing. The duration and the easing are a
+// placeholder (the issue suggests 150 to 200 ms with ease-out) until the design
+// answers. `motion-reduce` turns the motion off, so the group then opens and
+// closes at once. A transition does not run on the first render, so a group
+// that starts open is simply open.
+const groupMotion = 'duration-200 ease-out motion-reduce:transition-none'
+
+/**
+ * The region of a group. Its one row of the grid is 0fr when closed and 1fr
+ * when open, so its height goes between nothing and the height of the pages
+ * without measuring them.
+ */
+export const groupRegion = cva(
+  `grid transition-[grid-template-rows] ${groupMotion}`,
+  {
+    variants: {
+      isExpanded: {
+        true: 'grid-rows-[1fr]',
+        false: 'grid-rows-[0fr]',
+      },
+    },
+  },
+)
+
+/** The pages of a group: clipped, so they are cut off as the region shrinks. */
+export const groupPages = cva('min-h-0 overflow-hidden')
+
+/** The chevron of a group header: one icon, turned half a turn when open. */
+export const groupChevron = cva(
+  `size-4 shrink-0 transition-transform ${groupMotion}`,
+  {
+    variants: {
+      isExpanded: {
+        true: 'rotate-180',
+        false: '',
+      },
+    },
+  },
+)

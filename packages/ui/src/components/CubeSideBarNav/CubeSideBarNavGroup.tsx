@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { CubeSideBarNavRow } from './CubeSideBarNavRow'
+import { groupPages, groupRegion } from './cubeSideBarNavStyles'
 import type { CubeSideBarNavGroupProps } from './cubeSideBarNavTypes'
 
 /**
@@ -41,9 +42,17 @@ export const CubeSideBarNavGroup = (props: CubeSideBarNavGroupProps) => {
         onClick={toggle}
         data-key={dataKey}
       />
-      {/* Hidden, not unmounted: closing keeps the pages' own state. */}
-      <div id={regionId} hidden={!isExpanded}>
-        {children}
+      {/* Closed, not unmounted: closing keeps the pages' own state. A closed
+          group is `inert` and `aria-hidden`, so its pages cannot be reached
+          with Tab or read, as with `hidden`; they stay in the page so the
+          region can shrink around them. */}
+      <div
+        id={regionId}
+        className={groupRegion({ isExpanded })}
+        aria-hidden={isExpanded ? undefined : true}
+        inert={!isExpanded}
+      >
+        <div className={groupPages()}>{children}</div>
       </div>
     </>
   )

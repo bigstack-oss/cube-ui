@@ -331,6 +331,116 @@ describe('CubeSideBarNav.Group', () => {
 
     expect(screen.getByLabelText('Filter')).toHaveValue('abc')
   })
+
+  describe('opening and closing', () => {
+    const getHeader = () => screen.getByRole('button', { name: 'AI Services' })
+    const getRegion = () =>
+      document.getElementById(getHeader().getAttribute('aria-controls') ?? '')
+    // The last icon of the header is its chevron.
+    const getChevron = () =>
+      Array.from(getHeader().querySelectorAll('svg')).at(-1)
+
+    it('shrinks a closed group to no height and grows an open one to its pages', async () => {
+      const user = userEvent.setup()
+      renderGroup()
+
+      expect(getRegion()).toHaveClass('grid-rows-[0fr]')
+      expect(getRegion()).not.toHaveClass('grid-rows-[1fr]')
+
+      await user.click(getHeader())
+
+      expect(getRegion()).toHaveClass('grid-rows-[1fr]')
+      expect(getRegion()).not.toHaveClass('grid-rows-[0fr]')
+    })
+
+    it('starts open at full height with defaultExpanded, as a first render with no change to animate', () => {
+      renderGroup({ defaultExpanded: true })
+
+      expect(getRegion()).toHaveClass('grid-rows-[1fr]')
+    })
+
+    it('follows isExpanded when the parent changes it', () => {
+      const group = (isExpanded: boolean) => (
+        <CubeSideBarNav aria-label="Main">
+          <CubeSideBarNav.Group
+            label="AI Services"
+            Icon={MonochromeHome01}
+            isExpanded={isExpanded}
+          >
+            <CubeSideBarNav.SubOption label="Overview" href="/overview" />
+          </CubeSideBarNav.Group>
+        </CubeSideBarNav>
+      )
+      const { rerender } = render(group(false))
+      expect(getRegion()).toHaveClass('grid-rows-[0fr]')
+
+      rerender(group(true))
+
+      expect(getRegion()).toHaveClass('grid-rows-[1fr]')
+      expect(screen.getByRole('link', { name: 'Overview' })).toBeVisible()
+    })
+
+    it('keeps the pages of a closed group in the page, out of reach of the keyboard and of screen readers', async () => {
+      const user = userEvent.setup()
+      renderGroup()
+
+      expect(getRegion()).toHaveAttribute('inert')
+      expect(getRegion()).toHaveAttribute('aria-hidden', 'true')
+      expect(getRegion()).toContainElement(
+        screen.getByRole('link', { name: 'Overview', hidden: true }),
+      )
+      expect(screen.queryByRole('link', { name: 'Overview' })).toBeNull()
+
+      await user.click(getHeader())
+
+      expect(getRegion()).not.toHaveAttribute('inert')
+      expect(getRegion()).not.toHaveAttribute('aria-hidden')
+
+      await user.click(getHeader())
+
+      expect(getRegion()).toHaveAttribute('inert')
+      expect(getRegion()).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    it('turns one chevron instead of swapping two icons', async () => {
+      const user = userEvent.setup()
+      renderGroup()
+      const chevron = getChevron()
+      expect(chevron).not.toHaveClass('rotate-180')
+
+      await user.click(getHeader())
+
+      // The same element, so it can transition. Swapping the icon would mount
+      // a new one.
+      expect(getChevron()).toBe(chevron)
+      expect(chevron).toHaveClass('rotate-180')
+
+      await user.click(getHeader())
+
+      expect(getChevron()).toBe(chevron)
+      expect(chevron).not.toHaveClass('rotate-180')
+    })
+
+    it('has no motion with reduced motion', () => {
+      renderGroup()
+
+      expect(getRegion()).toHaveClass('motion-reduce:transition-none')
+      expect(getChevron()).toHaveClass('motion-reduce:transition-none')
+    })
+
+    it('does not turn the chevron of the picker', () => {
+      renderNav(
+        <CubeSideBarNav.Picker label="Project 1" onClick={() => undefined} />,
+      )
+
+      const chevron = Array.from(
+        screen
+          .getByRole('button', { name: 'Project 1' })
+          .querySelectorAll('svg'),
+      ).at(-1)
+      expect(chevron).not.toHaveClass('transition-transform')
+    })
+  })
 })
 
 describe('CubeSideBarNav.Picker', () => {

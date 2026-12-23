@@ -21,6 +21,7 @@ import {
 } from '@components/CubeSideBarNav/cubeSideBarNavTypes'
 import {
   AiServicesGroup,
+  LongGroup,
   ProjectPicker,
   SideBarNavExample,
 } from './SideBarNavExamples'
@@ -266,6 +267,20 @@ export const Gallery: Story = {
                 <CubeSideBarNav aria-label="Group" tone="dark">
                   <CubeSideBarNav.Section>
                     <AiServicesGroup />
+                  </CubeSideBarNav.Section>
+                </CubeSideBarNav>
+              </div>
+            </div>
+            <div className="flex flex-col gap-y-3">
+              <SubHeading>Long group, closed</SubHeading>
+              <div className="w-[200px]">
+                <CubeSideBarNav aria-label="Long group">
+                  <CubeSideBarNav.Section>
+                    <LongGroup />
+                    <CubeSideBarNav.Option
+                      Icon={MonochromeHome01}
+                      label="Settings"
+                    />
                   </CubeSideBarNav.Section>
                 </CubeSideBarNav>
               </div>

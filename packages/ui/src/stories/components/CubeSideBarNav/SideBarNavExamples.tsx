@@ -80,6 +80,33 @@ export const AiServicesGroup = () => (
   </CubeSideBarNav.Group>
 )
 
+const longGroupPages = [
+  'Overview',
+  'Instances',
+  'Volumes',
+  'Images',
+  'Networks',
+  'Routers',
+  'Floating IPs',
+  'Security Groups',
+  'Key Pairs',
+  'Snapshots',
+  'Backups',
+  'Quotas',
+]
+
+/**
+ * A group with twelve pages, closed. Click its header: the pages below it move
+ * with it, and the chevron turns.
+ */
+export const LongGroup = () => (
+  <CubeSideBarNav.Group label="Compute" Icon={MonochromeIntegration}>
+    {longGroupPages.map((page) => (
+      <CubeSideBarNav.SubOption key={page} label={page} href={`#${page}`} />
+    ))}
+  </CubeSideBarNav.Group>
+)
+
 /**
  * The navigation of a whole sidebar, as the design draws it: the pickers, the
  * areas in two sections, and a group.

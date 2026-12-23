@@ -1,14 +1,15 @@
 import { type Ref, useContext } from 'react'
-import {
-  MonochromeChevronDown,
-  MonochromeChevronRight,
-  MonochromeChevronUp,
-} from '@icons'
+import { MonochromeChevronDown, MonochromeChevronRight } from '@icons'
 import { testIdOf } from '@utils/testId'
 import { CubeBadge } from '../CubeBadge/CubeBadge'
 import type { SvgComponent } from '../CubeIcon/cubeIconTypes'
 import { CubeSideBarNavContext } from './cubeSideBarNavContext'
-import { option, optionLabel, optionLeading } from './cubeSideBarNavStyles'
+import {
+  groupChevron,
+  option,
+  optionLabel,
+  optionLeading,
+} from './cubeSideBarNavStyles'
 import type { CubeSideBarNavSubOptionProps } from './cubeSideBarNavTypes'
 import { isPlainLeftClick } from './cubeSideBarNavUtils'
 
@@ -58,14 +59,13 @@ export const CubeSideBarNavRow = (props: CubeSideBarNavRowProps) => {
       </span>
     )
 
+  // A group header has one chevron, which turns. The picker's points right.
   const Chevron =
     variant === 'picker'
       ? MonochromeChevronRight
       : isExpanded === undefined
         ? null
-        : isExpanded
-          ? MonochromeChevronUp
-          : MonochromeChevronDown
+        : MonochromeChevronDown
 
   const content = (
     <>
@@ -74,7 +74,16 @@ export const CubeSideBarNavRow = (props: CubeSideBarNavRowProps) => {
       {notificationCount !== 0 && (
         <CubeBadge count={notificationCount} className="ml-1" />
       )}
-      {Chevron && <Chevron aria-hidden className="size-4 shrink-0" />}
+      {Chevron && (
+        <Chevron
+          aria-hidden
+          className={
+            isExpanded === undefined
+              ? 'size-4 shrink-0'
+              : groupChevron({ isExpanded })
+          }
+        />
+      )}
     </>
   )
 
