@@ -12,5 +12,5 @@ export const copyButton = cva(
 )
 
 export const logConsoleLog = cva(
-  'primary-body3 overflow-x-auto whitespace-pre rounded-b-[5px] bg-dark-700 px-6 py-4 text-functional-border-darker',
+  'cube-scrollbar primary-body3 overflow-x-auto whitespace-pre rounded-b-[5px] bg-dark-700 px-6 py-4 text-functional-border-darker',
 )

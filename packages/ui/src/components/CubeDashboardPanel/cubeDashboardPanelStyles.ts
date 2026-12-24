@@ -5,7 +5,7 @@ export const dashboardPanel = cva(
 )
 
 export const dashboardPanelContentBox = cva(
-  'overflow-auto rounded-[5px] border border-functional-border-divider',
+  'cube-scrollbar overflow-auto rounded-[5px] border border-functional-border-divider',
 )
 
 export const dashboardPanelCol = cva(

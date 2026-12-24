@@ -165,7 +165,7 @@ export const ModalExample = (props: ModalExampleProps) => {
                   Copy
                 </div>
               </div>
-              <div className="primary-body3 overflow-x-auto whitespace-pre text-wrap rounded-b-[5px] bg-dark-700 px-6 py-4 text-functional-border-darker">
+              <div className="cube-scrollbar primary-body3 overflow-x-auto whitespace-pre text-wrap rounded-b-[5px] bg-dark-700 px-6 py-4 text-functional-border-darker">
                 {isTesting ? 'Testing...' : 'Test Result'}
               </div>
             </div>

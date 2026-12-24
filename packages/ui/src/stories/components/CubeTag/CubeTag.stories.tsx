@@ -172,13 +172,13 @@ export const Gallery: Story = {
     return (
       <StoryLayout title="Tag">
         <StoryLayout.Section title="Variants">
-          <div className="flex w-[1000px] flex-col gap-y-6 overflow-auto">
+          <div className="cube-scrollbar flex w-[1000px] flex-col gap-y-6 overflow-auto">
             <TagVariantRow.Header />
             <TagVariantRow title="Default" />
           </div>
         </StoryLayout.Section>
         <StoryLayout.Section title="Colors">
-          <div className="flex w-[1000px] flex-col gap-y-6 overflow-auto">
+          <div className="cube-scrollbar flex w-[1000px] flex-col gap-y-6 overflow-auto">
             <TagVariantRow.Header />
             {cubeTagColors.map((color) => (
               <TagVariantRow key={color} title={color} color={color} />
@@ -186,14 +186,14 @@ export const Gallery: Story = {
           </div>
         </StoryLayout.Section>
         <StoryLayout.Section title="States">
-          <div className="flex w-[1000px] flex-col gap-y-6 overflow-auto">
+          <div className="cube-scrollbar flex w-[1000px] flex-col gap-y-6 overflow-auto">
             <TagVariantRow.Header />
             <TagVariantRow title="Default" />
             <TagVariantRow title="Disabled" disabled />
           </div>
         </StoryLayout.Section>
         <StoryLayout.Section title="Skeleton">
-          <div className="flex w-[1000px] flex-col gap-y-6 overflow-auto">
+          <div className="cube-scrollbar flex w-[1000px] flex-col gap-y-6 overflow-auto">
             <TagRow title="">
               <SubHeadingRow />
             </TagRow>

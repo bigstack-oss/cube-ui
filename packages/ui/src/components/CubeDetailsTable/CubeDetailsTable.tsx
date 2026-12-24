@@ -18,7 +18,7 @@ export const CubeDetailsTable = (props: CubeDetailsTableProps) => {
 
   return (
     <CubeDetailsTableTestIdContext.Provider value={testId}>
-      <div className="overflow-auto">
+      <div className="cube-scrollbar overflow-auto">
         <table className={table()} data-testid={testId}>
           <thead>
             <tr>

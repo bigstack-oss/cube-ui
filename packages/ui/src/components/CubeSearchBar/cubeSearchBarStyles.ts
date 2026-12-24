@@ -20,7 +20,10 @@ export const clearIcon = cva(
 export const searchIcon = cva('icon-md text-functional-text')
 
 export const dropdownMenu = cva(
-  ['z-10 overflow-y-auto rounded-[5px] border bg-white py-2', 'shadow-xs'],
+  [
+    'cube-scrollbar z-10 overflow-y-auto rounded-[5px] border bg-white py-2',
+    'shadow-xs',
+  ],
   {
     variants: {
       variant: {

@@ -15,7 +15,7 @@ export const DetailCell = (props: DetailCellProps) => {
   return (
     <div className={detailCellContainer({ isExpanded })}>
       {title && (
-        <div className="primary-body4 overflow-x-auto whitespace-pre text-wrap text-functional-text-light">
+        <div className="cube-scrollbar primary-body4 overflow-x-auto whitespace-pre text-wrap text-functional-text-light">
           {title}
         </div>
       )}

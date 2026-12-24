@@ -91,7 +91,7 @@ export const CubeModal = (props: CubeModalProps) => {
           </div>
           <div
             ref={bodyRef}
-            className="flex-1 overflow-auto p-7"
+            className="cube-scrollbar flex-1 overflow-auto p-7"
             data-testid={testIdOf(testId, 'body')}
           >
             {children}

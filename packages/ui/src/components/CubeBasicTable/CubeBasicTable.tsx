@@ -185,7 +185,7 @@ export const CubeBasicTable = <Row extends CubeTableRow>(
   }
 
   return (
-    <div className="overflow-auto">
+    <div className="cube-scrollbar overflow-auto">
       <table className={table()} data-testid={testId}>
         <thead>
           <tr>

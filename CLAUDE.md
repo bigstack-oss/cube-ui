@@ -89,6 +89,8 @@ Colors, spacing, and typography come from CSS variables in `src/theme/tokens/the
 
 Motion uses the tokens in `src/theme/tokens/motion.css`, written as arbitrary values: `transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none` (`fast` for a color or state change, `base` for something that moves or resizes, `slow` for a large surface; `ease-[var(--cube-ease-out)]` for something that appears). Never write a duration (`duration-200`, `200ms`) or an easing by hand, and put `motion-reduce:transition-none` in the same class list as every `transition-*`; `theme/tokens/motion.test.ts` fails otherwise. See Design Tokens / Motion in Storybook.
 
+Scrollbars use one style, the `cube-scrollbar` class from `src/theme/tokens/scrollbar.css` (a 4 px rounded thumb on no track, the CMP Design System's scroller). Put it in the same class list as `overflow-auto`, `overflow-y-auto` or `overflow-x-auto`, and on a textarea; `theme/tokens/scrollbar.test.ts` fails for a scrolling class list without it. See Design Tokens / Scrollbar in Storybook.
+
 Icon sizing uses utility classes from a Tailwind plugin (`.icon-md`, `.icon-md-sm`, etc. — see `src/theme/tokens/plugins/iconPlugin.ts`), applied directly on the icon element: `<MonochromeSearch className="icon-md" />`. Don't wrap an icon in an extra sizing wrapper unless the original component did so for another reason (e.g. `CubeCheckbox`'s `iconWrap` adds hover/color-transition styling, not sizing).
 
 ## Icons

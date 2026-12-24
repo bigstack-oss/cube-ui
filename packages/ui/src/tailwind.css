@@ -1,5 +1,6 @@
 @import './theme/tokens/themes/index.css';
 @import './theme/tokens/motion.css';
+@import './theme/tokens/scrollbar.css';
 
 @tailwind base;
 @tailwind components;

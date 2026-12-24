@@ -9,7 +9,7 @@ export const menu = cva([
 /**
  * The menu content, which scrolls once the menu reaches its maximum height.
  */
-export const menuList = cva('min-h-0 overflow-y-auto py-2')
+export const menuList = cva('cube-scrollbar min-h-0 overflow-y-auto py-2')
 
 /**
  * Pinned below the list, so it stays visible while the list scrolls.

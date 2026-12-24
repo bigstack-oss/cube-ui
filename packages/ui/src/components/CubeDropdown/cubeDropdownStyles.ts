@@ -233,7 +233,10 @@ export const triggerClearButton = cva('icon-md text-functional-text-light')
 // Dropdown Menu Style
 // ====================================
 export const menu = cva(
-  ['z-10 overflow-y-auto rounded-[5px] border bg-white py-2', 'shadow-xs'],
+  [
+    'cube-scrollbar z-10 overflow-y-auto rounded-[5px] border bg-white py-2',
+    'shadow-xs',
+  ],
   {
     variants: {
       size: {

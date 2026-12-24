@@ -1,0 +1,51 @@
+/**
+ * The scrollbar of the CMP Design System (Figma: SideBar, the `Scroll` layer):
+ * a 4 px thumb, fully rounded, #A9AFBC at 80 %, on no track. The same in every
+ * theme, so it sits apart from the palettes like the motion tokens; a theme
+ * that needs another thumb color overrides `--cube-scrollbar-thumb` itself.
+ *
+ * Put `cube-scrollbar` on every element that scrolls (`overflow-auto`,
+ * `overflow-y-auto`, `overflow-x-auto`, a textarea). `scrollbar.test.ts` fails
+ * for a scrolling class list without it.
+ *
+ * The bar takes `--cube-scrollbar-size` of layout width, and the thumb is that
+ * minus a `--cube-scrollbar-gap` on each side. The Figma keeps 5 px between the
+ * thumb and the edge, which a bar that takes layout width cannot do without
+ * costing the content more room; 2 px is the compromise until design says
+ * whether an overlay bar or padding is wanted.
+ *
+ * Chromium and Safari read the `::-webkit-scrollbar` rules. Firefox has no such
+ * pseudo-element, so it gets `scrollbar-width: thin` and `scrollbar-color`
+ * (current Chromium, which also reads those two, would draw its native thin bar
+ * over the rules above, so they sit in an `@supports not` block). The values
+ * are placeholders until the design answers.
+ */
+:root {
+  --cube-scrollbar-size: 8px;
+  --cube-scrollbar-gap: 2px;
+  --cube-scrollbar-thumb: rgb(169 175 188 / 0.8);
+}
+
+.cube-scrollbar::-webkit-scrollbar {
+  width: var(--cube-scrollbar-size);
+  height: var(--cube-scrollbar-size);
+}
+
+.cube-scrollbar::-webkit-scrollbar-track,
+.cube-scrollbar::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.cube-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--cube-scrollbar-thumb);
+  background-clip: padding-box;
+  border: var(--cube-scrollbar-gap) solid transparent;
+  border-radius: 9999px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .cube-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--cube-scrollbar-thumb) transparent;
+  }
+}

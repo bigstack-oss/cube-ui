@@ -1,0 +1,5 @@
+---
+'@bigstack-oss/cube-ui': minor
+---
+
+Add one scrollbar style, the `cube-scrollbar` class, drawn as the CMP Design System draws its scroller: a 4 px rounded thumb (`#A9AFBC` at 80 %) on no track, in an 8 px bar. Its size, gap and color are CSS variables (`--cube-scrollbar-size`, `--cube-scrollbar-gap`, `--cube-scrollbar-thumb`), the same in every theme. Chromium and Safari read the `::-webkit-scrollbar` rules; Firefox gets a thin bar in the same color. Every component that scrolls now uses it: `CubeDropdown` and `CubeSearchBar` (the option list), `CubeOverflowMenu`, `CubeModal` (the body), `CubeBasicTable`, `CubeDetailsTable`, `CubeDashboardPanel`, `CubeGeneralPanel`, `CubeLogConsole`, `CubeViewDetailsTable` (a long title) and `CubeTextarea`. A product can put the class on its own scrolling elements, such as a sidebar's navigation. The bar is 8 px wide where the browser's own was about 15 px, so content beside a scrolling area gets a little more room. The Figma keeps 5 px between the thumb and the edge, and this keeps 2 px, because a bar that takes layout width cannot do both; the values are placeholders until the design answers.
