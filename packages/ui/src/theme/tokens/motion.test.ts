@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import postcss from 'postcss'
 import tailwindcss from 'tailwindcss'
 import { twMerge } from 'tailwind-merge'
+import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import { cubePreset } from './cubePreset'
 
@@ -72,17 +73,46 @@ const REDUCE = 'motion-reduce:transition-none'
  */
 const KEYFRAME_ALLOWED = ['CubeLoadingSpinner/', 'CubeSkeleton/']
 
-const withoutComments = (source: string) =>
-  source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
+/**
+ * Where a duration or easing may be written by hand: the keyframe shorthands of
+ * those same loading indicators (`1.5s ease-in-out infinite`). They keep their
+ * own timing until it is decided what reduced motion does to them.
+ */
+const TIMING_ALLOWED = ['theme/tokens/utils/animations.ts']
 
-/** The class lists written as string literals. */
-const classLists = (source: string) =>
-  Array.from(
-    withoutComments(source).matchAll(
-      /'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)"|`((?:[^`\\\n]|\\.)*)`/g,
-    ),
-    (match) => match[1] ?? match[2] ?? match[3] ?? '',
+/**
+ * The class lists written as string literals, read from the syntax tree: a
+ * comment, an apostrophe in JSX text, or a `//` inside a string cannot confuse
+ * it. A template literal with `${}` is one list, its parts joined by a space.
+ */
+const classLists = (source: string, path = 'file') => {
+  const file = ts.createSourceFile(
+    path,
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    path.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS,
   )
+  const lists: string[] = []
+  const visit = (node: ts.Node): void => {
+    if (ts.isStringLiteralLike(node)) {
+      lists.push(node.text)
+      return
+    }
+    if (ts.isTemplateExpression(node)) {
+      lists.push(
+        [node.head.text, ...node.templateSpans.map((s) => s.literal.text)].join(
+          ' ',
+        ),
+      )
+      node.templateSpans.forEach((span) => visit(span.expression))
+      return
+    }
+    ts.forEachChild(node, visit)
+  }
+  visit(file)
+  return lists
+}
 
 // A sentence in a string, such as "a transition of ...", also has the word
 // `transition`. A list with a word like "of" or "the" is not a class list.
@@ -109,8 +139,9 @@ const isHandWritten = (token: string) =>
 const findMotionProblems = (source: string, path = 'file') => {
   const problems: string[] = []
   const isAllowed = KEYFRAME_ALLOWED.some((dir) => path.includes(dir))
+  const isTimingAllowed = TIMING_ALLOWED.includes(path)
 
-  for (const list of classLists(source)) {
+  for (const list of classLists(source, path)) {
     const tokens = list.split(/\s+/).filter(Boolean)
 
     if (
@@ -124,6 +155,7 @@ const findMotionProblems = (source: string, path = 'file') => {
       problems.push(`${path}: "${list}" runs a keyframe animation`)
     }
     for (const token of tokens.filter(isHandWritten)) {
+      if (isTimingAllowed) continue
       problems.push(`${path}: ${token} is written by hand, use a motion token`)
     }
   }
@@ -131,9 +163,10 @@ const findMotionProblems = (source: string, path = 'file') => {
   return problems
 }
 
-const sourceFiles = (dir: string): string[] =>
+/** Every source file of `src`, except tests and stories, as `a/b.ts`. */
+const sourceFiles = (dir = ''): string[] =>
   readdirSync(join(srcDir, dir), { withFileTypes: true }).flatMap((entry) => {
-    const path = `${dir}/${entry.name}`
+    const path = dir ? `${dir}/${entry.name}` : entry.name
     if (entry.isDirectory()) return sourceFiles(path)
     return /\.tsx?$/.test(entry.name) &&
       !/\.(test|stories)\.tsx?$/.test(entry.name)
@@ -182,22 +215,56 @@ describe('motion in the components', () => {
     expect(findMotionProblems(source, 'CubeSkeleton/x.tsx')).toEqual([])
   })
 
+  it('allows a hand-written timing only in the loading indicators', () => {
+    const source = `const a = 'cube-skeleton 1.5s ease-in-out infinite'`
+
+    expect(findMotionProblems(source, 'CubeToast/x.ts')).toHaveLength(1)
+    expect(
+      findMotionProblems(source, 'theme/tokens/utils/animations.ts'),
+    ).toEqual([])
+  })
+
+  it('reads strings, not the text around them', () => {
+    // A `//` inside a string is not a comment.
+    expect(
+      findMotionProblems(`const a = 'bg-[url(//cdn/x.png)] transition-colors'`),
+    ).toHaveLength(1)
+    // An apostrophe in JSX text does not pair with a later quote.
+    expect(
+      findMotionProblems(
+        `const a = <p>don't <i className='transition-colors' /></p>`,
+        'x.tsx',
+      ),
+    ).toHaveLength(1)
+    // A template literal is one list, whatever sits in `${}`.
+    expect(
+      findMotionProblems(`const a = \`transition-colors \${b} ${REDUCE}\``),
+    ).toEqual([])
+    expect(
+      findMotionProblems(`const a = \`transition-colors \${b}\``),
+    ).toHaveLength(1)
+  })
+
   it('does not read comments or the words of a sentence', () => {
     const source = `// a transition-colors here\n/* duration-200 */\nconst a = "a transition of 200ms"`
 
     expect(findMotionProblems(source)).toEqual([])
   })
 
-  it('has no transition without reduced motion, and no duration by hand, in the components and their Storybook pages', () => {
-    const files = ['components', 'internals', 'stories'].flatMap(sourceFiles)
+  it('has no transition without reduced motion, and no duration by hand, anywhere in src', () => {
+    const files = sourceFiles()
     const withTransition = files.filter((file) =>
-      classLists(read(file)).some((list) =>
+      classLists(read(file), file).some((list) =>
         list.split(/\s+/).some(isTransition),
       ),
     )
 
-    // The scan must be looking at something.
-    expect(withTransition.length).toBeGreaterThanOrEqual(10)
+    // The scan must be looking at the right things: files outside the
+    // components, and a file that does have a transition.
+    expect(files).toContain('theme/tokens/cubePreset.ts')
+    expect(withTransition).toContain(
+      'components/CubeToggle/cubeToggleStyles.ts',
+    )
     expect(
       files.flatMap((file) => findMotionProblems(read(file), file)),
     ).toEqual([])

@@ -79,16 +79,15 @@ export const optionLeading = cva(
 
 export const optionLabel = cva('min-w-0 flex-1 break-words')
 
-// The motion of a group opening and closing: `base` duration with `ease-out`
-// (the motion tokens, placeholders until the design answers).
-// `motion-reduce` turns the motion off, so the group then opens and closes at
-// once. A transition does not run on the first render, so a group that starts
-// open is simply open.
-
 /**
  * The region of a group. Its one row of the grid is 0fr when closed and 1fr
  * when open, so its height goes between nothing and the height of the pages
  * without measuring them.
+ *
+ * The motion is the `base` duration with `ease-out` (the motion tokens, which
+ * are placeholders until the design answers). `motion-reduce` turns it off, so
+ * the group then opens and closes at once. A transition does not run on the
+ * first render, so a group that starts open is simply open.
  */
 export const groupRegion = cva(
   'grid transition-[grid-template-rows] duration-[var(--cube-duration-base)] ease-[var(--cube-ease-out)] motion-reduce:transition-none',

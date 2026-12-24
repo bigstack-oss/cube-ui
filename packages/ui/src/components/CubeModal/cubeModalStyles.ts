@@ -26,6 +26,9 @@ export const backdrop = cva(
 // while opacity fades in. A transition starts from the old value, so a 200ms
 // visibility transition would keep the dialog hidden, and unable to take focus,
 // for the first frames after it opens.
+// With reduced motion, `motion-reduce:transition-none` removes the transition
+// property itself, so neither duration applies: the modal shows and hides at
+// once, visibility included. Keep it on the same list as the transition.
 // Consider switching to a JS-based solution if performance becomes an issue.
 export const modal = cva(
   [
