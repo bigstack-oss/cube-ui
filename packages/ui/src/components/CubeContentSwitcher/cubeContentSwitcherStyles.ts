@@ -6,7 +6,7 @@ export const defaultItem = cva(
   [
     'flex items-center justify-center',
     'border-y border-content-switcher-border bg-scene-white',
-    'whitespace-nowrap font-medium text-functional-text-light transition-colors',
+    'whitespace-nowrap font-medium text-functional-text-light transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none',
     'first-of-type:rounded-l-[5px] first-of-type:border-l',
     'last-of-type:rounded-r-[5px] last-of-type:border-r',
   ],
@@ -59,7 +59,7 @@ export const defaultItem = cva(
 export const radiusItem = cva(
   [
     'flex h-[28px] min-w-[100px] items-center justify-center rounded-full px-[32.5px] py-[5px]',
-    'secondary-body2 font-medium transition-colors duration-200',
+    'secondary-body2 font-medium transition-colors duration-[var(--cube-duration-base)] motion-reduce:transition-none',
   ],
   {
     variants: {

@@ -3,7 +3,7 @@ import { cva } from 'class-variance-authority'
 export const paginationItemButton = cva(
   [
     'flex size-7 shrink-0 items-center justify-center rounded-full',
-    'transition-colors duration-300 ease-in-out',
+    'transition-colors duration-[var(--cube-duration-slow)] ease-[var(--cube-ease-in-out)] motion-reduce:transition-none',
   ],
   {
     variants: {

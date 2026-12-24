@@ -24,7 +24,7 @@ export const section = cva('py-4 [&:not(:last-child)]:border-b', {
 export const option = cva(
   [
     'secondary-body2 flex w-full items-center gap-[10px] px-[22px] py-[7px]',
-    'cursor-pointer text-left transition-colors',
+    'cursor-pointer text-left transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none',
     'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary-300',
   ],
   {
@@ -79,12 +79,11 @@ export const optionLeading = cva(
 
 export const optionLabel = cva('min-w-0 flex-1 break-words')
 
-// The motion of a group opening and closing. The duration and the easing are a
-// placeholder (the issue suggests 150 to 200 ms with ease-out) until the design
-// answers. `motion-reduce` turns the motion off, so the group then opens and
-// closes at once. A transition does not run on the first render, so a group
-// that starts open is simply open.
-const groupMotion = 'duration-200 ease-out motion-reduce:transition-none'
+// The motion of a group opening and closing: `base` duration with `ease-out`
+// (the motion tokens, placeholders until the design answers).
+// `motion-reduce` turns the motion off, so the group then opens and closes at
+// once. A transition does not run on the first render, so a group that starts
+// open is simply open.
 
 /**
  * The region of a group. Its one row of the grid is 0fr when closed and 1fr
@@ -92,7 +91,7 @@ const groupMotion = 'duration-200 ease-out motion-reduce:transition-none'
  * without measuring them.
  */
 export const groupRegion = cva(
-  `grid transition-[grid-template-rows] ${groupMotion}`,
+  'grid transition-[grid-template-rows] duration-[var(--cube-duration-base)] ease-[var(--cube-ease-out)] motion-reduce:transition-none',
   {
     variants: {
       isExpanded: {
@@ -108,7 +107,7 @@ export const groupPages = cva('min-h-0 overflow-hidden')
 
 /** The chevron of a group header: one icon, turned half a turn when open. */
 export const groupChevron = cva(
-  `size-4 shrink-0 transition-transform ${groupMotion}`,
+  'size-4 shrink-0 transition-transform duration-[var(--cube-duration-base)] ease-[var(--cube-ease-out)] motion-reduce:transition-none',
   {
     variants: {
       isExpanded: {

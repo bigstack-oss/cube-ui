@@ -1,4 +1,5 @@
 @import './theme/tokens/themes/index.css';
+@import './theme/tokens/motion.css';
 
 @tailwind base;
 @tailwind components;

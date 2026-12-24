@@ -21,7 +21,7 @@ export const container = cva(
 
 // The input is visually hidden, so its keyboard focus is shown on the icon.
 const iconWrapBase =
-  'shrink-0 rounded-sm p-0.5 transition-colors duration-100 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-functional-hover-primary'
+  'shrink-0 rounded-sm p-0.5 transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-functional-hover-primary'
 
 export const iconWrap = cva(iconWrapBase, {
   variants: {

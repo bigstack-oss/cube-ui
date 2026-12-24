@@ -1,0 +1,25 @@
+/**
+ * Motion tokens: how long things move, and how they ease. The same in every
+ * theme, so they sit apart from the palettes.
+ *
+ * Use them as arbitrary values, `duration-[var(--cube-duration-base)]`, not
+ * as custom class names: `tailwind-merge` does not know a `duration-base`, so a
+ * `className` could not replace it, but it does know a `duration-[...]`.
+ *
+ * - `fast`: a color or a state changes (hover, checked, pressed).
+ * - `base`: something moves or changes size (a chevron turns, a panel opens).
+ * - `slow`: a large surface changes (a panel slides, a page area resizes).
+ * - `ease-out`: something appears or enters. `ease-in-out`: something moves
+ *   from one place to another, and the default of Tailwind's `transition-*`.
+ *
+ * Every `transition-*` also needs `motion-reduce:transition-none`, so a user
+ * who asked for less motion gets the final state at once (`motion.test.ts`
+ * checks it). The values are placeholders until the design answers.
+ */
+:root {
+  --cube-duration-fast: 100ms;
+  --cube-duration-base: 200ms;
+  --cube-duration-slow: 300ms;
+  --cube-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --cube-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}

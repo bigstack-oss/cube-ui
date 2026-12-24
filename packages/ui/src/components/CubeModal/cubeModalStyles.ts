@@ -5,7 +5,7 @@ import type { CubeModalSize } from './cubeModalTypes'
 export const backdrop = cva(
   [
     'fixed left-0 top-0 h-dvh w-dvw bg-[rgba(0,26,104,0.1)]',
-    'transition-[opacity,visibility] duration-200',
+    'transition-[opacity,visibility] duration-[var(--cube-duration-base)] motion-reduce:transition-none',
   ],
   {
     variants: {
@@ -33,7 +33,7 @@ export const modal = cva(
     'max-h-[calc(100dvh-80px)] min-h-[204px] max-w-[min(1080px,_100dvw)]',
     'flex flex-col outline-none',
     'rounded-[5px] border border-functional-border-divider bg-scene-white shadow-xs',
-    'transition-[opacity,visibility]',
+    'transition-[opacity,visibility] motion-reduce:transition-none',
   ],
   {
     variants: {
@@ -42,9 +42,9 @@ export const modal = cva(
         md: 'w-[70%]',
       } satisfies Record<CubeModalSize, ClassValue>,
       isOpen: {
-        true: 'pointer-events-auto visible opacity-100 [transition-duration:200ms,0ms]',
+        true: 'pointer-events-auto visible opacity-100 [transition-duration:var(--cube-duration-base),0ms]',
         false:
-          'pointer-events-none invisible opacity-0 [transition-duration:200ms,200ms]',
+          'pointer-events-none invisible opacity-0 [transition-duration:var(--cube-duration-base),var(--cube-duration-base)]',
       },
     },
   },

@@ -1,7 +1,7 @@
 import { cva } from 'class-variance-authority'
 
 export const track = cva(
-  'flex h-[20px] w-9 items-center rounded-full border border-transparent transition-colors',
+  'flex h-[20px] w-9 items-center rounded-full border border-transparent transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none',
   {
     variants: {
       checked: {
@@ -42,7 +42,7 @@ export const track = cva(
 )
 
 export const thumb = cva(
-  'size-[18px] rounded-full bg-scene-white shadow-xs transition-transform',
+  'size-[18px] rounded-full bg-scene-white shadow-xs transition-transform duration-[var(--cube-duration-base)] motion-reduce:transition-none',
   {
     variants: {
       checked: {

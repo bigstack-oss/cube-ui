@@ -21,7 +21,7 @@ const arrow = cva(
         descending: 'rotate-0',
       } satisfies Record<NonNullable<SortDirection>, ClassValue>,
       isSelected: {
-        true: 'text-functional-text transition-transform',
+        true: 'text-functional-text transition-transform duration-[var(--cube-duration-base)] motion-reduce:transition-none',
       },
     },
   },

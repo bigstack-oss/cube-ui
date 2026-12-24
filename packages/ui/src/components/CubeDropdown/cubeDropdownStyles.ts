@@ -168,18 +168,21 @@ export const triggerContainer = cva(
   },
 )
 
-export const triggerIcon = cva('icon-md shrink-0 transition-transform', {
-  variants: {
-    dropdownOpen: {
-      true: 'rotate-180',
-      false: 'rotate-0',
-    },
-    disabled: {
-      true: 'text-functional-disable-text',
-      false: 'text-functional-text',
+export const triggerIcon = cva(
+  'icon-md shrink-0 transition-transform duration-[var(--cube-duration-base)] motion-reduce:transition-none',
+  {
+    variants: {
+      dropdownOpen: {
+        true: 'rotate-180',
+        false: 'rotate-0',
+      },
+      disabled: {
+        true: 'text-functional-disable-text',
+        false: 'text-functional-text',
+      },
     },
   },
-})
+)
 
 export const triggerCount = cva('primary-body3', {
   variants: {

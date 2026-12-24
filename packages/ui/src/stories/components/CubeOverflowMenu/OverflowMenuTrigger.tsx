@@ -18,7 +18,7 @@ export const OverflowMenuTrigger = (props: OverflowMenuTriggerProps) => {
       className={twMerge(
         'group flex size-[34px] items-center justify-center',
         'cursor-pointer rounded-[5px]',
-        'transition-colors hover:bg-functional-hover-secondary',
+        'transition-colors duration-[var(--cube-duration-fast)] hover:bg-functional-hover-secondary motion-reduce:transition-none',
       )}
     >
       <MonochromeNotification

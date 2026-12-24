@@ -123,7 +123,7 @@ export const categoryTrigger = cva([
 export const categoryTriggerLabel = cva('primary-body2 max-w-[100px] truncate')
 
 export const categoryTriggerIcon = cva(
-  'icon-md shrink-0 text-functional-text transition-transform',
+  'icon-md shrink-0 text-functional-text transition-transform duration-[var(--cube-duration-base)] motion-reduce:transition-none',
   {
     variants: { isOpen: { true: 'rotate-180', false: 'rotate-0' } },
   },

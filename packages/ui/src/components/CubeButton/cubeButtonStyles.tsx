@@ -3,7 +3,7 @@ import type { ClassValue } from 'class-variance-authority/types'
 import type { CubeButtonUsage } from './cubeButtonTypes'
 
 export const button = cva(
-  'flex shrink-0 items-center justify-center gap-x-2 whitespace-nowrap rounded-[5px] font-urbanist font-semibold transition-colors',
+  'flex shrink-0 items-center justify-center gap-x-2 whitespace-nowrap rounded-[5px] font-urbanist font-semibold transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none',
   {
     variants: {
       type: {

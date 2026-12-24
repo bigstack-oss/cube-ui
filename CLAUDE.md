@@ -87,6 +87,8 @@ Conventions that matter:
 
 Colors, spacing, and typography come from CSS variables in `src/theme/tokens/themes/*.css` (prefixed `--cube-color-*`). **These are the same tokens the old `cube-cos-ui` repo's `@cube-frontend/ui-theme` Tailwind preset exposes** — `text-functional-title`, `bg-primary`, `text-status-negative`, `peer-hover:text-blue-700`, etc. all resolve identically in both repos. This means Tailwind class strings from a `Cos*` component's styles almost always copy over verbatim; don't invent new colors or remap tokens during a migration unless you've confirmed the token is actually missing here.
 
+Motion uses the tokens in `src/theme/tokens/motion.css`, written as arbitrary values: `transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none` (`fast` for a color or state change, `base` for something that moves or resizes, `slow` for a large surface; `ease-[var(--cube-ease-out)]` for something that appears). Never write a duration (`duration-200`, `200ms`) or an easing by hand, and put `motion-reduce:transition-none` in the same class list as every `transition-*`; `theme/tokens/motion.test.ts` fails otherwise. See Design Tokens / Motion in Storybook.
+
 Icon sizing uses utility classes from a Tailwind plugin (`.icon-md`, `.icon-md-sm`, etc. — see `src/theme/tokens/plugins/iconPlugin.ts`), applied directly on the icon element: `<MonochromeSearch className="icon-md" />`. Don't wrap an icon in an extra sizing wrapper unless the original component did so for another reason (e.g. `CubeCheckbox`'s `iconWrap` adds hover/color-transition styling, not sizing).
 
 ## Icons

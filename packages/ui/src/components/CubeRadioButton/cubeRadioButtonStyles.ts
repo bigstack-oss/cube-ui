@@ -16,7 +16,7 @@ export const iconWrap = cva(
   [
     'shrink-0 rounded-full p-0.5',
     'peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-functional-hover-primary',
-    'text-functional-border-darker transition-colors duration-100 peer-hover:text-functional-hover-primary',
+    'text-functional-border-darker transition-colors duration-[var(--cube-duration-fast)] peer-hover:text-functional-hover-primary motion-reduce:transition-none',
   ],
   {
     variants: {

@@ -26,7 +26,7 @@ export const itemContainer = cva(
   [
     'flex items-center gap-x-1',
     'min-w-40 max-w-[360px] px-6',
-    'bg-transparent transition-colors',
+    'bg-transparent transition-colors duration-[var(--cube-duration-fast)] motion-reduce:transition-none',
     // Inside the item, since the menu clips what goes past its edge.
     '-outline-offset-2',
   ],
