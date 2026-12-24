@@ -1,5 +1,12 @@
 # @bigstack-oss/cube-ui
 
+## 0.9.0
+
+### Minor Changes
+
+- 6ad8f6c: Add motion tokens, and turn off motion for `prefers-reduced-motion`. Three durations (`--cube-duration-fast` 100 ms, `--cube-duration-base` 200 ms, `--cube-duration-slow` 300 ms) and two easings (`--cube-ease-out`, `--cube-ease-in-out`) are CSS variables, used as `duration-[var(--cube-duration-base)]` so `tailwind-merge` still lets a `className` replace them. The components that have a transition use them, and every transition now has `motion-reduce:transition-none`, so with reduced motion on, a component reaches its final state at once. Most durations are unchanged. Those that moved: the colors of `CubeButton`, `CubeToggle`, `CubeOverflowMenu`, `CubeContentSwitcher` and the rows of `CubeSideBarNav` go from 150 ms to 100 ms, and the chevrons of `CubeDropdown` and `CubeSearchBar`, the thumb of `CubeToggle`, the sorting arrow of `CubeBasicTable` and the expanding row of `CubeViewDetailsTable` go from 150 ms to 200 ms. `CubeSideBarNav.Group` uses the `base` duration and `ease-out`, with the same 200 ms as before. The values are placeholders until the design answers. The loading indicators (`CubeSkeleton`, `CubeLoadingSpinner`) are not changed.
+- ec9ba52: Animate `CubeSideBarNav.Group` opening and closing. The height of the group goes between nothing and the height of its pages, so the rows below move with it, and the header has one chevron that turns half a turn, not two icons that swap. A group that starts open does not animate. The pages stay mounted while the group is closed and, as before, cannot be reached with Tab or read by a screen reader (the group is now `inert` and `aria-hidden`, not `hidden`). With `prefers-reduced-motion: reduce` there is no motion and the group opens and closes at once. The duration (200 ms, ease-out) is a placeholder until the design answers. The props of the group do not change.
+
 ## 0.8.0
 
 ### Minor Changes
