@@ -8,6 +8,12 @@
  * `overflow-y-auto`, `overflow-x-auto`, a textarea). `scrollbar.test.ts` fails
  * for a scrolling class list without it.
  *
+ * Styling `::-webkit-scrollbar` turns off the overlay scrollbars of macOS: with
+ * this class the bar is always visible and takes its width, where the system's
+ * own appeared while scrolling and took none. Plain CSS cannot do both, so a
+ * Mac user with a trackpad gets a little less room than before, and a Windows
+ * or Linux user (or a Mac with "always show scrollbars") gets more.
+ *
  * The bar takes `--cube-scrollbar-size` of layout width, and the thumb is that
  * minus a `--cube-scrollbar-gap` on each side. The Figma keeps 5 px between the
  * thumb and the edge, which a bar that takes layout width cannot do without

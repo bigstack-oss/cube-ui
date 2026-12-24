@@ -2,7 +2,14 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { twMerge } from 'tailwind-merge'
 import { describe, expect, it } from 'vitest'
-import { classLists, sourceFiles, srcDir } from './scanSource'
+import { dropdownMenu } from '../../components/CubeSearchBar/cubeSearchBarStyles'
+import { logConsoleLog } from '../../components/CubeLogConsole/cubeLogConsoleStyles'
+import { menuList } from '../../components/CubeOverflowMenu/cubeOverflowMenuStyles'
+import { dashboardPanelContentBox } from '../../components/CubeDashboardPanel/cubeDashboardPanelStyles'
+import { generalPanel } from '../../components/CubeGeneralPanel/cubeGeneralPanelStyles'
+import { menu } from '../../components/CubeDropdown/cubeDropdownStyles'
+import { textarea } from '../../components/CubeTextarea/cubeTextareaStyles'
+import { classLists, PROSE, sourceFiles, srcDir } from './scanSource'
 
 const read = (path: string) => readFileSync(join(srcDir, path), 'utf8')
 
@@ -48,38 +55,64 @@ describe('scrollbar tokens and style', () => {
     expect(outside).not.toMatch(/scrollbar-(?:width|color)\s*:/)
   })
 
-  it('survives tailwind-merge when a `className` changes the overflow', () => {
-    // A class tailwind-merge does not know is left alone, as it should be.
-    // (The classes sit in variables because the Tailwind lint rule reads
-    // `twMerge` arguments as one class list.)
-    const before = `${SCROLLBAR} overflow-auto`
-    const after = 'overflow-hidden'
+  // A component merges what a caller passes in `className` into its own
+  // classes with tailwind-merge. The scrollbar class is not a Tailwind class,
+  // so it must be left alone when the caller changes the overflow itself.
+  // (The classes sit in a variable because the Tailwind lint rule reads
+  // `twMerge` arguments as one class list.)
+  const callersOverflow = 'overflow-hidden'
+  it.each([
+    ['CubeDropdown menu', menu()],
+    ['CubeSearchBar menu', dropdownMenu()],
+    ['CubeOverflowMenu list', menuList()],
+    ['CubeDashboardPanel content', dashboardPanelContentBox()],
+    ['CubeGeneralPanel', generalPanel()],
+    ['CubeLogConsole log', logConsoleLog()],
+    ['CubeTextarea', textarea()],
+  ])(
+    'keeps the class of the %s when a className changes the overflow',
+    (_name, own) => {
+      const merged = twMerge(own, callersOverflow)
 
-    expect(twMerge(before, after)).toBe(`${SCROLLBAR} overflow-hidden`)
-  })
+      expect(own.split(/\s+/)).toContain(SCROLLBAR)
+      expect(merged.split(/\s+/)).toContain(SCROLLBAR)
+      expect(merged.split(/\s+/)).toContain(callersOverflow)
+    },
+  )
 })
 
-// A sentence in a string also has words like `overflow-auto` in it only in
-// prose; a list with a word like "of" or "the" is not a class list.
-const PROSE = /^(?:a|an|the|of|to|is|and|or|in|on|for|with|that|this)$/i
-
+// A scrolling class, with any variants before it (`md:`, `data-[open]:`,
+// `[&_div]:`) and an important mark (`!`): `overflow-auto`, `!overflow-y-auto`,
+// `data-[state=open]:overflow-x-scroll`.
 const isScroll = (token: string) =>
-  /^(?:[a-z-]+:)*overflow(?:-[xy])?-(?:auto|scroll)$/.test(token)
+  /(?:^|:)!?overflow(?:-[xy])?-(?:auto|scroll)$/.test(token)
+
+// A scroll set in a style object, `{ overflow: 'auto' }` or `overflowY: 'scroll'`,
+// has no class to put `cube-scrollbar` on. Use a class instead.
+const INLINE_SCROLL =
+  /\boverflow(?:-?[xyXY])?['"]?\s*:\s*['"](?:auto|scroll)['"]/
 
 /** What is wrong with the scrollbars in a source file, as readable lines. */
-const findScrollbarProblems = (source: string, path = 'file') =>
-  classLists(source, path).flatMap((list) => {
+const findScrollbarProblems = (source: string, path = 'file') => [
+  ...classLists(source, path).flatMap((list) => {
     const tokens = list.split(/\s+/).filter(Boolean)
     return !tokens.some((t) => PROSE.test(t)) &&
       tokens.some(isScroll) &&
       !tokens.includes(SCROLLBAR)
       ? [`${path}: "${list}" scrolls and has no ${SCROLLBAR}`]
       : []
-  })
+  }),
+  ...(INLINE_SCROLL.test(source)
+    ? [`${path}: scrolls through a style object, use a class with ${SCROLLBAR}`]
+    : []),
+]
 
 /**
- * The Storybook documentation pages (code blocks, the test id tables) are not
- * components and are not drawn by a product; every other source file is read.
+ * What is read: every source file except the Storybook documentation pages
+ * (code blocks, the test id tables), which no product draws. A `*.stories.tsx`
+ * file is not read either (`sourceFiles` leaves them out), so a story's own
+ * wrapper is not checked; put the class on it anyway, as the demos do. The
+ * Scrollbar page keeps one bar native on purpose, to compare with.
  */
 const SCANNED = (path: string) => !path.startsWith('stories/overview/')
 
@@ -89,6 +122,10 @@ describe('scrollbars in the components', () => {
       'overflow-auto',
       'flex overflow-y-auto',
       'md:overflow-x-scroll',
+      '!overflow-auto',
+      'md:!overflow-y-auto',
+      'data-[state=open]:overflow-auto',
+      '[&_div]:overflow-x-auto',
     ]) {
       expect(findScrollbarProblems(`const a = '${list}'`)).toHaveLength(1)
     }
@@ -97,8 +134,24 @@ describe('scrollbars in the components', () => {
     ).toEqual([])
     expect(findScrollbarProblems(`const a = 'overflow-hidden'`)).toEqual([])
     expect(
+      findScrollbarProblems(`const a = '${SCROLLBAR} !overflow-auto'`),
+    ).toEqual([])
+    expect(
       findScrollbarProblems(`const a = 'the overflow-auto of a list'`),
     ).toEqual([])
+  })
+
+  it('finds a scroll set in a style object', () => {
+    for (const style of [
+      `{ overflow: 'auto' }`,
+      `{ overflowY: 'scroll' }`,
+      `{ 'overflow-x': "auto" }`,
+    ]) {
+      expect(findScrollbarProblems(`const a = ${style}`)).toHaveLength(1)
+    }
+    expect(findScrollbarProblems(`const a = { overflow: 'hidden' }`)).toEqual(
+      [],
+    )
   })
 
   it('has the cube-scrollbar class on every scrolling element', () => {

@@ -45,7 +45,7 @@ export const Scrollbar: Story = {
   render: () => (
     <StoryLayout
       title="Scrollbar"
-      desc="The scrollbar of the CMP Design System: a 4 px rounded thumb on no track. Put the cube-scrollbar class on every element that scrolls (overflow-auto, overflow-y-auto, overflow-x-auto, a textarea); a test fails for a scrolling class list without it. The values are placeholders until the design answers, and the Figma keeps 5 px between the thumb and the edge, where this keeps 2 px so the bar costs the content less room."
+      desc="The scrollbar of the CMP Design System: a 4 px rounded thumb on no track. Put the cube-scrollbar class on every element that scrolls (overflow-auto, overflow-y-auto, overflow-x-auto, a textarea); a test fails for a scrolling class list without it (not in story files). Styling the scrollbar turns off macOS's overlay scrollbars, so there the bar is always visible and takes 8 px. The values are placeholders until the design answers, and the Figma keeps 5 px between the thumb and the edge, where this keeps 2 px so the bar costs the content less room."
     >
       <StoryLayout.Section title="Tokens">
         <div className="flex flex-col gap-y-4">

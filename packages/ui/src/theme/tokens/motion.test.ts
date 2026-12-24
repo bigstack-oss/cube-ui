@@ -5,7 +5,7 @@ import tailwindcss from 'tailwindcss'
 import { twMerge } from 'tailwind-merge'
 import { describe, expect, it } from 'vitest'
 import { cubePreset } from './cubePreset'
-import { classLists, sourceFiles, srcDir } from './scanSource'
+import { classLists, PROSE, sourceFiles, srcDir } from './scanSource'
 
 const read = (path: string) => readFileSync(join(srcDir, path), 'utf8')
 
@@ -76,10 +76,6 @@ const KEYFRAME_ALLOWED = ['CubeLoadingSpinner/', 'CubeSkeleton/']
  * own timing until it is decided what reduced motion does to them.
  */
 const TIMING_ALLOWED = ['theme/tokens/utils/animations.ts']
-
-// A sentence in a string, such as "a transition of ...", also has the word
-// `transition`. A list with a word like "of" or "the" is not a class list.
-const PROSE = /^(?:a|an|the|of|to|is|and|or|in|on|for|with|that|this)$/i
 
 const isTransition = (token: string) =>
   /^(?:[a-z-]+:)*transition(?:-(?!none$)[^\s]+)?$/.test(token) &&

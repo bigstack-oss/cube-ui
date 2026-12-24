@@ -9,6 +9,12 @@ import ts from 'typescript'
 export const srcDir = join(import.meta.dirname, '..', '..')
 
 /**
+ * A sentence in a string, such as "a transition of ...", has words that a class
+ * list never has. A string with one of them is prose, not a class list.
+ */
+export const PROSE = /^(?:a|an|the|of|to|is|and|or|in|on|for|with|that|this)$/i
+
+/**
  * The class lists written as string literals, read from the syntax tree: a
  * comment, an apostrophe in JSX text, or a `//` inside a string cannot confuse
  * it. A template literal with `${}` is one list, its parts joined by a space.
