@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { CubeLogConsole } from '../../CubeLogConsole/CubeLogConsole'
 import { CubeInlineNotification } from './CubeInlineNotification'
 
 const link = { text: 'Go to the page', href: '/page' }
@@ -135,7 +136,154 @@ describe('CubeInlineNotification', () => {
   })
 })
 
+describe('CubeInlineNotification with a detail', () => {
+  const log = 'step 1 ok\nError: failed'
+
+  const draw = (props: { title?: string; children?: string } = {}) =>
+    render(
+      <CubeInlineNotification
+        type="error"
+        link={link}
+        detail={<CubeLogConsole data-testid="log">{log}</CubeLogConsole>}
+        data-testid="note"
+        {...props}
+      >
+        {props.children ?? 'The switch failed.'}
+      </CubeInlineNotification>,
+    )
+
+  it('puts the detail below the message, inside the notification', () => {
+    draw({ title: 'The switch stopped' })
+
+    const message = screen.getByText('The switch failed.')
+    const detail = screen.getByTestId('note-detail')
+    expect(
+      message.compareDocumentPosition(detail) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(detail).toContainElement(screen.getByTestId('log'))
+    expect(screen.getByTestId('note')).toContainElement(detail)
+  })
+
+  it('keeps the icon and the title in one column, and the message beside them', () => {
+    const { container } = draw({ title: 'The switch stopped' })
+
+    const body = (container.firstChild as HTMLElement).firstElementChild!
+    expect(body).toHaveClass('grid', 'grid-cols-[auto_minmax(0,1fr)]')
+    const lead = body.firstElementChild!
+    expect(lead).toContainElement(screen.getByTestId('note-title'))
+    expect(lead.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByText('The switch failed.')).toHaveClass(
+      'col-start-2',
+      'row-start-1',
+    )
+  })
+
+  it('starts the detail at the left edge of the message, on the next row', () => {
+    draw({ title: 'The switch stopped' })
+
+    expect(screen.getByTestId('note-detail')).toHaveClass(
+      'col-start-2',
+      'row-start-2',
+      'mt-3',
+      'min-w-0',
+    )
+  })
+
+  it('keeps the link and the close icon at the top right, outside the detail', () => {
+    const { container } = draw({ title: 'The switch stopped' })
+
+    const root = container.firstChild as HTMLElement
+    const body = root.children[0] as HTMLElement
+    const actions = root.children[1] as HTMLElement
+    expect(body).toContainElement(screen.getByTestId('note-detail'))
+    expect(actions).toHaveClass('self-start')
+    expect(actions).toContainElement(
+      screen.getByRole('link', { name: 'Go to the page' }),
+    )
+    expect(actions.querySelector('svg')).toBeInTheDocument()
+    expect(screen.getByTestId('note-detail')).not.toContainElement(actions)
+  })
+
+  it('has one column when there is no icon and no title', () => {
+    const { container } = render(
+      <CubeInlineNotification detail={<p>The detail</p>} data-testid="note">
+        The message
+      </CubeInlineNotification>,
+    )
+
+    const body = (container.firstChild as HTMLElement).firstElementChild!
+    expect(body).toHaveClass('grid-cols-[minmax(0,1fr)]')
+    expect(screen.getByText('The message')).toHaveClass('col-start-1')
+    expect(screen.getByTestId('note-detail')).toHaveClass(
+      'col-start-1',
+      'row-start-2',
+    )
+  })
+
+  it('adds no gap above a detail that has nothing above it', () => {
+    render(
+      <CubeInlineNotification detail={<p>The detail</p>} data-testid="note" />,
+    )
+
+    expect(screen.getByTestId('note-detail')).not.toHaveClass('mt-3')
+  })
+
+  it('hides the detail with the rest when it is closed', async () => {
+    const user = userEvent.setup()
+    const { container } = draw({ title: 'The switch stopped' })
+
+    await user.click(container.querySelectorAll('svg').item(1))
+
+    expect(container.firstChild).toHaveClass('hidden')
+  })
+
+  it('lets the log be copied from inside the notification', async () => {
+    const user = userEvent.setup()
+    draw({ title: 'The switch stopped' })
+
+    await user.click(screen.getByRole('button', { name: 'Copy' }))
+
+    expect(await navigator.clipboard.readText()).toBe(log)
+  })
+
+  it('leaves the layout as it was when there is no detail', () => {
+    const { container } = render(
+      <CubeInlineNotification type="error" title="Title">
+        Content
+      </CubeInlineNotification>,
+    )
+
+    const body = (container.firstChild as HTMLElement).firstElementChild!
+    expect(body).toHaveClass('flex', 'flex-1', 'items-start', 'gap-2')
+    expect(body).not.toHaveClass('grid')
+    // The icon, the title and the content are direct children, as before.
+    expect(Array.from(body.children).map((e) => e.tagName)).toEqual([
+      'svg',
+      'DIV',
+    ])
+    expect(body.lastChild).toHaveTextContent('Content')
+    expect(screen.queryByTestId('note-detail')).not.toBeInTheDocument()
+  })
+
+  it('has no accessibility violations', async () => {
+    const { container } = draw({ title: 'The switch stopped' })
+
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
 describe('CubeInlineNotification test IDs', () => {
+  it('tags the detail', () => {
+    render(
+      <CubeInlineNotification detail={<p>log</p>} data-testid="note">
+        Content
+      </CubeInlineNotification>,
+    )
+
+    expect(screen.getByTestId('note-detail')).toHaveTextContent('log')
+  })
+
   it('tags the notification, its title and its close icon', async () => {
     const user = userEvent.setup()
     const onClose = vi.fn()

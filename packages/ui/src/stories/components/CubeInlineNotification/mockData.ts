@@ -11,3 +11,15 @@ export const createLink = (): CubeNotificationLink => ({
   text: 'Go to the page',
   href: `/#${Math.random()}`,
 })
+
+export const notificationLog = `step 1: the certificate is on every control
+step 2: the dashboard certificate is committed
+step 3: the ingress certificate is committed
+step 4: the identity provider is updated
+step 5: the SAML client is updated
+Error: failed: the server url is not reachable`
+
+export const longNotificationLog = Array.from(
+  { length: 40 },
+  (_, i) => `step ${i + 1}: the node is switched`,
+).join('\n')

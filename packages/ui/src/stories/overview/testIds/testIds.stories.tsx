@@ -194,6 +194,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     parts: [
       { suffix: 'title', element: 'the title' },
       { suffix: 'close', element: 'the close icon' },
+      { suffix: 'detail', element: 'the detail below the message' },
     ],
   },
   {
@@ -334,7 +335,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
     target: 'the console',
     parts: [
       { suffix: 'title', element: 'the title' },
-      { suffix: 'copy', element: 'the Copy button' },
+      { suffix: 'copy', element: 'the copy button (text or icon)' },
       { suffix: 'log', element: 'the log text' },
     ],
   },

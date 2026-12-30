@@ -86,6 +86,75 @@ describe('CubeLogConsole', () => {
     ).toBeGreaterThan(0)
   })
 
+  describe('with an icon-only copy button', () => {
+    it('shows an icon named by the default tooltip text, and no Copy text', () => {
+      render(<CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>)
+
+      const button = screen.getByRole('button', {
+        name: 'Click to copy details',
+      })
+      expect(button.querySelector('svg')).toBeInTheDocument()
+      expect(button).not.toHaveTextContent('Copy')
+      expect(
+        screen.queryByRole('button', { name: 'Copy' }),
+      ).not.toBeInTheDocument()
+    })
+
+    it('is named by a custom copyTooltip', () => {
+      render(
+        <CubeLogConsole copyVariant="icon" copyTooltip="Copy the output">
+          {log}
+        </CubeLogConsole>,
+      )
+
+      expect(
+        screen.getByRole('button', { name: 'Copy the output' }),
+      ).toBeInTheDocument()
+    })
+
+    it('copies the log, and confirms it, as the text button does', async () => {
+      const user = userEvent.setup()
+      render(<CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>)
+
+      await user.click(
+        screen.getByRole('button', { name: 'Click to copy details' }),
+      )
+
+      expect(await navigator.clipboard.readText()).toBe(log)
+      expect(screen.getAllByText('Copied!').length).toBeGreaterThan(0)
+    })
+
+    it('is translated', async () => {
+      render(
+        <CubeUiLocaleProvider locale="zh-TW">
+          <CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>
+        </CubeUiLocaleProvider>,
+      )
+
+      expect(
+        await screen.findByRole('button', { name: '點擊複製詳細資訊' }),
+      ).toBeInTheDocument()
+
+      await act(() => i18n.changeLanguage('en-US'))
+    })
+
+    it('has no axe violations', async () => {
+      const { container } = render(
+        <CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>,
+      )
+
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
+
+  it('keeps the text Copy button by default', () => {
+    render(<CubeLogConsole>{log}</CubeLogConsole>)
+
+    expect(screen.getByRole('button', { name: 'Copy' })).toHaveTextContent(
+      'Copy',
+    )
+  })
+
   it('merges className and logWrapperClassName', () => {
     const { container } = render(
       <CubeLogConsole className="mt-4" logWrapperClassName="max-h-40">
@@ -153,6 +222,18 @@ describe('CubeLogConsole test IDs', () => {
     expect(screen.getByTestId('log-title')).toBe(
       screen.getByRole('link', { name: 'Install log' }),
     )
+  })
+
+  it('tags the icon copy button the same way', async () => {
+    const user = userEvent.setup()
+    render(
+      <CubeLogConsole copyVariant="icon" data-testid="log">
+        ok
+      </CubeLogConsole>,
+    )
+
+    await user.click(screen.getByTestId('log-copy'))
+    expect(await navigator.clipboard.readText()).toBe('ok')
   })
 
   it.each([undefined, ''])(

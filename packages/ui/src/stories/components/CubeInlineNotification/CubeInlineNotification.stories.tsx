@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Controls,
@@ -10,6 +10,7 @@ import { fn } from 'storybook/test'
 import { formatUnionType } from '@internals/utils/formatType'
 import { StoryLayout } from '@internals/components/StoryLayout/StoryLayout'
 import { PlaygroundLayout } from '@internals/components/StoryLayout/PlaygroundLayout'
+import { CubeLogConsole } from '@components/CubeLogConsole/CubeLogConsole'
 import { CubeInlineNotification } from '@components/CubeNotification/CubeInlineNotification/CubeInlineNotification'
 import {
   cubeNotificationTypes,
@@ -20,7 +21,9 @@ import { InlineNotificationRow } from './InlineNotificationRow'
 import {
   createLink,
   longNotificationContent,
+  longNotificationLog,
   notificationContent,
+  notificationLog,
   notificationTitle,
 } from './mockData'
 
@@ -44,6 +47,7 @@ type CubeInlineNotificationStoryArgs = {
   link?: CubeNotificationLink
   onClose?: () => void
   isClosable?: boolean
+  detail?: ReactNode
   isLoading?: boolean
   className?: string
   skeletonClassName?: string
@@ -59,7 +63,7 @@ const meta: Meta<CubeInlineNotificationStoryArgs> = {
     docs: {
       description: {
         component:
-          'A message shown inline on the page, e.g. above a form. Keep it to one line where possible. For messages that pop up and dismiss themselves, use the toast notification instead.\n\n**Test IDs:** `data-testid` goes on the notification; its title gets `<test-id>-title` and its close icon `<test-id>-close`. See Overview / Test IDs.',
+          'A message shown inline on the page, e.g. above a form. Keep it to one line where possible. For messages that pop up and dismiss themselves, use the toast notification instead.\n\nTo show more than a line, such as the log of a failed step, put a `CubeLogConsole` in `detail`: it sits below the message, at its left edge, and fills the rest of the width.\n\n**Test IDs:** `data-testid` goes on the notification; its title gets `<test-id>-title`, its close icon `<test-id>-close` and its detail `<test-id>-detail`. See Overview / Test IDs.',
       },
       page: CubeInlineNotificationDocs,
     },
@@ -106,6 +110,12 @@ const meta: Meta<CubeInlineNotificationStoryArgs> = {
       table: { type: { summary: 'boolean' } },
       defaultValue: { summary: 'true' },
       control: 'boolean',
+    },
+    detail: {
+      description:
+        'A block below the message, such as a `CubeLogConsole`. It starts at the left edge of the message and fills the rest of the width; the link and the close icon stay at the top right. The layout without it is unchanged.',
+      table: { type: { summary: 'ReactNode' } },
+      control: { disable: true },
     },
     isLoading: {
       description:
@@ -204,6 +214,67 @@ export const Gallery: Story = {
             </InlineNotificationRow>
             <InlineNotificationRow title="Not closable">
               <CubeInlineNotification isClosable={false}>
+                {notificationContent}
+              </CubeInlineNotification>
+            </InlineNotificationRow>
+          </div>
+        </StoryLayout.Section>
+        <StoryLayout.Section title="With a Log Console">
+          <div className="flex flex-col gap-y-6">
+            {cubeNotificationTypes.map((type) => (
+              <InlineNotificationRow key={type} title={type}>
+                <CubeInlineNotification
+                  type={type}
+                  title="The switch stopped"
+                  detail={
+                    <CubeLogConsole copyVariant="icon">
+                      {notificationLog}
+                    </CubeLogConsole>
+                  }
+                >
+                  {notificationContent}
+                </CubeInlineNotification>
+              </InlineNotificationRow>
+            ))}
+            <InlineNotificationRow title="w/Link">
+              <CubeInlineNotification
+                type="error"
+                title="The switch stopped"
+                link={createLink()}
+                detail={
+                  <CubeLogConsole copyVariant="icon">
+                    {notificationLog}
+                  </CubeLogConsole>
+                }
+              >
+                {notificationContent}
+              </CubeInlineNotification>
+            </InlineNotificationRow>
+            <InlineNotificationRow title="No title">
+              <CubeInlineNotification
+                type="error"
+                detail={
+                  <CubeLogConsole copyVariant="icon">
+                    {notificationLog}
+                  </CubeLogConsole>
+                }
+              >
+                {notificationContent}
+              </CubeInlineNotification>
+            </InlineNotificationRow>
+            <InlineNotificationRow title="Long log scrolls">
+              <CubeInlineNotification
+                type="error"
+                title="The switch stopped"
+                detail={
+                  <CubeLogConsole
+                    copyVariant="icon"
+                    logWrapperClassName="max-h-60 overflow-y-auto"
+                  >
+                    {longNotificationLog}
+                  </CubeLogConsole>
+                }
+              >
                 {notificationContent}
               </CubeInlineNotification>
             </InlineNotificationRow>

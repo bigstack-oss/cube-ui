@@ -3,10 +3,13 @@ import type { PropsWithClassName } from '@shared-types/react-types'
 import type { CubeTestIdProps } from '@shared-types/test-id-types'
 import { testIdOf } from '@utils/testId'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
+import { MonochromeCopy } from '@icons'
 import { CubeHyperlink } from '../CubeHyperlink/CubeHyperlink'
 import { CubeTooltip } from '../CubeTooltip/CubeTooltip'
+import type { CubeLogConsoleCopyVariant } from './cubeLogConsoleTypes'
 import {
   copyButton,
+  copyIconButton,
   logConsole,
   logConsoleHeader,
   logConsoleLog,
@@ -19,6 +22,12 @@ export type CubeLogConsoleProps = PropsWithClassName &
       href?: string
     }
     copyTooltip?: string
+    /**
+     * `icon` shows an icon-only copy button, named by `copyTooltip` (or the
+     * default "Click to copy details") for assistive technology.
+     * @default 'text'
+     */
+    copyVariant?: CubeLogConsoleCopyVariant
     logWrapperClassName?: string
     children: string
   }
@@ -27,6 +36,7 @@ export const CubeLogConsole = (props: CubeLogConsoleProps) => {
   const {
     title,
     copyTooltip,
+    copyVariant = 'text',
     className,
     logWrapperClassName,
     children,
@@ -36,6 +46,8 @@ export const CubeLogConsole = (props: CubeLogConsoleProps) => {
   const testId = testIdProp || undefined
 
   const { t } = useCubeUiTranslation()
+
+  const copyLabel = copyTooltip ?? t('component.logConsole.copyDetails')
 
   const onCopyClick = () => {
     if ('navigator' in window && children) {
@@ -77,20 +89,32 @@ export const CubeLogConsole = (props: CubeLogConsoleProps) => {
         {renderTitle()}
         <CubeTooltip
           hoverContent={{
-            message: copyTooltip ?? t('component.logConsole.copyDetails'),
+            message: copyLabel,
           }}
           clickContent={{
             message: t('component.logConsole.copied'),
           }}
         >
-          <button
-            type="button"
-            className={copyButton()}
-            onClick={onCopyClick}
-            data-testid={testIdOf(testId, 'copy')}
-          >
-            {t('component.logConsole.copy')}
-          </button>
+          {copyVariant === 'icon' ? (
+            <button
+              type="button"
+              className={copyIconButton()}
+              aria-label={copyLabel}
+              onClick={onCopyClick}
+              data-testid={testIdOf(testId, 'copy')}
+            >
+              <MonochromeCopy className="icon-md" aria-hidden />
+            </button>
+          ) : (
+            <button
+              type="button"
+              className={copyButton()}
+              onClick={onCopyClick}
+              data-testid={testIdOf(testId, 'copy')}
+            >
+              {t('component.logConsole.copy')}
+            </button>
+          )}
         </CubeTooltip>
       </div>
       <div

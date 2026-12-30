@@ -11,6 +11,10 @@ export const copyButton = cva(
   'primary-body2 cursor-pointer font-medium text-functional-text',
 )
 
+export const copyIconButton = cva(
+  'flex cursor-pointer items-center text-functional-text',
+)
+
 export const logConsoleLog = cva(
   'cube-scrollbar primary-body3 overflow-x-auto whitespace-pre rounded-b-[5px] bg-dark-700 px-6 py-4 text-functional-border-darker',
 )
