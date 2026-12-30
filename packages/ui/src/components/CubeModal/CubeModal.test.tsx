@@ -2,6 +2,8 @@ import { createRef, useRef, useState, type ReactNode } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
+import { CubeCheckbox } from '../CubeCheckbox'
+import { CubeRadioButton } from '../CubeRadioButton'
 import { CubeModal } from './CubeModal'
 import type { CubeModalProps } from './cubeModalTypes'
 
@@ -176,6 +178,24 @@ describe('CubeModal', () => {
 
       expect(input).not.toHaveFocus()
       expect(onCloseClick).not.toHaveBeenCalled()
+
+      await user.keyboard('{Escape}')
+      expect(onCloseClick).toHaveBeenCalledOnce()
+    })
+
+    it.each([
+      ['checkbox', <CubeCheckbox key="checkbox" label="node-1" />],
+      ['radio', <CubeRadioButton key="radio" label="node-1" />],
+    ])('closes at once after a click on a %s', async (role, control) => {
+      const user = userEvent.setup()
+      const onCloseClick = vi.fn()
+      renderModal({ onCloseClick, children: control })
+
+      await user.click(screen.getByText('node-1'))
+      expect(screen.getByRole(role)).toHaveFocus()
+      await user.keyboard('{Escape}')
+
+      expect(onCloseClick).toHaveBeenCalledOnce()
     })
   })
 
