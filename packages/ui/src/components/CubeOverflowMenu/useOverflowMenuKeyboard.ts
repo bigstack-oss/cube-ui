@@ -18,18 +18,20 @@ const getItemLabel = (item: HTMLElement): string =>
 
 type UseOverflowMenuKeyboardOptions = {
   menuRef: RefObject<HTMLElement | null>
+  /** The search field, when the menu has one. */
+  searchRef: RefObject<HTMLInputElement | null>
   /** Closes the menu and puts focus on the trigger. */
   closeMenu: () => void
 }
 
 /**
- * Keyboard behavior inside an open menu. Focus is on an item, or on the menu
- * itself right after the mouse opened it.
+ * Keyboard behavior inside an open menu. Focus is on an item, on the search
+ * field, or on the menu itself right after the mouse opened it.
  */
 export const useOverflowMenuKeyboard = (
   options: UseOverflowMenuKeyboardOptions,
 ) => {
-  const { menuRef, closeMenu } = options
+  const { menuRef, searchRef, closeMenu } = options
 
   const typed = useRef({ text: '', at: 0 })
 
@@ -62,9 +64,32 @@ export const useOverflowMenuKeyboard = (
     }
 
     const items = getItems(menu)
+    const field = searchRef.current
+
+    if (field && target === field) {
+      // The field keeps every other key, so typing never starts the typeahead.
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault()
+        const item = e.key === 'ArrowDown' ? items[0] : items.at(-1)
+        item?.focus()
+      }
+      return
+    }
+
     const currentIndex = items.indexOf(target)
     // Any other control, such as an input, keeps its own keys.
     if (currentIndex === -1 && target !== menu) return
+
+    // The field is one more stop in the loop, before the first item.
+    const leavesList =
+      (e.key === 'ArrowUp' && currentIndex === 0) ||
+      (e.key === 'ArrowDown' && currentIndex === items.length - 1)
+    if (field && leavesList) {
+      e.preventDefault()
+      typed.current.text = ''
+      field.focus()
+      return
+    }
 
     const nextIndex = getNavigationIndex(e.key, currentIndex, items.length)
     if (nextIndex !== undefined) {

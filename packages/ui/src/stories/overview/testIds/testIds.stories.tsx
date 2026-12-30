@@ -114,6 +114,7 @@ const COMPONENT_TEST_IDS: ComponentTestIds[] = [
         element: 'your trigger element, unless it has a test ID of its own',
       },
       { suffix: 'menu', element: 'the menu, rendered in a portal' },
+      { suffix: 'search', element: 'the search field, when the menu has one' },
       { suffix: 'item', element: 'each item, with data-key' },
     ],
   },

@@ -51,9 +51,19 @@ export type CubeOverflowMenuProps = {
   /**
    * The menu content, made of `CubeOverflowMenu` parts. It scrolls once the menu
    * reaches its maximum height. A menu cannot hold other controls, such as an
-   * input: the arrow keys do not reach them.
+   * input: the arrow keys do not reach them. For a search field, use `search`.
    */
   children: ReactNode
+  /**
+   * A `CubeOverflowMenu.Search` field, pinned above the list. The menu does not
+   * filter: the product decides which items to draw, in the browser or on a
+   * server. With it, the menu opens with focus in the field. ArrowDown moves
+   * from the field to the first item, ArrowUp to the last, and the arrows go
+   * back to the field from the ends of the list. Escape clears a field that has
+   * text, and closes the menu when it is empty. A menu without it behaves as
+   * before.
+   */
+  search?: ReactNode
   /**
    * Content pinned below the scrolling list, after a divider, usually one
    * `CubeOverflowMenu.Item` (for example, "See all events"). Use an item rather
@@ -157,3 +167,23 @@ export type CubeOverflowMenuSkeletonProps = {
    */
   hasTrailing?: boolean
 }
+
+export type CubeOverflowMenuSearchProps = {
+  /**
+   * The field's name for screen readers, such as "Search projects". Also its
+   * placeholder, unless `placeholder` is set.
+   */
+  label: string
+  /** The text in the field. The product keeps it, as for any input. */
+  value: string
+  /** Called with the new text on every change, and with `''` for Escape. */
+  onChange: (value: string) => void
+  /** Shown while the field is empty. Defaults to `label`. */
+  placeholder?: string
+  /**
+   * How many items the list shows now. It is announced to screen readers when
+   * it changes ("3 results", "No results"). Leave it out when the product
+   * cannot tell, and nothing is announced.
+   */
+  resultCount?: number
+} & CubeTestIdProps

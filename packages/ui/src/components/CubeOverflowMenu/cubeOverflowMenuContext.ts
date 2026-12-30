@@ -1,4 +1,4 @@
-import { createContext } from 'react'
+import { createContext, createRef, type RefObject } from 'react'
 
 type CubeOverflowMenuContextValue = {
   /** Closes the menu and puts focus on the trigger. */
@@ -7,6 +7,10 @@ type CubeOverflowMenuContextValue = {
   restoreFocus: () => void
   /** Marks the menu as loading until the returned function is called. */
   startLoading: () => () => void
+  /** The search field, once `CubeOverflowMenu.Search` has rendered it. */
+  searchRef: RefObject<HTMLInputElement | null>
+  /** The id of the `role="menu"` element, which the search field controls. */
+  menuId?: string
   /** The consumer's test ID; each part derives its own from it. */
   testId?: string
 }
@@ -16,5 +20,7 @@ export const CubeOverflowMenuContext =
     closeMenu: () => undefined,
     restoreFocus: () => undefined,
     startLoading: () => () => undefined,
+    searchRef: createRef<HTMLInputElement>(),
+    menuId: undefined,
     testId: undefined,
   })

@@ -18,6 +18,28 @@ export const menuFooter = cva(
   'shrink-0 border-t border-functional-border-divider py-2',
 )
 
+/**
+ * Pinned above the list, so the field stays visible while the list scrolls.
+ */
+export const menuSearch = cva(
+  'relative flex shrink-0 items-center border-b border-functional-border-divider px-6 py-2.5',
+)
+
+export const menuSearchInput = cva([
+  'primary-body2 w-full rounded-[5px] py-[7px] pl-4 pr-10 -outline-offset-2',
+  'bg-dropdown-filter-search-bg text-functional-text placeholder:text-functional-text-light',
+])
+
+export const menuSearchIcon = cva(
+  'icon-md pointer-events-none absolute right-[34px] shrink-0 text-functional-text',
+)
+
+/**
+ * The part that holds the list and the footer, once the search field takes the
+ * menu's own role away from the outer element.
+ */
+export const menuBody = cva('flex min-h-0 flex-col')
+
 export const menuTitle = cva(
   'primary-body4 truncate px-[22px] pb-1 pt-2 text-functional-text-light',
 )

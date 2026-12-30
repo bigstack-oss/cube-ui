@@ -37,11 +37,12 @@ import {
   subTextExample,
 } from './overflowMenuItemExamples'
 import { OverflowMenuTrigger } from './OverflowMenuTrigger'
+import { SearchableOverflowMenu } from './SearchableOverflowMenu'
 import { ProjectOverflowMenu } from './ProjectOverflowMenu'
 import { SettingsOverflowMenu } from './SettingsOverflowMenu'
 import { UserOverflowMenu } from './UserOverflowMenu'
 
-const rootArgs = ['triggerElement', 'children', 'footer', 'placement']
+const rootArgs = ['triggerElement', 'children', 'footer', 'search', 'placement']
 const itemArgs = [
   'title',
   'subText',
@@ -52,6 +53,7 @@ const itemArgs = [
   'leading',
   'trailing',
 ]
+const searchArgs = ['label', 'value', 'onChange', 'placeholder', 'resultCount']
 const checkMarkArgs = ['checked']
 const skeletonArgs = ['hasSubText', 'hasLeading', 'hasTrailing']
 
@@ -65,6 +67,8 @@ const CubeOverflowMenuDocs = () => {
       <Controls include={rootArgs} />
       <Subheading>CubeOverflowMenu.Item</Subheading>
       <Controls include={itemArgs} />
+      <Subheading>CubeOverflowMenu.Search</Subheading>
+      <Controls include={searchArgs} />
       <Subheading>CubeOverflowMenu.CheckMark</Subheading>
       <Controls include={checkMarkArgs} />
       <Subheading>CubeOverflowMenu.Skeleton</Subheading>
@@ -99,6 +103,7 @@ type CubeOverflowMenuStoryArgs = {
   triggerElement: CubeOverflowMenuProps['triggerElement']
   children: ReactNode
   footer?: FooterOption
+  search?: ReactNode
   placement?: CubeOverflowMenuPlacement
   // CubeOverflowMenu.Item
   title: string
@@ -109,6 +114,12 @@ type CubeOverflowMenuStoryArgs = {
   closeOnClick?: boolean
   leading?: LeadingOption
   trailing?: TrailingOption
+  // CubeOverflowMenu.Search
+  label?: string
+  value?: string
+  onChange?: (value: string) => void
+  placeholder?: string
+  resultCount?: number
   // CubeOverflowMenu.CheckMark
   checked: boolean
   // CubeOverflowMenu.Skeleton
@@ -126,7 +137,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     docs: {
       description: {
         component:
-          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. `placement` sets where it opens: below or above the trigger, or beside it for a trigger in a sidebar. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu` and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
+          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. `placement` sets where it opens: below or above the trigger, or beside it for a trigger in a sidebar. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Search:** a menu with many items takes a `search` field (`CubeOverflowMenu.Search`) pinned above the list. The menu does not filter; the product keeps the text and decides which items to draw, in the browser or on a server. With it the menu opens with focus in the field, Down and Up move from the field to the first and last item (and back from the ends of the list), typing in the field never jumps to an item, and Esc clears the text first and closes the menu when the field is empty.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu`, `-search` (the search field) and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
       },
       page: CubeOverflowMenuDocs,
     },
@@ -150,6 +161,12 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: footerOptions,
+    },
+    search: {
+      description:
+        'A `CubeOverflowMenu.Search` field pinned above the list, for a menu with many items. The menu does not filter: the field reports what was typed, and the product decides which items to draw, in the browser or on a server. The menu then opens with focus in the field.',
+      table: { type: { summary: 'ReactNode' } },
+      control: { disable: true },
     },
     placement: {
       description:
@@ -210,6 +227,35 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
       table: { type: { summary: 'ReactNode' } },
       control: 'select',
       options: trailingOptions,
+    },
+    label: {
+      description:
+        'The field\'s name for screen readers, such as "Search projects". Also its placeholder, unless `placeholder` is set.',
+      table: { type: { summary: 'string' } },
+      control: { disable: true },
+    },
+    value: {
+      description:
+        'The text in the field. The product keeps it, as for any input.',
+      table: { type: { summary: 'string' } },
+      control: { disable: true },
+    },
+    onChange: {
+      description:
+        "Called with the new text on every change, and with `''` for Escape.",
+      table: { type: { summary: '(value: string) => void' } },
+      control: { disable: true },
+    },
+    placeholder: {
+      description: 'Shown while the field is empty. Defaults to `label`.',
+      table: { type: { summary: 'string' } },
+      control: { disable: true },
+    },
+    resultCount: {
+      description:
+        'How many items the list shows now. It is announced to screen readers when it changes ("3 results", "No results"). Leave it out when the product cannot tell, and nothing is announced.',
+      table: { type: { summary: 'number' } },
+      control: { disable: true },
     },
     checked: {
       description:
@@ -491,6 +537,48 @@ export const Gallery: Story = {
                   subText={`${(index + 1) * 3} minutes ago`}
                 />
               ))}
+            </OverflowMenuFrame>
+          </div>
+        </StoryLayout.Section>
+        <StoryLayout.Section title="Search">
+          <div className="flex flex-col gap-y-6">
+            <CaptionText>
+              A menu with many items takes a search field above the list. The
+              menu does not filter: the field reports what was typed, and the
+              product decides which items to draw. Open this one and type.
+            </CaptionText>
+            <SearchableOverflowMenu />
+            <CaptionText>
+              The field stays above the list while the list scrolls.
+            </CaptionText>
+            <OverflowMenuFrame
+              search={
+                <CubeOverflowMenu.Search
+                  label="Search projects"
+                  value=""
+                  onChange={() => {}}
+                  resultCount={longList.length}
+                />
+              }
+            >
+              {longList.map((title) => (
+                <CubeOverflowMenu.Item key={title} title={title} />
+              ))}
+            </OverflowMenuFrame>
+            <CaptionText>
+              With no result, the product draws an item that says so.
+            </CaptionText>
+            <OverflowMenuFrame
+              search={
+                <CubeOverflowMenu.Search
+                  label="Search projects"
+                  value="zzz"
+                  onChange={() => {}}
+                  resultCount={0}
+                />
+              }
+            >
+              <CubeOverflowMenu.Item title="No results" />
             </OverflowMenuFrame>
           </div>
         </StoryLayout.Section>

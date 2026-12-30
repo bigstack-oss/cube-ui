@@ -4,6 +4,7 @@ export type {
   CubeOverflowMenuItemProps,
   CubeOverflowMenuPlacement,
   CubeOverflowMenuProps,
+  CubeOverflowMenuSearchProps,
   CubeOverflowMenuSkeletonProps,
   CubeOverflowMenuTitleProps,
   CubeOverflowMenuTriggerProps,
