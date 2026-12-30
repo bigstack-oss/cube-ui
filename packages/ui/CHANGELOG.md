@@ -1,5 +1,17 @@
 # @bigstack-oss/cube-ui
 
+## 0.11.0
+
+### Minor Changes
+
+- a1da68d: `CubeInlineNotification` can hold a `CubeLogConsole`. A new `detail` prop takes a block that sits below the message, starts at the left edge of the message and fills the rest of the notification's width, while the icon, the title and the message stay in one row above it and the link and the close icon stay at the top right. Its test ID is `<test-id>-detail`. Without `detail` the layout is unchanged. `CubeLogConsole` gets `copyVariant` (`'text'` by default, or `'icon'`): the icon variant shows only the copy icon, named by `copyTooltip` (or "Click to copy details") for assistive technology, and copies and confirms as before. For a log that is longer than fits, pass `logWrapperClassName="max-h-60 overflow-y-auto"`; the console then scrolls inside the notification.
+- fb927da: `CubeOverflowMenu` takes `scrollGroups`: every `CubeOverflowMenu.Group` then scrolls on its own once it is taller than five items and a title (204px), with its title scrolling along, and the menu holds no scroll of its own. The menu is as tall as its areas, down to the room the window leaves, where the areas shrink; a `CubeOverflowMenu.Divider` between the areas has no margin. Anything outside a group is still one list that scrolls. Without `scrollGroups` nothing changes.
+- 82b12e5: `CubeOverflowMenu` takes a `search` field for a menu with many items: pass `<CubeOverflowMenu.Search label value onChange resultCount />` to `search`, and it is pinned above the list. The menu does not filter; the field reports what was typed and the product decides which items to draw, in the browser or on a server. With it the menu opens with focus in the field; ArrowDown and ArrowUp move from the field to the first and last item, and back to the field from the ends of the list; typing in the field never starts the typeahead; Escape clears the text, then closes the menu when the field is empty. The field is named by `label`, controls the list, and `resultCount` is announced to screen readers ("3 results", "No results", in en-US and zh-TW). Its test ID is `<test-id>-search`. The field is 62px tall with the SearchBar's grey background. A menu without `search` is unchanged.
+
+### Patch Changes
+
+- e52304f: `CubeModal`: while a checkbox or a radio button in the modal has focus, one Escape now closes it. Before, the first Escape only took the focus off the control, so a click on one of them needed two. A text field still keeps the first Escape for itself.
+
 ## 0.10.0
 
 ### Minor Changes
