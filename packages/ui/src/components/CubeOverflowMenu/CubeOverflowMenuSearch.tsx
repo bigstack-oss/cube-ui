@@ -36,8 +36,8 @@ export const CubeOverflowMenuSearch = (props: CubeOverflowMenuSearchProps) => {
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     // Escape first clears the text; with nothing to clear it reaches the menu,
-    // which closes.
-    if (e.key === 'Escape' && value !== '') {
+    // which closes. While an input method is composing, it only cancels that.
+    if (e.key === 'Escape' && value !== '' && !e.nativeEvent.isComposing) {
       e.preventDefault()
       e.stopPropagation()
       onChange('')

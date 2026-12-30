@@ -25,9 +25,11 @@ export const menuSearch = cva(
   'relative flex shrink-0 items-center border-b border-functional-border-divider px-6 py-2.5',
 )
 
+// The border shows hover and focus, as in CubeInput and CubeSearchBar.
 export const menuSearchInput = cva([
-  'primary-body2 w-full rounded-[5px] py-[7px] pl-4 pr-10 -outline-offset-2',
+  'primary-body2 h-[34px] w-full rounded-[5px] border border-transparent py-[7px] pl-4 pr-10',
   'bg-dropdown-filter-search-bg text-functional-text placeholder:text-functional-text-light',
+  'outline-none hover:border-functional-hover-primary focus:border-functional-hover-primary',
 ])
 
 export const menuSearchIcon = cva(

@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from 'react'
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { axe } from 'jest-axe'
 import { CubeUiLocaleProvider } from '@i18n/CubeUiLocaleProvider'
@@ -64,7 +64,8 @@ const SearchableMenu = (props: SearchableMenuProps) => {
   )
 }
 
-const getField = () => screen.getByRole('textbox', { name: 'Search projects' })
+const getField = () =>
+  screen.getByRole<HTMLInputElement>('textbox', { name: 'Search projects' })
 
 const openWithMouse = async (user: ReturnType<typeof userEvent.setup>) => {
   await user.click(screen.getByRole('button', { name: 'Open menu' }))
@@ -86,6 +87,20 @@ describe('CubeOverflowMenu search', () => {
     ).toBeTruthy()
     expect(field).toHaveAttribute('aria-controls', menu.id)
     expect(field).toHaveAttribute('placeholder', 'Search projects')
+  })
+
+  it('shows hover and focus with its border, as the other fields do', async () => {
+    const user = userEvent.setup()
+    render(<SearchableMenu />)
+    await openWithMouse(user)
+
+    expect(getField()).toHaveClass(
+      'border',
+      'border-transparent',
+      'outline-none',
+      'hover:border-functional-hover-primary',
+      'focus:border-functional-hover-primary',
+    )
   })
 
   it('uses its own placeholder', async () => {
@@ -174,6 +189,22 @@ describe('CubeOverflowMenu search', () => {
       await user.keyboard('{ArrowDown}')
 
       expect(getField()).toHaveFocus()
+    })
+
+    it('selects an old query when the menu opens again, so typing replaces it', async () => {
+      const user = userEvent.setup()
+      render(<SearchableMenu />)
+      await openWithMouse(user)
+      await user.keyboard('be')
+      await user.keyboard('{ArrowDown}{Escape}')
+      expect(isMenuOpen()).toBe(false)
+
+      await openWithMouse(user)
+
+      expect(getField()).toHaveFocus()
+      expect(getField()).toHaveValue('be')
+      expect(getField().selectionStart).toBe(0)
+      expect(getField().selectionEnd).toBe(2)
     })
 
     it('moves back to the field when the trigger is used on an open menu', async () => {
@@ -453,6 +484,56 @@ describe('CubeOverflowMenu search', () => {
       await user.keyboard('{Escape}')
 
       expect(onChange).toHaveBeenCalledExactlyOnceWith('')
+    })
+  })
+
+  describe('while an input method composes', () => {
+    it.each(['ArrowDown', 'ArrowUp'])(
+      'leaves %s to the input method: focus stays in the field',
+      async (key) => {
+        const user = userEvent.setup()
+        render(<SearchableMenu />)
+        await openWithMouse(user)
+
+        fireEvent.keyDown(getField(), { key, isComposing: true })
+
+        expect(getField()).toHaveFocus()
+      },
+    )
+
+    it('leaves Escape to the input method: the text stays and the menu stays open', async () => {
+      const user = userEvent.setup()
+      const onChange = vi.fn()
+      render(
+        <CubeOverflowMenu
+          triggerElement={<button>Open menu</button>}
+          search={
+            <CubeOverflowMenu.Search
+              label="Search projects"
+              value="ni"
+              onChange={onChange}
+            />
+          }
+        >
+          <CubeOverflowMenu.Item title="Alpha" />
+        </CubeOverflowMenu>,
+      )
+      await openWithMouse(user)
+
+      fireEvent.keyDown(getField(), { key: 'Escape', isComposing: true })
+
+      expect(onChange).not.toHaveBeenCalled()
+      expect(isMenuOpen()).toBe(true)
+    })
+
+    it('uses the keys again once the composition ends', async () => {
+      const user = userEvent.setup()
+      render(<SearchableMenu />)
+      await openWithMouse(user)
+
+      fireEvent.keyDown(getField(), { key: 'ArrowDown', isComposing: false })
+
+      expect(screen.getByRole('menuitem', { name: 'Alpha' })).toHaveFocus()
     })
   })
 

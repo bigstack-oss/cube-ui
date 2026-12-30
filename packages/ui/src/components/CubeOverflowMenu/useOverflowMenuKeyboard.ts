@@ -48,6 +48,10 @@ export const useOverflowMenuKeyboard = (
     // React also sends keys from a modal that an item renders in its own portal.
     if (!menu?.contains(target)) return
 
+    // An input method owns the keys while it composes in the search field:
+    // the arrows pick a candidate, and Esc cancels the composition.
+    if (target === searchRef.current && e.nativeEvent.isComposing) return
+
     if (e.key === 'Escape') {
       // A modal around the trigger listens on window; only the menu closes.
       e.stopPropagation()

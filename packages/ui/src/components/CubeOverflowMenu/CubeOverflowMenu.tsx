@@ -74,6 +74,8 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
   const focusStart = useCallback(() => {
     if (searchRef.current) {
       searchRef.current.focus({ preventScroll: true })
+      // A query left from last time is replaced by typing, or cleared by Esc.
+      searchRef.current.select()
     } else {
       focusFirstItem()
     }
