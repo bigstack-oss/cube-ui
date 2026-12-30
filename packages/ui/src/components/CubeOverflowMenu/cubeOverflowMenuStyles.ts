@@ -20,14 +20,19 @@ export const menu = cva(
 )
 
 /**
- * The menu content. It scrolls once the menu reaches its maximum height; with
- * `scrollGroups` it holds the areas, and each of them scrolls instead.
+ * The menu content. It scrolls once the menu reaches its maximum height. With
+ * `scrollGroups` and groups in it, the areas scroll instead and the list does
+ * not; anything outside a group (a flat list, a skeleton, an item that says
+ * there is no result) is still one list that scrolls, with its own padding.
  */
 export const menuList = cva('', {
   variants: {
     scrollGroups: {
       false: 'cube-scrollbar min-h-0 overflow-y-auto py-2',
-      true: 'flex min-h-0 flex-col overflow-hidden',
+      true: [
+        'cube-scrollbar flex min-h-0 flex-col overflow-y-auto py-2',
+        'has-[>[role=group]]:overflow-hidden has-[>[role=group]]:py-0',
+      ],
     },
   },
   defaultVariants: { scrollGroups: false },

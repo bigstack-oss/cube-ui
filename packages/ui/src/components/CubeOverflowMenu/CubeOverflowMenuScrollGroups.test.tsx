@@ -68,15 +68,37 @@ describe('CubeOverflowMenu scrollGroups', () => {
     expect(screen.getByRole('separator')).toHaveClass('shrink-0')
   })
 
-  it('holds no scroll of its own: the areas do the scrolling', async () => {
+  it('holds no scroll of its own while it holds groups: the areas scroll', async () => {
     const user = userEvent.setup()
     renderMenu({ scrollGroups: true })
     await open(user)
 
     const list = screen.getByRole('group', { name: 'Admin' }).parentElement!
-    expect(list).toHaveClass('overflow-hidden', 'flex-col', 'min-h-0')
-    expect(list).not.toHaveClass('overflow-y-auto')
-    expect(list).not.toHaveClass('py-2')
+    expect(list).toHaveClass(
+      'flex-col',
+      'min-h-0',
+      'has-[>[role=group]]:overflow-hidden',
+      'has-[>[role=group]]:py-0',
+    )
+  })
+
+  it('still scrolls, with padding, what is outside any group', async () => {
+    const user = userEvent.setup()
+    render(
+      <CubeOverflowMenu
+        triggerElement={<button>Open menu</button>}
+        scrollGroups
+      >
+        <CubeOverflowMenu.Item title="No results" />
+      </CubeOverflowMenu>,
+    )
+    await open(user)
+
+    const list = screen.getByRole('menuitem', {
+      name: 'No results',
+    }).parentElement!
+    // Only a list that holds a group gives up its own scroll and padding.
+    expect(list).toHaveClass('cube-scrollbar', 'overflow-y-auto', 'py-2')
   })
 
   it('is as tall as its areas, not capped at 442px', async () => {

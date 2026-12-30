@@ -1,4 +1,9 @@
-import { type ChangeEvent, type KeyboardEvent, useContext } from 'react'
+import {
+  type ChangeEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  useContext,
+} from 'react'
 import { MonochromeSearch } from '@icons'
 import { useCubeUiTranslation } from '@i18n/useCubeUiTranslation'
 import { testIdOf } from '@utils/testId'
@@ -51,8 +56,17 @@ export const CubeOverflowMenuSearch = (props: CubeOverflowMenuSearchProps) => {
         ? t('component.overflowMenu.noResults')
         : t('component.overflowMenu.resultCount', { count: resultCount })
 
+  // A press on the padding or the icon is a press on the field. Otherwise focus
+  // falls to the menu, and typing would start the type-ahead.
+  const onMouseDown = (e: MouseEvent<HTMLDivElement>) => {
+    if (e.target === searchRef?.current) return
+    e.preventDefault()
+    searchRef?.current?.focus()
+  }
+
   return (
-    <div className={menuSearch()}>
+    // The field inside takes the keys; this only passes the press on to it.
+    <div className={menuSearch()} onMouseDown={onMouseDown}>
       <input
         ref={searchRef}
         type="text"

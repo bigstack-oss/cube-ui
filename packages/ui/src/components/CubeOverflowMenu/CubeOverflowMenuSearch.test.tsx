@@ -261,6 +261,43 @@ describe('CubeOverflowMenu search', () => {
     })
   })
 
+  describe('pressing the padding around the field', () => {
+    it('focuses the field, not the menu', async () => {
+      const user = userEvent.setup()
+      render(<SearchableMenu />)
+      await openWithMouse(user)
+      await user.keyboard('{ArrowDown}')
+      expect(screen.getByRole('menuitem', { name: 'Alpha' })).toHaveFocus()
+
+      await user.click(getField().parentElement!)
+
+      expect(getField()).toHaveFocus()
+    })
+
+    it('lets typing fill the field instead of starting the type-ahead', async () => {
+      const user = userEvent.setup()
+      render(<SearchableMenu />)
+      await openWithMouse(user)
+      await user.keyboard('{ArrowDown}')
+
+      await user.click(getField().parentElement!)
+      await user.keyboard('g')
+
+      expect(getField()).toHaveValue('g')
+      expect(getField()).toHaveFocus()
+    })
+
+    it('leaves a press on the field itself alone', async () => {
+      const user = userEvent.setup()
+      render(<SearchableMenu />)
+      await openWithMouse(user)
+
+      await user.click(getField())
+
+      expect(getField()).toHaveFocus()
+    })
+  })
+
   describe('typing', () => {
     it('reports what is typed, and the product decides the items', async () => {
       const user = userEvent.setup()
