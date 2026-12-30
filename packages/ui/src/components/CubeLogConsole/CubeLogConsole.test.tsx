@@ -87,6 +87,9 @@ describe('CubeLogConsole', () => {
   })
 
   describe('with an icon-only copy button', () => {
+    // The language is shared; switch it back even when a test fails.
+    afterEach(() => act(() => i18n.changeLanguage('en-US')))
+
     it('shows an icon named by the default tooltip text, and no Copy text', () => {
       render(<CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>)
 
@@ -112,6 +115,21 @@ describe('CubeLogConsole', () => {
       ).toBeInTheDocument()
     })
 
+    it.each([undefined, ''])(
+      'falls back to the default name for a copyTooltip of %j',
+      (copyTooltip) => {
+        render(
+          <CubeLogConsole copyVariant="icon" copyTooltip={copyTooltip}>
+            {log}
+          </CubeLogConsole>,
+        )
+
+        expect(
+          screen.getByRole('button', { name: 'Click to copy details' }),
+        ).toBeInTheDocument()
+      },
+    )
+
     it('copies the log, and confirms it, as the text button does', async () => {
       const user = userEvent.setup()
       render(<CubeLogConsole copyVariant="icon">{log}</CubeLogConsole>)
@@ -134,8 +152,6 @@ describe('CubeLogConsole', () => {
       expect(
         await screen.findByRole('button', { name: '點擊複製詳細資訊' }),
       ).toBeInTheDocument()
-
-      await act(() => i18n.changeLanguage('en-US'))
     })
 
     it('has no axe violations', async () => {

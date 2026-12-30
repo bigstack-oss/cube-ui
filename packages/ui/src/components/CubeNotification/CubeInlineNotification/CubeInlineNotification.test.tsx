@@ -169,7 +169,10 @@ describe('CubeInlineNotification with a detail', () => {
     const { container } = draw({ title: 'The switch stopped' })
 
     const body = (container.firstChild as HTMLElement).firstElementChild!
-    expect(body).toHaveClass('grid', 'grid-cols-[auto_minmax(0,1fr)]')
+    expect(body).toHaveClass(
+      'grid',
+      'grid-cols-[fit-content(50%)_minmax(0,1fr)]',
+    )
     const lead = body.firstElementChild!
     expect(lead).toContainElement(screen.getByTestId('note-title'))
     expect(lead.querySelector('svg')).toBeInTheDocument()
@@ -233,7 +236,7 @@ describe('CubeInlineNotification with a detail', () => {
     const user = userEvent.setup()
     const { container } = draw({ title: 'The switch stopped' })
 
-    await user.click(container.querySelectorAll('svg').item(1))
+    await user.click(screen.getByTestId('note-close'))
 
     expect(container.firstChild).toHaveClass('hidden')
   })

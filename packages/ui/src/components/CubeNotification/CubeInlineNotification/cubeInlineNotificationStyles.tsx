@@ -5,13 +5,14 @@ import type { CubeNotificationType } from '../cubeNotificationTypes'
 /**
  * The left part when the notification has a `detail`: the icon and the title
  * in one column, the message in the next, and the detail below the message.
+ * A long title wraps at half the width, so the message always keeps room.
  */
 export const inlineNotificationBody = cva(
   'grid min-w-0 flex-1 items-start gap-x-2',
   {
     variants: {
       hasLead: {
-        true: 'grid-cols-[auto_minmax(0,1fr)]',
+        true: 'grid-cols-[fit-content(50%)_minmax(0,1fr)]',
         false: 'grid-cols-[minmax(0,1fr)]',
       },
     },

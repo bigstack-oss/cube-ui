@@ -22,6 +22,7 @@ import {
   createLink,
   longNotificationContent,
   longNotificationLog,
+  longNotificationTitle,
   notificationContent,
   notificationLog,
   notificationTitle,
@@ -253,6 +254,19 @@ export const Gallery: Story = {
             <InlineNotificationRow title="No title">
               <CubeInlineNotification
                 type="error"
+                detail={
+                  <CubeLogConsole copyVariant="icon">
+                    {notificationLog}
+                  </CubeLogConsole>
+                }
+              >
+                {notificationContent}
+              </CubeInlineNotification>
+            </InlineNotificationRow>
+            <InlineNotificationRow title="Long title">
+              <CubeInlineNotification
+                type="error"
+                title={longNotificationTitle}
                 detail={
                   <CubeLogConsole copyVariant="icon">
                     {notificationLog}

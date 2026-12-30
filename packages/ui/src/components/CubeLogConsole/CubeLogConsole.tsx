@@ -47,7 +47,7 @@ export const CubeLogConsole = (props: CubeLogConsoleProps) => {
 
   const { t } = useCubeUiTranslation()
 
-  const copyLabel = copyTooltip ?? t('component.logConsole.copyDetails')
+  const copyLabel = copyTooltip || t('component.logConsole.copyDetails')
 
   const onCopyClick = () => {
     if ('navigator' in window && children) {

@@ -23,3 +23,6 @@ export const longNotificationLog = Array.from(
   { length: 40 },
   (_, i) => `step ${i + 1}: the node is switched`,
 ).join('\n')
+
+export const longNotificationTitle =
+  'The cluster-wide switch of the certificate stopped before every node was finished and needs a person to look at it'

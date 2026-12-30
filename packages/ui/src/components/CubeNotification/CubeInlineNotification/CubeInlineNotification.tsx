@@ -32,7 +32,8 @@ export type CubeInlineNotificationProps = PropsWithChildren<
        * A block below the message, such as a `CubeLogConsole`. It starts at the
        * left edge of the message and fills the rest of the notification's width;
        * the icon, the title and the message stay in one row above it, and the
-       * link and the close button stay at the top right.
+       * link and the close button stay at the top right. A falsy value means
+       * no detail.
        */
       detail?: ReactNode
     }
