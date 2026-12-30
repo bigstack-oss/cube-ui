@@ -9,6 +9,8 @@ type CubeOverflowMenuContextValue = {
   startLoading: () => () => void
   /** The search field, once `CubeOverflowMenu.Search` has rendered it. */
   searchRef?: RefObject<HTMLInputElement | null>
+  /** Each group scrolls on its own. */
+  scrollGroups: boolean
   /** The id of the `role="menu"` element, which the search field controls. */
   menuId?: string
   /** The consumer's test ID; each part derives its own from it. */
@@ -21,6 +23,7 @@ export const CubeOverflowMenuContext =
     restoreFocus: () => undefined,
     startLoading: () => () => undefined,
     searchRef: undefined,
+    scrollGroups: false,
     menuId: undefined,
     testId: undefined,
   })

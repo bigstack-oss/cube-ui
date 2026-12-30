@@ -32,6 +32,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
     children,
     footer,
     search,
+    scrollGroups = false,
     placement = 'bottom-left',
     'data-testid': testIdProp,
   } = props
@@ -118,10 +119,11 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
       restoreFocus,
       startLoading,
       searchRef,
+      scrollGroups,
       menuId,
       testId,
     }),
-    [closeMenu, restoreFocus, startLoading, menuId, testId],
+    [closeMenu, restoreFocus, startLoading, scrollGroups, menuId, testId],
   )
 
   useEffect(() => {
@@ -156,7 +158,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
 
   const menuContent = (
     <>
-      <div className={menuList()}>{children}</div>
+      <div className={menuList({ scrollGroups })}>{children}</div>
       {footer != null && footer !== false && (
         <div className={menuFooter()}>{footer}</div>
       )}
@@ -205,7 +207,7 @@ export const CubeOverflowMenu = (props: CubeOverflowMenuProps) => {
           ref={elementRef}
           {...(hasSearch ? {} : menuAttributes)}
           tabIndex={-1}
-          className={menu()}
+          className={menu({ scrollGroups })}
           style={resolvedStyles?.floatingStyle}
           data-testid={testIdOf(testId, 'menu')}
           onKeyDown={onMenuKeyDown}

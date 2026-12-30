@@ -1,15 +1,45 @@
 import { cva } from 'class-variance-authority'
 
-export const menu = cva([
-  'z-10 flex max-h-[min(442px,var(--cube-floating-max-height,442px))] flex-col overflow-hidden',
-  'rounded-[5px] border border-functional-border-divider bg-scene-white',
-  'shadow-xs',
-])
+export const menu = cva(
+  [
+    'z-10 flex flex-col overflow-hidden',
+    'rounded-[5px] border border-functional-border-divider bg-scene-white',
+    'shadow-xs',
+  ],
+  {
+    variants: {
+      scrollGroups: {
+        // Capped, and the list scrolls.
+        false: 'max-h-[min(442px,var(--cube-floating-max-height,442px))]',
+        // As tall as its areas, down to the room the window leaves.
+        true: 'max-h-[var(--cube-floating-max-height,100vh)]',
+      },
+    },
+    defaultVariants: { scrollGroups: false },
+  },
+)
 
 /**
- * The menu content, which scrolls once the menu reaches its maximum height.
+ * The menu content. It scrolls once the menu reaches its maximum height; with
+ * `scrollGroups` it holds the areas, and each of them scrolls instead.
  */
-export const menuList = cva('cube-scrollbar min-h-0 overflow-y-auto py-2')
+export const menuList = cva('', {
+  variants: {
+    scrollGroups: {
+      false: 'cube-scrollbar min-h-0 overflow-y-auto py-2',
+      true: 'flex min-h-0 flex-col overflow-hidden',
+    },
+  },
+  defaultVariants: { scrollGroups: false },
+})
+
+/**
+ * A group that scrolls on its own, once it is as tall as five items and a
+ * title. It shrinks first when the window has little room.
+ */
+export const menuScrollArea = cva(
+  'cube-scrollbar max-h-[204px] min-h-0 shrink overflow-y-auto py-2',
+)
 
 /**
  * Pinned below the list, so it stays visible while the list scrolls.
@@ -22,13 +52,13 @@ export const menuFooter = cva(
  * Pinned above the list, so the field stays visible while the list scrolls.
  */
 export const menuSearch = cva(
-  'relative flex shrink-0 items-center border-b border-functional-border-divider px-6 py-2.5',
+  'relative flex shrink-0 items-center border-b border-functional-border-divider px-6 pb-[11px] pt-4',
 )
 
 // The border shows hover and focus, as in CubeInput and CubeSearchBar.
 export const menuSearchInput = cva([
   'primary-body2 h-[34px] w-full rounded-[5px] border border-transparent py-[7px] pl-4 pr-10',
-  'bg-dropdown-filter-search-bg text-functional-text placeholder:text-functional-text-light',
+  'bg-scene-background text-functional-text placeholder:text-functional-text-light',
   'outline-none hover:border-functional-hover-primary focus:border-functional-hover-primary',
 ])
 

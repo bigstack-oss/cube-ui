@@ -37,12 +37,20 @@ import {
   subTextExample,
 } from './overflowMenuItemExamples'
 import { OverflowMenuTrigger } from './OverflowMenuTrigger'
+import { ScrollGroupsOverflowMenu } from './ScrollGroupsOverflowMenu'
 import { SearchableOverflowMenu } from './SearchableOverflowMenu'
 import { ProjectOverflowMenu } from './ProjectOverflowMenu'
 import { SettingsOverflowMenu } from './SettingsOverflowMenu'
 import { UserOverflowMenu } from './UserOverflowMenu'
 
-const rootArgs = ['triggerElement', 'children', 'footer', 'search', 'placement']
+const rootArgs = [
+  'triggerElement',
+  'children',
+  'footer',
+  'search',
+  'scrollGroups',
+  'placement',
+]
 const itemArgs = [
   'title',
   'subText',
@@ -104,6 +112,7 @@ type CubeOverflowMenuStoryArgs = {
   children: ReactNode
   footer?: FooterOption
   search?: ReactNode
+  scrollGroups?: boolean
   placement?: CubeOverflowMenuPlacement
   // CubeOverflowMenu.Item
   title: string
@@ -137,7 +146,7 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
     docs: {
       description: {
         component:
-          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. `placement` sets where it opens: below or above the trigger, or beside it for a trigger in a sidebar. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Search:** a menu with many items takes a `search` field (`CubeOverflowMenu.Search`) pinned above the list. The menu does not filter; the product keeps the text and decides which items to draw, in the browser or on a server. With it the menu opens with focus in the field, Down and Up move from the field to the first and last item (and back from the ends of the list), typing in the field never jumps to an item, and Esc clears the text first and closes the menu when the field is empty.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu`, `-search` (the search field) and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
+          'Overflow menus open a floating list of actions or options from a button, grouped with `CubeOverflowMenu.Group` and dividers. An item shows a title and optional subtext, with any content before (`leading`) and after (`trailing`) it: `CubeOverflowMenu.CheckMark`, an icon, a `CubeToggle` or anything else. That content is for show: the whole item is what is clicked. Running an item closes the menu, unless it sets `closeOnClick={false}`, as an item that is switched on and off does. A `footer` stays pinned below the list, which scrolls once the menu is 442px tall. `placement` sets where it opens: below or above the trigger, or beside it for a trigger in a sidebar. While items load, `CubeOverflowMenu.Skeleton` stands in for each one, next to real titles and dividers.\n\n**Scrolling groups:** with `scrollGroups`, every `CubeOverflowMenu.Group` scrolls on its own once it is taller than five items and its title (204px), and the menu holds no scroll of its own; the arrow keys still cross from one group to the next.\n\n**Search:** a menu with many items takes a `search` field (`CubeOverflowMenu.Search`) pinned above the list. The menu does not filter; the product keeps the text and decides which items to draw, in the browser or on a server. With it the menu opens with focus in the field, Down and Up move from the field to the first and last item (and back from the ends of the list), typing in the field never jumps to an item, and Esc clears the text first and closes the menu when the field is empty.\n\n**Keyboard:** Enter, Space or Down opens the menu on its first item. Up, Down, Home, End and typing a title move; Enter or Space runs the item. Esc closes the menu and returns to the button; Tab closes it and moves on. `triggerElement` must be a `<button>` with a name. Give an item `isSelected` (`true` or `false`) when it can be selected or switched, so screen readers say whether it is checked.\n\n**In a clickable table row:** a click on an item also reaches `onRowClick`, as a click on the trigger does; stop it in a wrapper around the menu.\n\n**Test IDs:** `CubeOverflowMenu` renders no element of its own, so `data-testid` only names its parts: `<test-id>-trigger` (unless the trigger has its own test ID), `-menu`, `-search` (the search field) and `-item` (each with `data-key`, the item title unless it passes one). See Overview / Test IDs.',
       },
       page: CubeOverflowMenuDocs,
     },
@@ -167,6 +176,13 @@ const meta: Meta<CubeOverflowMenuStoryArgs> = {
         'A `CubeOverflowMenu.Search` field pinned above the list, for a menu with many items. The menu does not filter: the field reports what was typed, and the product decides which items to draw, in the browser or on a server. The menu then opens with focus in the field.',
       table: { type: { summary: 'ReactNode' } },
       control: { disable: true },
+    },
+    scrollGroups: {
+      description:
+        "Makes every `CubeOverflowMenu.Group` an area that scrolls on its own once it is taller than five items and a title (204px), with the area's title scrolling along. The menu then holds no scroll of its own: it is as tall as its areas, down to the room the window leaves, where the areas shrink. Put a `CubeOverflowMenu.Divider` between the areas. Without it, one list scrolls for all the groups.",
+      table: { type: { summary: 'boolean' } },
+      defaultValue: { summary: 'false' },
+      control: 'boolean',
     },
     placement: {
       description:
@@ -579,6 +595,42 @@ export const Gallery: Story = {
               }
             >
               <CubeOverflowMenu.Item title="No results" />
+            </OverflowMenuFrame>
+          </div>
+        </StoryLayout.Section>
+        <StoryLayout.Section title="Scrolling Groups">
+          <div className="flex flex-col gap-y-6">
+            <CaptionText>
+              With <code>scrollGroups</code>, each group scrolls on its own once
+              it is taller than five items and its title, and the menu holds no
+              scroll of its own. The search field stays pinned above. Open this
+              one, scroll the groups, and type.
+            </CaptionText>
+            <ScrollGroupsOverflowMenu />
+            <OverflowMenuFrame
+              scrollGroups
+              search={
+                <CubeOverflowMenu.Search
+                  label="Search projects"
+                  value=""
+                  onChange={() => {}}
+                  resultCount={20}
+                />
+              }
+            >
+              {['Admin', 'Member'].map((title, index) => (
+                <Fragment key={title}>
+                  {index > 0 && <CubeOverflowMenu.Divider />}
+                  <CubeOverflowMenu.Group title={title}>
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <CubeOverflowMenu.Item
+                        key={i}
+                        title={`Project ${index * 10 + i + 1}`}
+                      />
+                    ))}
+                  </CubeOverflowMenu.Group>
+                </Fragment>
+              ))}
             </OverflowMenuFrame>
           </div>
         </StoryLayout.Section>

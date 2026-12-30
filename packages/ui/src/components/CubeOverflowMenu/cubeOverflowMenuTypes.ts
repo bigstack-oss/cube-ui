@@ -65,6 +65,16 @@ export type CubeOverflowMenuProps = {
    */
   search?: ReactNode
   /**
+   * Makes every `CubeOverflowMenu.Group` an area that scrolls on its own once it
+   * is taller than five items and a title (204px), with the area's title
+   * scrolling along. The menu then holds no scroll of its own: it is as tall as
+   * its areas, down to the room the window leaves, where the areas shrink. Put a
+   * `CubeOverflowMenu.Divider` between the areas. Without it, one list scrolls
+   * for all the groups.
+   * @default false
+   */
+  scrollGroups?: boolean
+  /**
    * Content pinned below the scrolling list, after a divider, usually one
    * `CubeOverflowMenu.Item` (for example, "See all events"). Use an item rather
    * than a button, which the arrow keys do not reach.
